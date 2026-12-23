@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="PrintWaveo, imprimerie et atelier de personnalisation à Paris 11e : impression, stickers, textile, gravure laser, impression UV, signalétique et cadeaux personnalisés. 6 rue Pache, 75011 Paris.">
+<meta name="theme-color" content="#13224a">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>PrintWaveo – Accueil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="chrome.css">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: premium print studio, bold and playful like a product launch
+   IDEA: each product is a freshly printed object bursting out of ink
+   PICTURE: full-screen cut-out product, giant word behind, CMYK ink flying around
+   COLOUR and TYPE: one full colour field per product; navy, black, beige brand base; Montserrat + Lato
+   LAYOUT: mobile: text, product, thumbnails stacked; desktop: text left, product right */
+:root{--navy:#13224a;--beige:#efe3cf;--black:#0c0d12;--blue:#2f6bff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{font:16px/1.55 Lato,system-ui,sans-serif;background:var(--black);color:#f3e9da;overflow-x:clip}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body data-page="home">
+<script src="nav.js"></script>
+
+<style>
+#intro{position:fixed;inset:0;z-index:50;background:var(--navy);display:grid;place-items:center;transition:opacity .6s .1s,visibility .6s .1s}
+#intro img{width:min(72vw,520px);clip-path:inset(0 100% 0 0);animation:reveal 1s .15s cubic-bezier(.7,0,.2,1) forwards;filter:drop-shadow(0 0 30px rgba(47,107,255,.45))}
+#intro.done{opacity:0;visibility:hidden}
+@keyframes reveal{to{clip-path:inset(0 0 0 0)}}
+</style>
+<div id="intro" aria-hidden="true"><img src="img/logo-white.webp" alt=""></div>
+
+<style>
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(5vw,16px)}
+.logo img{height:clamp(34px,5vw,48px);width:auto;display:block}
+.hact{display:flex;gap:10px;align-items:center}
+.call{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;font:700 14px Montserrat,sans-serif;text-decoration:none;background:var(--ink);color:var(--bg);transition:background .9s,color .9s}
+.call span{display:none}
+@media(min-width:760px){.call span{display:inline}}
+.call svg{width:18px;height:18px}
+header{transition:background .4s,box-shadow .4s}
+header.solid{background:rgba(19,34,74,.94);backdrop-filter:blur(10px);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+header.solid .call{background:#f3e9da;color:#13224a}
+header .mb{border-color:var(--ink);color:var(--ink);transition:color .9s,border-color .9s}header.solid .mb{border-color:#f3e9da;color:#f3e9da}
+</style>
+<header>
+  <a class="logo" href="#" aria-label="PrintWaveo, accueil"><img id="logo" src="img/logo-white.webp" alt="PrintWaveo"></a>
+  <div class="hact">
+    <a class="call" href="tel:+33753413945"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Appeler<span>&nbsp;07 53 41 39 45</span></a>
+    <button class="mb" data-menu aria-label="Ouvrir le menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<style>
+#hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:var(--bg);color:var(--ink);transition:background-color .9s ease,color .9s ease;
+  --u:1vmin;--cx:63vw;--cy:54%;--s:1;touch-action:pan-y}
+@media(max-width:760px){#hero{--u:1.32vmin;--cx:50vw;--cy:57%}}
+.g{position:absolute;inset:0;visibility:hidden;pointer-events:none}
+.g.on{visibility:visible;pointer-events:auto}
+.g.leave{visibility:visible}
+.word{position:absolute;left:var(--cx);top:var(--cy);transform:translate(-50%,-50%) translateX(calc(var(--s)*30vw));opacity:0;
+  font:900 var(--wf) Montserrat,sans-serif;letter-spacing:-.04em;line-height:.8;white-space:nowrap;color:var(--word);transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .7s}
+.g.on .word{transform:translate(-50%,-50%);opacity:1;transition-delay:.15s}
+.g.leave .word{transform:translate(-50%,-50%) translateX(calc(var(--s)*-30vw));opacity:0}
+.fx,.prod{position:absolute;left:calc(var(--cx) + var(--dx)*var(--u));top:calc(var(--cy) + var(--dy)*var(--u));width:calc(var(--w)*var(--u));
+  translate:-50% -50%;transition:transform .95s cubic-bezier(.2,.9,.25,1.15),opacity .6s,filter .6s}
+.fx{transform:translate(calc(var(--dx)*-1*var(--u)),calc(var(--dy)*-1*var(--u))) scale(.15) rotate(calc(var(--r)*3deg));opacity:0;z-index:1;filter:blur(var(--b))}
+.fx.front{z-index:4}
+.g.on .fx{transform:none;opacity:1;transition-delay:calc(.25s + var(--i)*.07s)}
+.g.leave .fx{transform:translate(calc(var(--dx)*2.4*var(--u) + var(--s)*-20vw),calc(var(--dy)*2.4*var(--u))) scale(1.3) rotate(calc(var(--r)*4deg));opacity:0;filter:blur(12px);transition-duration:.7s}
+.prod{--dx:0;--dy:0;z-index:3;transform:translateX(calc(var(--s)*60vw)) rotate(calc(var(--s)*30deg)) scale(.6);opacity:0}
+.g.on .prod{transform:none;opacity:1;transition-delay:.1s}
+.g.leave .prod{transform:translateX(calc(var(--s)*-65vw)) rotate(calc(var(--s)*-35deg)) scale(.6);opacity:0;transition-duration:.75s}
+.pp{display:block;transform:translate(calc(var(--px)*var(--z)*18px),calc(var(--py)*var(--z)*18px));transition:transform .4s ease-out}
+.fl{display:block;width:100%;height:auto;rotate:calc(var(--r)*1deg);animation:float var(--t) ease-in-out infinite alternate}
+.prod .fl{filter:drop-shadow(0 calc(4*var(--u)) calc(5*var(--u)) rgba(0,0,0,.35))}
+@keyframes float{from{transform:translateY(calc(-1.4*var(--u))) rotate(-2deg)}to{transform:translateY(calc(1.4*var(--u))) rotate(2deg)}}
+</style>
+
+<style>
+.txt{position:absolute;z-index:6;left:max(6vw,16px);top:50%;transform:translateY(-50%);width:min(36vw,460px)}
+.txt>*{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.g.on .txt>*{opacity:1;transform:none}
+.g.on .txt>:nth-child(2){transition-delay:.3s}.g.on .txt>:nth-child(3){transition-delay:.38s}.g.on .txt>:nth-child(4){transition-delay:.46s}.g.on .txt>:nth-child(5){transition-delay:.54s}
+.g.leave .txt>*{opacity:0;transform:translateY(-16px);transition-duration:.35s}
+.tag{font:600 14px Lato,sans-serif;opacity:.8;margin:0 0 10px}
+.txt h2{font:800 clamp(30px,4.2vw,54px)/1.04 Montserrat,sans-serif;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.txt h3{font:700 clamp(20px,2.4vw,30px)/1.15 Montserrat,sans-serif;margin:6px 0 14px;color:var(--acc);text-wrap:balance}
+.txt p{margin:0 0 22px;max-width:40ch;font-size:17px;opacity:.9}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:700 15px Montserrat,sans-serif;text-decoration:none;border:2px solid var(--ink);transition:transform .15s}
+.btn:active{transform:scale(.95)}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn svg{width:18px;height:18px}
+@media(max-width:760px){
+  .txt{top:82px;transform:none;width:auto;right:16px}
+  .txt p{display:none}
+  .txt h3{margin-bottom:12px}
+  .btn{min-height:44px;padding:0 16px;font-size:14px}
+}
+</style>
+
+<style>
+.dots{position:absolute;z-index:8;left:50%;bottom:clamp(18px,4vh,40px);translate:-50% 0;display:flex;align-items:center;gap:10px}
+.th{width:54px;height:54px;border-radius:50%;border:2px solid transparent;background:rgba(255,255,255,.18);padding:6px;cursor:pointer;transition:border-color .3s,transform .3s,background .3s;backdrop-filter:blur(6px)}
+.th img{width:100%;height:100%;object-fit:contain;display:block}
+.th[aria-current=true]{border-color:var(--ink);transform:scale(1.15);background:rgba(255,255,255,.32)}
+.th:focus-visible,.arr:focus-visible,.btn:focus-visible,.call:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.arr{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.arr svg{width:20px;height:20px}
+.prog{position:absolute;z-index:8;left:0;bottom:0;height:3px;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(0)}
+.prog.run{animation:prog 6s linear forwards}
+#hero.hold .prog{animation-play-state:paused}
+@keyframes prog{to{transform:scaleX(1)}}
+@media(max-width:760px){.arr{display:none}.th{width:46px;height:46px}.dots{gap:8px}}
+</style>
+<main>
+<h1 class="sr">PrintWaveo, impression et personnalisation à Paris 11e</h1>
+<section id="hero" aria-roledescription="carrousel" aria-label="Nos produits personnalisés">
+  <div id="stage"></div>
+  <div class="dots">
+    <button class="arr" id="prev" aria-label="Produit précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div id="thumbs" style="display:flex;gap:inherit"></div>
+    <button class="arr" id="next" aria-label="Produit suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
+  <div class="prog" id="prog"></div>
+</section>
+
+<style>
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px);background:var(--beige);color:#15151a}
+.band .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;align-items:center}
+.band h2{font:800 clamp(28px,3.4vw,42px)/1.08 Montserrat,sans-serif;margin:0 0 10px;color:var(--navy)}
+.band p{margin:0}
+.info{display:grid;gap:8px;font-size:17px}
+.info b{font-family:Montserrat,sans-serif}
+.band .btn{--ink:var(--navy);--bg:var(--beige);margin-top:18px}
+.note{font-size:13px;opacity:.65;margin-top:18px}
+</style>
+<style>
+.sv{background:var(--beige);color:#15151a;padding:clamp(48px,7vw,96px) 0}
+.svh{max-width:1240px;margin:0 auto 28px;padding:0 max(5vw,16px);display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.svh .tag{color:#2f5bd8;opacity:1}
+.svh h2{font:800 clamp(30px,4vw,48px)/1.06 Montserrat,sans-serif;margin:0 0 10px;color:var(--navy)}
+.svh p{margin:0;max-width:52ch}
+.svnav{display:flex;gap:10px}
+.svnav button{width:46px;height:46px;border-radius:50%;border:2px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer;display:grid;place-items:center}
+.svnav svg{width:20px;height:20px}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(5vw,16px) 20px;scrollbar-width:none;scroll-padding-inline:max(5vw,16px)}
+.track::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(80vw,340px);scroll-snap-align:start;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(19,34,74,.12);display:flex;flex-direction:column;
+  opacity:0;transform:translateY(40px);transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.card.in{opacity:1;transform:none}
+.card:hover{box-shadow:0 18px 40px rgba(19,34,74,.22);transform:translateY(-6px)}
+.ph{aspect-ratio:25/16;overflow:hidden;clip-path:inset(0 0 100% 0);transition:clip-path 1s cubic-bezier(.7,0,.2,1) .15s}
+.card.in .ph{clip-path:inset(0 0 0 0)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.18);transition:transform 1.6s cubic-bezier(.2,.8,.2,1) .15s}
+.card.in .ph img{transform:scale(1)}
+.card:hover .ph img{transform:scale(1.06)}
+.cb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cb h3{font:800 20px/1.2 Montserrat,sans-serif;margin:0;color:var(--navy)}
+.cb p{margin:0;font-size:16px;color:#3a3a44;flex:1}
+.cl{display:flex;gap:18px;margin-top:8px}
+.cl a{font:700 15px Montserrat,sans-serif;color:#2f5bd8;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.sv .note{max-width:1240px;margin:6px auto 0;padding:0 max(5vw,16px)}
+@media(min-width:1000px){
+  .track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;max-width:1240px;margin:0 auto;gap:24px}
+  .svnav{display:none}
+  .card:nth-child(3n+2){transition-delay:.08s}.card:nth-child(3n){transition-delay:.16s}
+}
+</style>
+<section class="sv" id="services">
+  <div class="svh">
+    <div>
+      <p class="tag">Nos services</p>
+      <h2>Tout imprimer, sous un même toit</h2>
+      <p>Du papier au textile, du bois au verre : nous imprimons, gravons et personnalisons vos projets dans notre atelier du 11e.</p>
+    </div>
+    <div class="svnav">
+      <button id="svp" aria-label="Service précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button id="svn" aria-label="Service suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+  </div>
+  <div class="track" id="track"></div>
+  <p class="note">Visuels illustratifs, générés par IA.</p>
+</section>
+
+<style>
+.tx{background:radial-gradient(120% 80% at 50% 30%,#1c2f5e,var(--navy) 70%);color:#f3e9da;padding:clamp(48px,7vw,96px) 0 clamp(40px,6vw,80px);overflow:hidden}
+.txh{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.txh .tag{color:#9cc4ff;opacity:1}
+.txh h2{font:800 clamp(30px,4vw,48px)/1.06 Montserrat,sans-serif;margin:0 0 10px}
+.txh p{margin:0;max-width:56ch;opacity:.85}
+.rack{position:relative;height:clamp(330px,56vh,540px);margin-top:28px;--ry:46px;--iw:clamp(104px,15vw,200px);touch-action:pan-y}
+.rail{position:absolute;left:4%;right:4%;top:var(--ry);height:8px;border-radius:4px;background:linear-gradient(#f4f6fa,#9aa3b2 55%,#5d6575);box-shadow:0 6px 12px rgba(0,0,0,.35)}
+.rail::before,.rail::after{content:"";position:absolute;top:-40px;width:6px;height:48px;background:linear-gradient(90deg,#9aa3b2,#e8ecf2,#7c8494)}
+.rail::before{left:6px}.rail::after{right:6px}
+.it{position:absolute;top:calc(var(--ry) - 14px);left:var(--x);width:var(--iw);translate:-50% 0;transform-origin:50% 0;border:0;padding:0;background:none;cursor:pointer;z-index:var(--zi);
+  transition:transform .85s cubic-bezier(.2,.9,.25,1.08),filter .5s,opacity .5s}
+.it:focus-visible{outline:3px solid #9cc4ff;outline-offset:4px;border-radius:8px}
+.sw{position:relative;display:block;transform-origin:50% 0;animation:sway var(--d) ease-in-out infinite alternate}
+.sw img{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 14px rgba(0,0,0,.4))}
+.tint{position:absolute;inset:0;background:var(--c,transparent);mix-blend-mode:multiply;opacity:0;transition:opacity .4s,background-color .4s;
+  -webkit-mask:var(--m) center/100% 100% no-repeat,linear-gradient(transparent 17%,#000 21%);-webkit-mask-composite:source-in;mask:var(--m) center/100% 100% no-repeat,linear-gradient(transparent 17%,#000 21%);mask-composite:intersect}
+.it.tinted .tint{opacity:1}
+@keyframes sway{from{rotate:-2.2deg}to{rotate:2.2deg}}
+@keyframes swing{0%{rotate:-16deg}28%{rotate:10deg}52%{rotate:-6deg}74%{rotate:3deg}100%{rotate:0deg}}
+.rack.sel .it{filter:blur(6px);opacity:.3;transform:scale(.9)}
+.rack.sel .it.on{filter:none;opacity:1;z-index:20;transform:translateX(var(--mx)) scale(var(--sc))}
+.rack.sel .it.on .sw{animation:swing 1.3s ease-out}
+.tinfo{max-width:1240px;margin:8px auto 0;padding:0 max(5vw,16px);text-align:center;min-height:170px}
+.tinfo h3{font:800 clamp(24px,3vw,34px)/1.1 Montserrat,sans-serif;margin:0 0 4px}
+.tinfo .tech{opacity:.8;margin:0 0 14px}
+.hint{opacity:.75;font-size:17px}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:18px}
+.tg{width:44px;height:44px;border-radius:8px 8px 8px 8px;border:2px solid rgba(255,255,255,.35);cursor:pointer;position:relative;clip-path:polygon(0 18%,22% 0,100% 0,100% 100%,0 100%)}
+.tg::after{content:"";position:absolute;left:7px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--navy)}
+.tg[aria-pressed=true]{border-color:#fff;transform:translateY(-4px) rotate(-6deg)}
+.tinfo .btns{justify-content:center}
+.tinfo .btn{--ink:#f3e9da;--bg:var(--navy)}
+.rack{}
+@media(max-width:600px){.rack{--iw:92px;height:340px}.tinfo{min-height:120px}}
+.back{background:none;border:0;color:#9cc4ff;font:700 15px Lato,sans-serif;margin-top:14px;min-height:44px;cursor:pointer;text-decoration:underline}
+</style>
+<section class="tx" id="textile">
+  <div class="txh">
+    <p class="tag">Textile</p>
+    <h2>Textile personnalisé</h2>
+    <p>Choisissez une pièce sur le portant : nous l’imprimons en DTF ou DTG, ou nous la brodons à votre image.</p>
+  </div>
+  <div class="rack" id="rack"><div class="rail"></div></div>
+  <div class="tinfo" id="tinfo" aria-live="polite"></div>
+</section>
+
+<style>
+.pd{background:#f7f1e6;color:#15151a;padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.pd .wrap{max-width:1240px;margin:0 auto}
+.pd .tag{color:#2f5bd8;opacity:1}
+.pd h2{font:800 clamp(30px,4vw,48px)/1.06 Montserrat,sans-serif;margin:0 0 10px;color:var(--navy)}
+.pd .lead{margin:0 0 28px;max-width:56ch}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(220px,auto);gap:16px}
+.tile{position:relative;border-radius:20px;overflow:hidden;background:var(--tb,#fff);color:var(--tc,#fff);min-height:220px;display:flex;align-items:flex-end;
+  opacity:0;transform:translateY(40px) scale(.97);transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--k)*.07s)}
+.tile.in{opacity:1;transform:none}
+.tile.w2{grid-column:span 2}
+.tile.ph2>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 14s ease-in-out infinite alternate}
+.tile.ph2::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(8,14,32,.75))}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.1) translate(-2%,-1%)}}
+.tile.co>img{position:absolute;left:50%;top:40%;width:62%;max-height:58%;object-fit:contain;translate:-50% -50%;filter:drop-shadow(0 16px 18px rgba(0,0,0,.3));
+  animation:bob 4s ease-in-out infinite alternate;transition:scale .4s}
+.tile.co:hover>img{scale:1.08}
+@keyframes bob{from{transform:translateY(-6px) rotate(-4deg)}to{transform:translateY(6px) rotate(3deg)}}
+.tl{position:relative;z-index:2;padding:16px 18px;width:100%;display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap}
+.tl h3{font:800 clamp(17px,1.6vw,21px)/1.15 Montserrat,sans-serif;margin:0}
+.tl a{font:700 14px Montserrat,sans-serif;text-decoration:none;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--navy)}
+.tile.cta{--tb:var(--navy);flex-direction:column;align-items:flex-start;justify-content:center;padding:24px}
+.tile.cta h3{font:800 clamp(22px,2.4vw,30px)/1.1 Montserrat,sans-serif;margin:0 0 8px}
+.tile.cta p{margin:0 0 16px;opacity:.85}
+.tile.cta .btn{--ink:#f3e9da;--bg:var(--navy)}
+@media(max-width:760px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;grid-auto-rows:minmax(190px,auto)}.tile{min-height:190px}.tl{padding:12px 14px}.tl a{display:none}}
+</style>
+<section class="pd" id="produits">
+  <div class="wrap">
+    <p class="tag">Produits personnalisés</p>
+    <h2>Petits objets, grandes attentions</h2>
+    <p class="lead">Votre visuel, vos souvenirs, votre message : des créations uniques à commander en boutique ou à distance.</p>
+    <div class="bento" id="bento"></div>
+    <p class="note">Visuels illustratifs, générés par IA.</p>
+  </div>
+</section>
+
+<style>
+.xm{position:relative;min-height:clamp(520px,90vh,760px);display:flex;align-items:flex-end;overflow:hidden;color:#fff;background:#0b1224}
+.xm>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 2.4s cubic-bezier(.2,.8,.2,1)}
+.xm.in>img{transform:scale(1.02)}
+.xm::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,18,36,.15) 30%,rgba(11,18,36,.92))}
+.snow{position:absolute;inset:0;z-index:2;pointer-events:none}
+.snow i{position:absolute;top:-10px;left:var(--l);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.85;filter:blur(.5px);animation:fall var(--t) linear var(--d) infinite}
+@keyframes fall{to{transform:translate(var(--x),110vh)}}
+.xmc{position:relative;z-index:3;max-width:1240px;margin:0 auto;width:100%;padding:0 max(5vw,16px) clamp(36px,6vw,72px)}
+.xmc .tag{color:#ffd27a;opacity:1}
+.xmc h2{font:800 clamp(34px,5vw,62px)/1.03 Montserrat,sans-serif;margin:0 0 12px;max-width:16ch;text-wrap:balance}
+.xmc p{margin:0 0 22px;max-width:50ch;font-size:17px;opacity:.92}
+.xmc>*{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.xm.in .xmc>*{opacity:1;transform:none}.xm.in .xmc>:nth-child(2){transition-delay:.12s}.xm.in .xmc>:nth-child(3){transition-delay:.24s}.xm.in .xmc>:nth-child(4){transition-delay:.36s}
+.xmc .btn{--ink:#fff;--bg:#13224a}
+.xm .note{position:absolute;z-index:3;right:16px;top:14px;margin:0;color:#fff}
+</style>
+<section class="xm" id="noel">
+  <img src="img/noel.webp" alt="Collection de Noël PrintWaveo : mugs, t-shirts, cartes lumineuses et porte-clés personnalisés" loading="lazy">
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <p class="note">Visuel illustratif, généré par IA.</p>
+  <div class="xmc">
+    <p class="tag">Collection Noël 2026</p>
+    <h2>Des cadeaux qui vous ressemblent</h2>
+    <p>Mugs au prénom, t-shirts, cartes lumineuses, porte-clés et emballages : offrez une attention unique, préparée dans notre atelier.</p>
+    <div class="btns"><a class="btn p" href="https://wa.me/33753413945?text=Bonjour%20PrintWaveo%2C%20je%20souhaite%20commander%20un%20cadeau%20de%20No%C3%ABl%20personnalis%C3%A9.">Commander un cadeau</a><a class="btn" href="#produits">Voir les produits</a></div>
+  </div>
+</section>
+
+<style>
+.pr{background:var(--beige);color:#15151a;padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.pr .wrap{max-width:1240px;margin:0 auto}
+.pr .tag{color:#2f5bd8;opacity:1}
+.pr h2{font:800 clamp(30px,4vw,48px)/1.06 Montserrat,sans-serif;margin:0 0 24px;color:var(--navy)}
+.prg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.pr .card{flex:none}
+.pr .card .ph{aspect-ratio:3/2}
+.pr ul{margin:4px 0 0;padding-left:20px;color:#3a3a44}
+.pr li{margin:2px 0}
+</style>
+<section class="pr" id="pratique">
+  <div class="wrap">
+    <p class="tag">Au quotidien</p>
+    <h2>Les services pratiques du quartier</h2>
+    <div class="prg" id="prg"></div>
+  </div>
+</section>
+
+<section class="band" id="devis">
+  <div class="in">
+    <div>
+      <h2>Vous l'imaginez, nous l'imprimons.</h2>
+      <p>Impression, personnalisation et communication visuelle au cœur du 11e.</p>
+      <div class="btns" style="margin-top:18px"><a class="btn p" href="devis.html">Demander un devis</a><a class="btn" href="contact.html">Nous trouver</a></div>
+    </div>
+    <div class="info">
+      <div><b>Adresse</b> · 6 rue Pache, 75011 Paris</div>
+      <div><b>Horaires</b> · du lundi au samedi, 9h00–20h00</div>
+      <div><b>Téléphone / WhatsApp</b> · 07 53 41 39 45</div>
+      <div><b>E-mail</b> · printwaveo11@gmail.com</div>
+      <div><b>Instagram</b> · @printwaveo</div>
+    </div>
+  </div>
+  <p class="note" style="max-width:1240px;margin-inline:auto">Visuels produits illustratifs, générés par IA.</p>
+</section>
+</main>
+
+<script>
+{
+const WA='https://wa.me/33753413945?text=';
+const S=[
+ {k:'mug',w:'MUG',bg:'#13224a',ink:'#f3e9da',acc:'#6fb8ff',word:'rgba(255,255,255,.07)',tone:'d',tag:'Objets personnalisés',n:'Mug personnalisé',h:'Vos idées, à chaque gorgée.',p:'Photo, logo ou message imprimé pour durer. Un cadeau prêt à offrir, à l’unité ou en série.',sz:54,
+  fx:[['cyan',-36,-25,27,-12,1.3,0],['ribbon',20,27,42,8,.6,0],['drop',31,-29,9,10,1.9,2],['dots',-31,27,25,0,.8,0],['cmyk',33,6,18,-6,.5,1]]},
+ {k:'tshirt',w:'T-SHIRT',bg:'#8cc0ea',ink:'#0e1c3d',acc:'#13224a',word:'rgba(255,255,255,.38)',tone:'l',tag:'Textile',n:'T-shirt personnalisé',h:'Votre style, imprimé.',p:'DTF, DTG ou broderie : de la pièce unique aux tenues de toute votre équipe.',sz:60,
+  fx:[['magenta',-36,-24,26,10,1.2,0],['paper',32,-27,24,14,.7,0],['yellow',32,24,23,-8,1.6,0],['ribbon',-31,29,34,-10,.6,1],['drop',-10,-38,7,0,1.9,2]]},
+ {k:'nfc',w:'NFC',bg:'#0c0d12',ink:'#f1ece4',acc:'#4f9bff',word:'rgba(255,255,255,.06)',tone:'d',tag:'Cartes de visite',n:'Carte de visite NFC',h:'Un geste. Un contact.',p:'Carte premium imprimée en UV : un simple toucher partage toutes vos coordonnées.',sz:64,
+  fx:[['ribbon',-28,-25,42,-14,.7,0],['drop',33,-24,10,12,1.8,2],['cyan',31,25,25,8,1.2,0],['cmyk',-31,26,22,4,.6,0]]},
+ {k:'lumiere',w:'LUMIÈRE',bg:'#c47a2c',ink:'#1b1209',acc:'#fff1d6',word:'rgba(255,240,215,.22)',tone:'l',tag:'Cadeaux',n:'Carte photo lumineuse',h:'Vos souvenirs s’illuminent.',p:'Votre photo sur acrylique, éclairée par un socle LED en bois. Un cadeau qui marque.',sz:46,
+  fx:[['yellow',-33,-24,26,-6,1.2,0],['paper',31,-23,22,-10,.8,0],['dots',29,28,26,6,.6,0],['drop',-30,26,8,-10,1.9,2]]},
+ {k:'porte-cles',w:'PORTE-CLÉS',bg:'#e8b3c1',ink:'#2a1320',acc:'#13224a',word:'rgba(255,255,255,.4)',tone:'l',tag:'Objets personnalisés',n:'Porte-clés personnalisé',h:'Un petit objet, une grande attention.',p:'Acrylique, bois ou métal, avec votre logo, une photo ou un message.',sz:44,
+  fx:[['magenta',31,-23,25,-10,1.2,0],['cmyk',-31,-26,22,6,.7,0],['drop',-29,25,9,8,1.8,2],['ribbon',25,29,34,6,.6,0]]},
+ {k:'stickers',w:'STICKERS',bg:'#efe3cf',ink:'#15151a',acc:'#2f5bd8',word:'rgba(19,34,74,.08)',tone:'l',tag:'Stickers et vitrophanie',n:'Stickers & vitrophanie',h:'Des idées qui collent.',p:'Stickers découpés, étiquettes et vitrophanie pour votre vitrine ou vos produits.',sz:64,
+  fx:[['cyan',-33,-25,22,-8,1,0],['magenta',31,-27,22,10,1.3,0],['yellow',29,26,22,-6,.9,0],['paper',-31,25,22,8,.6,0],['drop',0,-38,7,0,1.9,2]]}
+];
+const hero=document.getElementById('hero'),stage=document.getElementById('stage'),thumbs=document.getElementById('thumbs'),prog=document.getElementById('prog'),logo=document.getElementById('logo');
+const wa=s=>WA+encodeURIComponent('Bonjour PrintWaveo, je souhaite un devis pour : '+s.n);
+const waIcon='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>';
+stage.innerHTML=S.map((s,i)=>{
+  const wf=`min(${Math.min(40,150/s.w.length).toFixed(1)}vw,40vh)`;
+  const fx=s.fx.map((f,j)=>`<span class="fx${f[5]>1.5?' front':''}" style="--dx:${f[1]};--dy:${f[2]};--w:${f[3]};--r:${f[4]};--z:${f[5]};--b:${f[6]}px;--i:${j}"><span class="pp"><img class="fl" src="img/fx-${f[0]}.webp" alt="" style="--t:${(3.2+j*.55).toFixed(2)}s"></span></span>`).join('');
+  return `<div class="g" data-i="${i}" style="--wf:${wf};--word:${s.word}" aria-hidden="true">
+    <div class="word" aria-hidden="true">${s.w}</div>${fx}
+    <span class="prod" style="--w:${s.sz};--z:.5"><span class="pp"><img class="fl" src="img/${s.k}.webp" alt="${s.n} PrintWaveo" style="--t:4.6s;--r:-4"></span></span>
+    <div class="txt"><p class="tag">${s.tag}</p><h2>${s.n}</h2><h3>${s.h}</h3><p>${s.p}</p>
+      <div class="btns"><a class="btn p" href="devis.html#${s.k}">Demander un devis</a><a class="btn" href="${wa(s)}">${waIcon}WhatsApp</a></div></div>
+  </div>`}).join('');
+thumbs.innerHTML=S.map((s,i)=>`<button class="th" data-i="${i}" aria-label="${s.n}"><img src="img/${s.k}.webp" alt=""></button>`).join('');
+const G=[...stage.children],T=[...thumbs.children];
+let cur=-1,timer=null,held=false;
+function go(n,dir){
+  n=(n+S.length)%S.length; if(n===cur)return;
+  hero.style.setProperty('--s',dir||1);
+  const s=S[n];
+  hero.style.setProperty('--bg',s.bg);hero.style.setProperty('--ink',s.ink);hero.style.setProperty('--acc',s.acc);
+  document.documentElement.style.setProperty('--bg',s.bg);document.documentElement.style.setProperty('--ink',s.ink);
+  window.__tone=()=>s.tone==='d'?'img/logo-white.webp':'img/logo-dark.webp';if(!document.querySelector('header.solid'))logo.src=window.__tone();
+  G.forEach(g=>g.classList.remove('leave'));
+  if(cur>=0){const o=G[cur];o.classList.remove('on');o.classList.add('leave');o.setAttribute('aria-hidden','true');setTimeout(()=>o.classList.remove('leave'),900)}
+  const g=G[n];void g.offsetWidth;g.classList.add('on');g.removeAttribute('aria-hidden');
+  T.forEach((t,i)=>t.setAttribute('aria-current',i===n));
+  cur=n;restart();
+}
+function restart(){prog.classList.remove('run');void prog.offsetWidth;prog.classList.add('run');clearTimeout(timer);if(!held)timer=setTimeout(()=>go(cur+1,1),6000)}
+thumbs.addEventListener('click',e=>{const b=e.target.closest('.th');if(b){const n=+b.dataset.i;go(n,n>cur?1:-1)}});
+document.getElementById('prev').onclick=()=>go(cur-1,-1);
+document.getElementById('next').onclick=()=>go(cur+1,1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1,1);if(e.key==='ArrowLeft')go(cur-1,-1)});
+let x0=null,y0=0;
+hero.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;held=true;hero.classList.add('hold');clearTimeout(timer)},{passive:true});
+hero.addEventListener('touchend',e=>{held=false;hero.classList.remove('hold');if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))go(cur+(dx<0?1:-1),dx<0?1:-1);else restart()});
+hero.addEventListener('mouseenter',()=>{held=true;hero.classList.add('hold');clearTimeout(timer)});
+hero.addEventListener('mouseleave',()=>{held=false;hero.classList.remove('hold');restart()});
+hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=hero.getBoundingClientRect();
+  hero.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));hero.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3))});
+hero.style.setProperty('--px',0);hero.style.setProperty('--py',0);
+const intro=document.getElementById('intro');
+const start=()=>{intro.classList.add('done');go(0,1)};
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+setTimeout(start,reduce?0:1500);
+}
+</script>
+<script>
+{
+const N='#38383d',M='#2b3a66';
+const R=[
+ {k:'t-blanc',n:'T-shirt',c:[['Blanc',''],['Noir','@t-noir'],['Marine',M],['Bleu roi','#3c6ee0'],['Rouge','#c8323a'],['Rose','#f2a7b8']]},
+ {k:'hoodie',n:'Hoodie',c:[['Blanc',''],['Noir',N],['Marine',M],['Gris','#9a9aa2'],['Bordeaux','#7a2436'],['Beige','#d9c7a8']]},
+ {k:'sweat',n:'Sweat',c:[['Blanc',''],['Noir',N],['Marine',M],['Vert','#2f6b4f'],['Beige','#d9c7a8']]},
+ {k:'polo',n:'Polo',c:[['Blanc',''],['Noir',N],['Marine',M],['Bleu ciel','#8cc0ea'],['Rouge','#c8323a']]},
+ {k:'tote',n:'Tote bag',c:[['Naturel',''],['Noir','#4a4a50'],['Marine','#3b4a78']]},
+ {k:'tablier',n:'Tablier',c:[['Blanc',''],['Noir',N],['Marine',M],['Bordeaux','#7a2436']]}
+];
+const sw0={'':'#f4f1ea'};
+const rack=document.getElementById('rack'),info=document.getElementById('tinfo');
+rack.insertAdjacentHTML('beforeend',R.map((r,i)=>{const x=(innerWidth<600?16:10)+i*(innerWidth<600?68:80)/(R.length-1);return `<button class="it" data-i="${i}" aria-label="${r.n}, voir de près" style="--x:${x}%;--zi:${i%2?2:3};--d:${(2.6+i*.37).toFixed(2)}s"><span class="sw"><img src="img/r-${r.k}.webp" alt=""><span class="tint" style="--m:url(img/r-${r.k}.webp)"></span></span></button>`}).join(''));
+const I=[...rack.querySelectorAll('.it')];let sel=-1,col=0;
+const waT='https://wa.me/33753413945?text=';
+function hint(){info.innerHTML='<p class="hint">Touchez une pièce pour la voir de près et choisir sa couleur.</p>'}
+function panel(){const r=R[sel];
+  info.innerHTML=`<h3>${r.n} personnalisé</h3><p class="tech">DTF · DTG · broderie · ${r.c[col][0].toLowerCase()}</p>
+  <div class="tags">${r.c.map((c,j)=>`<button class="tg" data-j="${j}" aria-label="${c[0]}" aria-pressed="${j===col}" style="background:${c[1]===''?(r.k==='tote'?'#e8dcc4':'#f4f1ea'):c[1][0]==='@'?'#18181b':c[1]}"></button>`).join('')}</div>
+  <div class="btns"><a class="btn p" href="devis.html#textile">Demander un devis</a><a class="btn" href="${waT+encodeURIComponent('Bonjour PrintWaveo, je souhaite un devis pour : '+r.n+' personnalisé ('+r.c[col][0]+')')}">WhatsApp</a></div>
+  <button class="back" id="back">Retour au portant</button>`}
+function paint(){const r=R[sel],c=r.c[col][1],it=I[sel],img=it.querySelector('img'),t=it.querySelector('.tint');
+  I.forEach((o,i)=>{if(i!==sel){o.classList.remove('tinted');o.querySelector('img').src='img/r-'+R[i].k+'.webp'}});
+  if(c&&c[0]==='@'){img.src='img/r-'+c.slice(1)+'.webp';it.classList.remove('tinted')}
+  else{img.src='img/r-'+r.k+'.webp';if(c){t.style.setProperty('--c',c);it.classList.add('tinted')}else it.classList.remove('tinted')}}
+function place(){if(sel<0)return;const it=I[sel],rb=rack.getBoundingClientRect(),ib=it.getBoundingClientRect();
+  const cx=parseFloat(it.style.getPropertyValue('--x'))/100*rb.width;
+  const h=it.offsetHeight,sc=Math.min(1.9,(rb.height-70)/h,rb.width*.62/it.offsetWidth);
+  it.style.setProperty('--mx',(rb.width/2-cx)+'px');it.style.setProperty('--sc',sc.toFixed(2))}
+function pick(i){if(i===sel){return}
+  I.forEach(o=>o.classList.remove('on'));sel=(i+R.length)%R.length;col=0;
+  const it=I[sel];rack.classList.add('sel');place();void it.offsetWidth;it.classList.add('on');paint();panel()}
+function clear(){sel=-1;rack.classList.remove('sel');I.forEach(o=>{o.classList.remove('on','tinted');o.querySelector('img').src='img/r-'+R[+o.dataset.i].k+'.webp'});hint()}
+rack.addEventListener('click',e=>{const it=e.target.closest('.it');if(it){const i=+it.dataset.i;i===sel?clear():pick(i)}else clear()});
+info.addEventListener('click',e=>{const t=e.target.closest('.tg');if(t){col=+t.dataset.j;paint();panel()}if(e.target.id==='back')clear()});
+let sx=null,sy=0;
+rack.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+rack.addEventListener('touchend',e=>{if(sx===null||sel<0)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){e.preventDefault();pick(sel+(dx<0?1:-1))}});
+const ro=new ResizeObserver(place);ro.observe(rack);
+hint();
+const SV=[
+ ['impression','Impression professionnelle et édition','Flyers, brochures, cartes de visite, affiches et catalogues, en petite ou grande série.'],
+ ['vitrophanie','Stickers, adhésifs et vitrophanie','Vitrines, adhésifs dépolis, lettrage et étiquettes découpées à vos formes.'],
+ ['finitions','Finitions premium','Dorure, pelliculage soft-touch et gaufrage : la touche qui fait la différence.'],
+ ['evenementiel','Produits événementiels','Roll-up, kakémonos, beach flags, stands et PLV pour vos salons et événements.'],
+ ['uv','Impression UV et personnalisation multisupports','Bois, verre, métal, plexiglas ou coques : impression directe aux couleurs éclatantes.'],
+ ['uvdtf','UV-DTF','Transferts autocollants haute définition pour bouteilles, gourdes, boîtes et objets.'],
+ ['textile','Textile (DTG / DTF)','T-shirts, sweats, tote bags et tenues de travail, de la pièce unique à la série.'],
+ ['laser','Découpe et gravure laser','Gravure sur bois, cuir et acrylique, et découpe précise de vos créations.'],
+ ['signaletique','Signalétique','Plaques de porte, panneaux directionnels et signalétique intérieure ou extérieure.'],
+ ['cylindrique','Objets cylindriques et formes complexes','Gourdes, mugs isothermes et tubes imprimés tout autour de l’objet.'],
+ ['enseigne','Enseignes lumineuses','Lettres découpées et rétroéclairées : votre façade visible de jour comme de nuit.'],
+ ['packaging','Packaging et emballages personnalisés','Boîtes, sacs kraft, étiquettes et rubans à votre image.']
+];
+const tr=document.getElementById('track');
+tr.innerHTML=SV.map(s=>`<article class="card"><div class="ph"><img src="img/s-${s[0]}.webp" alt="${s[1]}" loading="lazy"></div><div class="cb"><h3>${s[1]}</h3><p>${s[2]}</p><div class="cl"><a href="devis.html#${s[0]}">Demander un devis</a><a href="${waT+encodeURIComponent('Bonjour PrintWaveo, je souhaite un devis pour : '+s[1])}">WhatsApp</a></div></div></article>`).join('');
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');cio.unobserve(e.target)}}),{threshold:.15});
+tr.querySelectorAll('.card').forEach(c=>cio.observe(c));
+const step=()=>tr.querySelector('.card').offsetWidth+16;
+document.getElementById('svp').onclick=()=>tr.scrollBy({left:-step(),behavior:'smooth'});
+document.getElementById('svn').onclick=()=>tr.scrollBy({left:step(),behavior:'smooth'});
+const P=[
+ {t:'ph2 w2',i:'p-stylos',n:'Stylos personnalisés'},
+ {t:'co',i:'mug',n:'Mugs',bg:'#13224a'},
+ {t:'co',i:'lumiere',n:'Cartes photo lumineuses',bg:'#c47a2c'},
+ {t:'ph2 w2',i:'p-calendrier',n:'Mini calendriers photo'},
+ {t:'ph2 w2',i:'p-puzzle',n:'Cartes puzzle à message'},
+ {t:'co',i:'porte-cles',n:'Porte-clés',bg:'#e8b3c1',c:'#2a1320'},
+ {t:'co',i:'tshirt',n:'T-shirts',bg:'#8cc0ea',c:'#0e1c3d'}
+];
+const bento=document.getElementById('bento');
+bento.innerHTML=P.map((p,k)=>`<div class="tile ${p.t}" style="--k:${k%4};${p.bg?'--tb:'+p.bg+';':''}${p.c?'--tc:'+p.c:''}"><img src="img/${p.i}.webp" alt="${p.n} PrintWaveo" loading="lazy"><div class="tl"><h3>${p.n}</h3><a href="${waT+encodeURIComponent('Bonjour PrintWaveo, je souhaite un devis pour : '+p.n)}">Devis</a></div></div>`).join('')
+ +`<div class="tile cta w2" style="--k:2"><h3>Une autre idée ?</h3><p>Envoyez-nous votre visuel : nous trouvons le bon support et la bonne technique.</p><a class="btn p" href="${waT+encodeURIComponent('Bonjour PrintWaveo, j’ai une idée de produit personnalisé.')}">Écrire sur WhatsApp</a></div>`;
+bento.querySelectorAll('.tile').forEach(t=>cio.observe(t));
+const xm=document.getElementById('noel');cio.observe(xm);
+const sn=document.getElementById('snow');
+sn.innerHTML=Array.from({length:innerWidth<600?28:55},()=>`<i style="--l:${(Math.random()*100).toFixed(1)}%;--s:${(2+Math.random()*4).toFixed(1)}px;--t:${(7+Math.random()*9).toFixed(1)}s;--d:-${(Math.random()*16).toFixed(1)}s;--x:${(Math.random()*80-40).toFixed(0)}px"></i>`).join('');
+const PR=[
+ ['x-copie','Impressions et photocopies','Vos documents imprimés sur place, rapidement.',['A4 et A3, couleur ou noir et blanc','Scan de vos documents','Reliure et plastification']],
+ ['x-admin','Aide administrative et traduction','Un coup de main pour vos démarches, en français et en tamoul.',['Aide pour vos formulaires et démarches','Traduction tamoul – français (non assermentée)','Rédaction et mise en page de vos courriers']]
+];
+const prg=document.getElementById('prg');
+prg.innerHTML=PR.map(s=>`<article class="card"><div class="ph"><img src="img/${s[0]}.webp" alt="${s[1]}" loading="lazy"></div><div class="cb"><h3>${s[1]}</h3><p>${s[2]}</p><ul>${s[3].map(x=>`<li>${x}</li>`).join('')}</ul><div class="cl"><a href="${waT+encodeURIComponent('Bonjour PrintWaveo, j’ai une question sur : '+s[1])}">Nous écrire sur WhatsApp</a></div></div></article>`).join('');
+prg.querySelectorAll('.card').forEach(c=>cio.observe(c));
+const hd=document.querySelector('header'),lg=document.getElementById('logo');
+new IntersectionObserver(([e])=>{const solid=!e.isIntersecting;hd.classList.toggle('solid',solid);if(solid)lg.src='img/logo-white.webp';else if(window.__tone)lg.src=window.__tone()},{rootMargin:'-70px 0px 0px 0px'}).observe(document.getElementById('hero'));
+}
+</script>
+</body>
+</html>

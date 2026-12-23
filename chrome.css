@@ -1,0 +1,23 @@
+/* Menu, footer and WhatsApp button shared by every page */
+.mb{width:44px;height:44px;border-radius:50%;border:2px solid #f3e9da;background:transparent;color:#f3e9da;cursor:pointer;display:grid;place-items:center}
+.mb svg{width:20px;height:20px}
+.mb:focus-visible,.call:focus-visible,.btn:focus-visible{outline:3px solid #9cc4ff;outline-offset:3px}
+.menu{position:fixed;inset:0;z-index:40;background:var(--navy);color:#f3e9da;display:flex;flex-direction:column;justify-content:center;padding:40px max(8vw,24px);gap:6px;
+  clip-path:circle(0 at calc(100% - 40px) 36px);transition:clip-path .6s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.menu.open{clip-path:circle(150% at calc(100% - 40px) 36px);visibility:visible}
+.menu a{font:800 clamp(30px,7vw,56px)/1.2 Montserrat,sans-serif;text-decoration:none;opacity:0;transform:translateY(20px);transition:opacity .4s,transform .5s}
+.menu.open a{opacity:1;transform:none}
+.menu.open a:nth-child(2){transition-delay:.05s}.menu.open a:nth-child(3){transition-delay:.1s}.menu.open a:nth-child(4){transition-delay:.15s}.menu.open a:nth-child(5){transition-delay:.2s}.menu.open a:nth-child(6){transition-delay:.25s}
+.menu a:hover,.menu a[aria-current=page]{color:#9cc4ff}
+.menu .x{position:absolute;top:14px;right:max(5vw,16px)}
+.foot{background:var(--black);color:#d9d3c8;padding:clamp(36px,5vw,64px) max(5vw,16px) 28px}
+.foot .wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px}
+.foot img{height:44px;width:auto}
+.foot h3{font-family:Montserrat,sans-serif;color:#fff;font-size:15px;margin:0 0 10px}
+.foot p,.foot li{margin:0;font-size:15px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.foot a{text-decoration:none}.foot a:hover{color:#9cc4ff}
+.foot .legal{max-width:1240px;margin:28px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;opacity:.7}
+.wa{position:fixed;right:16px;bottom:16px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:pop .6s 1s both}
+.wa svg{width:30px;height:30px}
+@keyframes pop{from{transform:scale(0)}}

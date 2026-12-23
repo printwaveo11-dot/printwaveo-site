@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Demandez un devis gratuit à PrintWaveo, imprimerie et atelier de personnalisation au 6 rue Pache, Paris 11e.">
+<meta name="theme-color" content="#13224a">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Demander un devis – PrintWaveo</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="chrome.css">
+</head>
+<body data-page="devis">
+<script src="nav.js"></script>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="tag">Devis gratuit</p>
+    <h1>Parlez-nous de votre projet</h1>
+    <p>Décrivez ce que vous souhaitez imprimer ou personnaliser. Nous vous répondons rapidement avec un devis clair et sans engagement.</p>
+  </div>
+</section>
+
+<style>
+.dv{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:900px){.dv{grid-template-columns:minmax(0,1fr)}}
+form{background:#fff;border-radius:20px;padding:clamp(20px,3vw,36px);box-shadow:0 12px 34px rgba(19,34,74,.1);display:grid;gap:18px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}
+label{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font:700 15px Montserrat,sans-serif;color:var(--navy)}
+label small{font:400 14px Lato,sans-serif;color:#5a5a66}
+label>input,label>select,label>textarea,label>.err{flex:1 0 100%}
+input,select,textarea{font:16px Lato,sans-serif;color:var(--ink);background:#faf7f1;border:2px solid #e2d8c6;border-radius:12px;padding:12px 14px;min-height:48px;width:100%;transition:border-color .2s,background .2s}
+textarea{min-height:140px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);background:#fff}
+.req{color:#c8323a}
+.err{color:#c8323a;font:400 14px Lato,sans-serif;display:none}
+.bad .err{display:block}.bad input,.bad select,.bad textarea{border-color:#c8323a}
+.drop{border:2px dashed #c9bda6;border-radius:14px;padding:18px;text-align:center;background:#faf7f1;cursor:pointer;transition:border-color .2s,background .2s}
+.drop:hover,.drop.over{border-color:var(--blue);background:#eef3ff}
+.drop input{display:none}
+.files{list-style:none;margin:8px 0 0;padding:0;font-size:14px;color:#3a3a44;display:grid;gap:4px}
+.pref{display:flex;flex-wrap:wrap;gap:10px}
+.pref label{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:8px;font:400 16px Lato,sans-serif;color:var(--ink);background:#faf7f1;border:2px solid #e2d8c6;border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
+.pref input{flex:none;width:auto;min-height:0;accent-color:var(--navy)}
+.pref label:has(input:checked){border-color:var(--navy);background:#eef0f7}
+form .btn{justify-self:start}
+.side{display:grid;gap:16px}
+.box{background:var(--navy);color:#f3e9da;border-radius:20px;padding:24px}
+.box h2{color:#fff;font-size:22px;margin:0 0 12px}
+.box ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.box.l{background:#fff;color:var(--ink)}
+.box.l h2{color:var(--navy)}
+.box p{margin:0 0 6px}
+.done{display:none;background:#fff;border-radius:20px;padding:clamp(20px,3vw,36px);box-shadow:0 12px 34px rgba(19,34,74,.1)}
+.done.on{display:block;animation:up .6s both}
+.done h2{margin:0 0 8px}
+.done pre{white-space:pre-wrap;background:#faf7f1;border-radius:12px;padding:14px;font:15px/1.5 Lato,sans-serif;margin:14px 0}
+.done .acts{display:flex;flex-wrap:wrap;gap:10px}
+.done .back{background:none;border:0;color:var(--blue);font:700 15px Lato,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px;margin-top:8px}
+</style>
+<section class="sec">
+  <div class="wrap dv">
+    <div>
+      <form id="f" novalidate class="rv">
+        <div class="row">
+          <label id="l-nom">Nom et prénom <span class="req" aria-hidden="true">*</span><input name="nom" autocomplete="name" required><span class="err">Indiquez votre nom.</span></label>
+          <label id="l-tel">Téléphone <span class="req" aria-hidden="true">*</span><input name="tel" type="tel" autocomplete="tel" inputmode="tel" required><span class="err">Indiquez un numéro valide.</span></label>
+        </div>
+        <div class="row">
+          <label id="l-mail">E-mail <small>(facultatif)</small><input name="mail" type="email" autocomplete="email"><span class="err">Cette adresse e-mail n’est pas valide.</span></label>
+          <label>Société <small>(facultatif)</small><input name="soc" autocomplete="organization"></label>
+        </div>
+        <label id="l-srv">Produit ou service <span class="req" aria-hidden="true">*</span><select name="srv" id="srv" required></select><span class="err">Choisissez un produit ou un service.</span></label>
+        <div class="row">
+          <label>Quantité <small>(approximative)</small><input name="qte" inputmode="numeric" placeholder="Ex. 50"></label>
+          <label>Pour quand ? <small>(facultatif)</small><input name="date" type="date" id="date"></label>
+        </div>
+        <label id="l-desc">Votre projet <span class="req" aria-hidden="true">*</span><textarea name="desc" required placeholder="Format, couleurs, support, texte à imprimer…"></textarea><span class="err">Décrivez votre projet en quelques mots.</span></label>
+        <div>
+          <label for="file" style="margin-bottom:6px">Fichiers <small>(logo, visuel, photo – facultatif)</small></label>
+          <div class="drop" id="drop" role="button" tabindex="0">Touchez pour choisir vos fichiers, ou glissez-les ici<input type="file" id="file" multiple accept="image/*,.pdf,.ai,.eps,.svg"></div>
+          <ul class="files" id="files"></ul>
+        </div>
+        <fieldset style="border:0;padding:0;margin:0"><legend style="font:700 15px Montserrat,sans-serif;color:var(--navy);margin-bottom:8px">Comment préférez-vous être recontacté ?</legend>
+          <div class="pref"><label><input type="radio" name="pref" value="WhatsApp" checked>WhatsApp</label><label><input type="radio" name="pref" value="Téléphone">Téléphone</label><label><input type="radio" name="pref" value="E-mail">E-mail</label></div>
+        </fieldset>
+        <button class="btn p" type="submit">Préparer ma demande</button>
+      </form>
+      <div class="done" id="done" aria-live="polite">
+        <h2>Votre demande est prête</h2>
+        <p>Envoyez-la nous sur WhatsApp ou par e-mail. Pensez à y joindre vos fichiers.</p>
+        <pre id="sum"></pre>
+        <div class="acts"><a class="btn p" id="sendwa" href="#">Envoyer sur WhatsApp</a><a class="btn" id="sendmail" href="#">Envoyer par e-mail</a></div>
+        <p style="margin-top:12px;font-size:14px;color:#5a5a66">E-mail : printwaveo11@gmail.com · WhatsApp : 07 53 41 39 45</p>
+        <button class="back" id="edit">Modifier ma demande</button>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="box rv">
+        <h2>Comment ça marche</h2>
+        <ol><li>Vous décrivez votre projet.</li><li>Nous vous envoyons un devis clair et sans engagement.</li><li>Après validation, nous imprimons dans notre atelier.</li><li>Vous récupérez votre commande au 6 rue Pache.</li></ol>
+      </div>
+      <div class="box l rv">
+        <h2>Plus rapide ?</h2>
+        <p>Écrivez-nous directement sur WhatsApp ou passez à l’atelier, du lundi au samedi de 9h00 à 20h00.</p>
+        <p style="margin-top:12px"><a class="btn" href="https://wa.me/33753413945">WhatsApp 07 53 41 39 45</a></p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script>
+{
+const G=[
+ ['Produits personnalisés',[['mug','Mug personnalisé'],['tshirt','T-shirt personnalisé'],['nfc','Carte de visite NFC'],['lumiere','Carte photo lumineuse'],['porte-cles','Porte-clés personnalisé'],['stylos','Stylos personnalisés'],['calendrier','Mini calendrier photo'],['puzzle','Carte puzzle à message'],['noel','Cadeau de Noël']]],
+ ['Services',[['impression','Impression professionnelle et édition'],['stickers','Stickers'],['vitrophanie','Adhésifs et vitrophanie'],['finitions','Finitions premium'],['evenementiel','Produits événementiels'],['uv','Impression UV multisupports'],['uvdtf','UV-DTF'],['textile','Textile (DTG / DTF)'],['laser','Découpe et gravure laser'],['signaletique','Signalétique'],['cylindrique','Objets cylindriques'],['enseigne','Enseigne lumineuse'],['packaging','Packaging et emballages']]],
+ ['Au quotidien',[['copies','Impressions et photocopies'],['admin','Aide administrative et traduction'],['autre','Autre demande']]]
+];
+const srv=document.getElementById('srv');
+srv.innerHTML='<option value="">Choisir…</option>'+G.map(g=>`<optgroup label="${g[0]}">${g[1].map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</optgroup>`).join('');
+const pick=()=>{const h=location.hash.slice(1);if(h&&srv.querySelector(`option[value="${h}"]`))srv.value=h};pick();addEventListener('hashchange',pick);
+const t=new Date();document.getElementById('date').min=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+const f=document.getElementById('f'),done=document.getElementById('done'),drop=document.getElementById('drop'),fi=document.getElementById('file'),fl=document.getElementById('files');
+let names=[];
+const show=list=>{names=[...list].map(x=>x.name);fl.innerHTML='';names.forEach(n=>{const li=document.createElement('li');li.textContent='• '+n;fl.appendChild(li)})};
+drop.onclick=()=>fi.click();drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}};
+fi.onchange=()=>show(fi.files);
+['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>show(e.dataTransfer.files));
+const v=()=>{let ok=true;const d=new FormData(f);
+  const chk=(id,good)=>{document.getElementById(id).classList.toggle('bad',!good);if(!good&&ok){ok=false;document.querySelector('#'+id+' input,#'+id+' select,#'+id+' textarea').focus()}};
+  chk('l-nom',d.get('nom').trim().length>1);
+  chk('l-tel',d.get('tel').replace(/\D/g,'').length>=9);
+  chk('l-mail',!d.get('mail').trim()||/^\S+@\S+\.\S+$/.test(d.get('mail').trim()));
+  chk('l-srv',!!d.get('srv'));
+  chk('l-desc',d.get('desc').trim().length>3);
+  return ok};
+f.addEventListener('input',e=>{const l=e.target.closest('label');if(l)l.classList.remove('bad')});
+f.addEventListener('submit',e=>{e.preventDefault();if(!v())return;const d=new FormData(f);
+  const date=d.get('date')?d.get('date').split('-').reverse().join('/'):'';
+  const L=['Bonjour PrintWaveo, je souhaite un devis.',''];
+  const add=(k,x)=>{x=(x||'').trim();if(x)L.push(k+' : '+x)};
+  add('Nom',d.get('nom'));add('Téléphone',d.get('tel'));add('E-mail',d.get('mail'));add('Société',d.get('soc'));
+  add('Demande',srv.options[srv.selectedIndex].text);add('Quantité',d.get('qte'));add('Pour le',date);
+  L.push('');add('Projet',d.get('desc'));
+  if(names.length){L.push('');add('Fichiers à joindre',names.join(', '))}
+  L.push('');add('Recontact souhaité par',d.get('pref'));
+  const msg=L.join('\n');
+  document.getElementById('sum').textContent=msg;
+  document.getElementById('sendwa').href='https://wa.me/33753413945?text='+encodeURIComponent(msg);
+  document.getElementById('sendmail').href='mailto:printwaveo11@gmail.com?subject='+encodeURIComponent('Demande de devis – '+srv.options[srv.selectedIndex].text)+'&body='+encodeURIComponent(msg);
+  f.style.display='none';done.classList.add('on');done.scrollIntoView({behavior:'smooth',block:'start'})});
+document.getElementById('edit').onclick=()=>{done.classList.remove('on');f.style.display='';f.scrollIntoView({behavior:'smooth'})};
+}
+</script>
+</body>
+</html>
