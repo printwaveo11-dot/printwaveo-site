@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Boutique en ligne PrintWaveo : mugs, gourdes, cartes lumineuses, plexi et puzzles personnalisés avec votre photo. Paiement sécurisé par carte bancaire.">
 <meta name="theme-color" content="#13224a">
@@ -20,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="chrome.css">
-<link rel="stylesheet" href="cart.css">
+<link rel="stylesheet" href="cart.css?v=4">
 <style>
 .trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin:0 0 clamp(28px,4vw,44px)}
 .tr-it{background:#fff;border-radius:18px;padding:18px;display:grid;grid-template-columns:46px minmax(0,1fr);gap:14px;align-items:start;box-shadow:0 8px 22px rgba(19,34,74,.07)}
@@ -56,7 +57,7 @@
 </style>
 </head>
 <body data-page="boutique">
-<script src="nav.js"></script>
+<script src="nav.js?v=4"></script>
 
 <section class="hero">
   <div class="wrap">
@@ -130,6 +131,6 @@ grid.querySelectorAll('.pc').forEach(card=>{
 if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el)setTimeout(()=>el.scrollIntoView(),50);}
 })();
 </script>
-<script src="cart.js"></script>
+<script src="cart.js?v=4"></script>
 </body>
 </html>

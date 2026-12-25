@@ -65,7 +65,7 @@ async function pay(){
     const d=await r.json();
     if(d.url){location.href=d.url;return;}
     throw new Error(d.error||'erreur');
-  }catch(e){alert('Le paiement n\'a pas pu s\'ouvrir. Réessayez, ou utilisez « Commander et payer plus tard ».');btn.disabled=false;btn.textContent='Payer maintenant par carte';}
+  }catch(e){alert('Le paiement n\'a pas pu s\'ouvrir. Réessayez dans un instant.');btn.disabled=false;btn.textContent='Payer maintenant par carte';}
 }
 function payLink(){
   const total=Math.round((sub()+ship())*100);
