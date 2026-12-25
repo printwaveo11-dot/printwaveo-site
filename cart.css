@@ -37,3 +37,5 @@
 .cdr .seg button small{font:400 12px Lato,sans-serif}
 .cdr .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;font:700 15px Montserrat,sans-serif;border:2px solid var(--navy);color:var(--navy);background:transparent;cursor:pointer;text-decoration:none}
 .cdr .btn.p{background:var(--navy);color:#f3e9da}
+.cdr .cards-pay{display:flex;gap:6px;flex-wrap:wrap}
+.cdr .cards-pay i{font:800 11px Montserrat,sans-serif;font-style:normal;background:#f3e9da;color:#13224a;border-radius:6px;padding:4px 8px}

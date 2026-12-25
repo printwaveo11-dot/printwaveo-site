@@ -5,6 +5,8 @@ const KEY='pw_cart_v1';
 const CHECKOUT_URL=window.PW_CHECKOUT_URL||'';
 const WA='33753413945';
 const FREE=50, SHIP=7.9;
+// Liens Stripe « montant du panier » (en attendant le serveur de paiement)
+const PANIER_LINK={r:'https://buy.stripe.com/8x2eVddCzb3804q531eME0u',l:'https://buy.stripe.com/14AaEX0PNefk2cy0MLeME0v'};
 const eur=v=>v.toFixed(2).replace('.',',')+'\u00a0€';
 let st={items:[],mode:'r'};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.items))st=s;}catch(e){}
@@ -47,13 +49,14 @@ function render(){
    <div class="crow"><span>Produits</span><span>${eur(s)}</span></div>
    ${st.mode==='l'?`<div class="crow"><span>Livraison Colissimo</span><span>${sh?eur(sh):'Offerte'}</span></div>${sh?`<p class="cnote">Plus que ${eur(miss)} pour la livraison offerte.</p>`:''}`:''}
    <div class="crow t"><span>Total</span><span>${eur(s+sh)}</span></div>
-   ${CHECKOUT_URL?`<button type="button" class="btn p" id="cpay">Payer maintenant par carte</button>`:''}
-   <button type="button" class="btn ${CHECKOUT_URL?'':'p'}" id="clater">Commander et payer plus tard</button>
+   <button type="button" class="btn p" id="cpay">Payer maintenant par carte</button>
+   <div class="cards-pay" style="justify-content:center"><i>CB</i><i>VISA</i><i>Mastercard</i><i>Apple Pay</i><i>Google Pay</i></div>
+   <button type="button" class="btn" id="clater">Commander et payer plus tard</button>
    <p class="cnote">Votre panier reste enregistré sur ce téléphone ou cet ordinateur : vous pouvez revenir plus tard pour le payer.</p>`;
   body.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const i=st.items[+b.dataset.k];i.qty+=b.dataset.a==='p'?1:-1;
     if(i.qty<=0)st.items.splice(+b.dataset.k,1);save();render();});
   foot.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{st.mode=b.dataset.m;save();render();});
-  if($('cpay'))$('cpay').onclick=pay;
+  $('cpay').onclick=CHECKOUT_URL?pay:payLink;
   $('clater').onclick=later;
 }
 async function pay(){
@@ -65,6 +68,11 @@ async function pay(){
     if(d.url){location.href=d.url;return;}
     throw new Error(d.error||'erreur');
   }catch(e){alert('Le paiement n\'a pas pu s\'ouvrir. Réessayez, ou utilisez « Commander et payer plus tard ».');btn.disabled=false;btn.textContent='Payer maintenant par carte';}
+}
+function payLink(){
+  const total=Math.round((sub()+ship())*100);
+  const ref=(st.items.map(i=>(i.key==='carte-lumineuse'?'lum-'+i.opts.replace(/_/g,'-'):i.key)+'-x'+i.qty).join('_')+'_'+(st.mode==='l'?'LIV':'RET')).replace(/[^A-Za-z0-9_-]/g,'').slice(0,200);
+  location.href=PANIER_LINK[st.mode==='l'?'l':'r']+'?prefilled_amount='+total+'&client_reference_id='+encodeURIComponent(ref);
 }
 function later(){
   $('cfoot').innerHTML=`<div class="cform"><label class="t" for="cnm">Votre nom</label><input id="cnm" autocomplete="name" required>
