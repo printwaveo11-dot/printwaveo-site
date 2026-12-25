@@ -21,13 +21,14 @@
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="chrome.css">
 <style>
-.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:0 0 clamp(24px,4vw,40px)}
-.trust div{background:#fff;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 8px 22px rgba(19,34,74,.07)}
-.trust svg{flex:none;width:26px;height:26px;color:var(--navy)}
-.trust b{display:block;font:700 15px/1.25 Montserrat,sans-serif;color:var(--navy);margin-bottom:2px}
-.trust span{font-size:14px;line-height:1.4}
-.cards-pay{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.cards-pay i{font:800 11px Montserrat,sans-serif;font-style:normal;background:var(--navy);color:#f3e9da;border-radius:6px;padding:3px 7px}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin:0 0 clamp(28px,4vw,44px)}
+.tr-it{background:#fff;border-radius:18px;padding:18px;display:grid;grid-template-columns:46px minmax(0,1fr);gap:14px;align-items:start;box-shadow:0 8px 22px rgba(19,34,74,.07)}
+.tr-ic{width:46px;height:46px;border-radius:14px;background:var(--navy);color:#9cc4ff;display:grid;place-items:center}
+.tr-ic svg{width:24px;height:24px}
+.tr-tx b{display:block;font:700 16px/1.25 Montserrat,sans-serif;color:var(--navy);margin:2px 0 4px}
+.tr-tx p{margin:0;font-size:14.5px;line-height:1.45;color:#2d3a5e}
+.cards-pay{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.cards-pay i{font:800 11px Montserrat,sans-serif;font-style:normal;background:#f3e9da;color:var(--navy);border-radius:6px;padding:4px 8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
 .pc{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 12px 30px rgba(19,34,74,.09);display:flex;flex-direction:column}
 .pc img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#f3ece0}
@@ -66,10 +67,10 @@
 <section class="sec">
   <div class="wrap">
     <div class="trust">
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><div><b>Paiement 100 % sécurisé</b><span>Par carte bancaire, Apple Pay ou Google Pay.</span><div class="cards-pay" aria-label="Cartes acceptées"><i>CB</i><i>VISA</i><i>Mastercard</i></div></div></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><div><b>Retrait en moins de 4&nbsp;h</b><span>Gratuit au 6 rue Pache, Paris 11e, après validation de votre aperçu.</span></div></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h13v10H1zM14 9h4l3 3v4h-7"/><circle cx="5.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg><div><b>Livraison en France</b><span>Colissimo avec suivi, 7,90 €, <b style="display:inline;font:inherit;color:inherit">offerte dès 50 € d'achat</b>. Expédié sous 3 jours ouvrés.</span></div></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><div><b>Aperçu avant fabrication</b><span>Nous vous envoyons le visuel, vous validez, puis nous fabriquons.</span></div></div>
+      <div class="tr-it"><span class="tr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><div class="tr-tx"><b>Paiement 100 % sécurisé</b><p>Par carte bancaire, Apple Pay ou Google Pay.</p><div class="cards-pay" aria-label="Cartes acceptées"><i>CB</i><i>VISA</i><i>Mastercard</i></div></div></div>
+      <div class="tr-it"><span class="tr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><div class="tr-tx"><b>Retrait en moins de 4&nbsp;h</b><p>Gratuit au 6 rue Pache, Paris 11e, après validation de votre aperçu.</p></div></div>
+      <div class="tr-it"><span class="tr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h13v10H1zM14 9h4l3 3v4h-7"/><circle cx="5.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg></span><div class="tr-tx"><b>Livraison en France</b><p>Colissimo avec suivi : 7,90&nbsp;€, offerte dès 50&nbsp;€ d'achat. Expédié sous 3 jours ouvrés.</p></div></div>
+      <div class="tr-it"><span class="tr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div class="tr-tx"><b>Aperçu avant fabrication</b><p>Nous vous envoyons le visuel, vous validez, puis nous fabriquons.</p></div></div>
     </div>
 
     <div class="grid" id="grid"></div>
