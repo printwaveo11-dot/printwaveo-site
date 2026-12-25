@@ -146,8 +146,26 @@ header .mb{border-color:var(--ink);color:var(--ink);transition:color .9s,border-
   </div>
   <div class="prog" id="prog"></div>
 </section>
+<section class="eshop" id="boutique" aria-label="Boutique en ligne">
+  <div class="es-in">
+    <div class="es-it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 14H5L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><div><b>Commandez en ligne</b><span>Choisissez votre produit sur notre boutique en ligne, 24en ligne, 24 h/24.nbsp;h/24.</span></div></div>
+    <div class="es-it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><div><b>Retrait en moins de 4 h</b><span>Retrait gratuit en boutique, 6 rue Pache, en moins de 4&nbsp;h après validation de votre aperçu.</span></div></div>
+    <div class="es-it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><div><b>Paiement par carte bancaire</b><span>Paiement 100 % sécurisé par carte bleue.</span><div class="es-cards" aria-label="Cartes acceptées"><i>CB</i><i>VISA</i><i>Mastercard</i></div></div></div>
+    <div class="es-cta"><a class="btn p" href="https://printwaveo.myshopify.com">Commander en ligne</a></div>
+  </div>
+</section>
 
 <style>
+.eshop{position:relative;z-index:1;background:var(--navy);color:#f3e9da;padding:clamp(28px,4vw,48px) max(5vw,16px)}
+.eshop .es-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;align-items:stretch}
+.eshop .es-it{display:flex;gap:12px;align-items:flex-start;background:#0c1733;border-radius:16px;padding:16px}
+.eshop .es-it svg{flex:none;width:28px;height:28px;color:#8db8ff}
+.eshop b{display:block;font:700 16px/1.25 Montserrat,sans-serif;margin-bottom:4px}
+.eshop .es-it span{font-size:14px;line-height:1.45;opacity:.9}
+.eshop .es-cards{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.eshop .es-cards i{font:800 11px Montserrat,sans-serif;font-style:normal;background:#f3e9da;color:#13224a;border-radius:6px;padding:3px 7px;letter-spacing:.02em}
+.eshop .es-cta{display:flex;align-items:center;justify-content:center}
+.eshop .es-cta .btn{--ink:#f3e9da;--bg:#13224a;width:100%;justify-content:center}
 .band{padding:clamp(40px,6vw,80px) max(5vw,16px);background:var(--beige);color:#15151a}
 .band .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;align-items:center}
 .band h2{font:800 clamp(28px,3.4vw,42px)/1.08 Montserrat,sans-serif;margin:0 0 10px;color:var(--navy)}
@@ -350,6 +368,7 @@ header .mb{border-color:var(--ink);color:var(--ink);transition:color .9s,border-
       <div><b>Téléphone / WhatsApp</b> · 07 53 41 39 45</div>
       <div><b>E-mail</b> · printwaveo11@gmail.com</div>
       <div><b>Instagram</b> · @printwaveo</div>
+      <div><b>Boutique en ligne</b> · retrait en moins de 4 h, paiement sécurisé par carte bancaire</div>
     </div>
   </div>
   <p class="note" style="max-width:1240px;margin-inline:auto">Visuels produits illustratifs, générés par IA.</p>
