@@ -449,5 +449,5 @@ load().then(async()=>{all();calc();bar();
   const look=async()=>{if(document.hidden||D.open)return;try{if(srv.off){await load();all();if(cur)calc(true);return}const r=await api('api/ping');if(r.stamp!==stamp){await load();all();if(cur)calc(true)}}catch(e){if(e.net&&!srv.off){srv={...srv,off:Date.now()};bar()}}};
   setInterval(look,20000);document.addEventListener('visibilitychange',look);
 });
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 })();

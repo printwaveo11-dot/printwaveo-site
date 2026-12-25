@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>PrintWaveo Tarif</title><style>body{margin:0;background:#050B18}</style></head><body><script>
+// removes an old copy of the app kept by the browser, then opens the new one
+(async()=>{try{for(const r of await navigator.serviceWorker.getRegistrations())if(r.scope.includes('/gestion/'))await r.unregister();for(const k of await caches.keys())if(k.startsWith('pw-'))await caches.delete(k)}catch(e){}
+location.replace('/gestion/?v='+Date.now())})()
+</script><noscript><a href="/gestion/" style="color:#fff">PrintWaveo Tarif</a></noscript></body></html>
