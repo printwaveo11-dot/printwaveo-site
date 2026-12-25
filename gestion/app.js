@@ -76,7 +76,7 @@ function sign(start){ // start: the first screen of the app
         let m=!u||!p||(first&&!c)?t('a_empty'):first&&[...p].length<8?t('a_short'):'';
         if(!m){b.disabled=true;try{const r=await api(first?'api/join':'api/login',{user:u,key:await key(u,p),code:c});userName=u;mem('user',u);tok(r.token);owner=true;first=false;if(srv)srv=await api('api/data');bar()}catch(e){m=e.message}b.disabled=false}
         if(m){x.textContent=m;x.hidden=false}else if(pinDone)pinDone(true)};
-      E.querySelector('[data-first]').onclick=()=>{userName=$('#a_u').value;first=!first;draw()};
+      E.querySelector('[data-first]').onclick=()=>{userName=$('#a_u').value;first=!first;draw();$(first?'#a_c':'#a_u').focus()};
     };
     draw();E.showModal();if(!start)$(userName?'#a_p':'#a_u').focus();
   });
