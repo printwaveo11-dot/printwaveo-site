@@ -20,6 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="chrome.css">
+<link rel="stylesheet" href="cart.css">
 <style>
 .trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin:0 0 clamp(28px,4vw,44px)}
 .tr-it{background:#fff;border-radius:18px;padding:18px;display:grid;grid-template-columns:46px minmax(0,1fr);gap:14px;align-items:start;box-shadow:0 8px 22px rgba(19,34,74,.07)}
@@ -46,6 +47,7 @@
 .pay{margin-top:auto;display:flex;flex-direction:column;gap:6px}
 .pay .btn{width:100%;justify-content:center}
 .pay .tot{font-size:14px;color:#3a4363;text-align:center}
+.pay .btn.quick{border-width:2px;font-size:14px;min-height:44px}
 .how{background:var(--navy);color:#f3e9da;border-radius:20px;padding:clamp(22px,3vw,34px);margin-top:clamp(28px,4vw,44px)}
 .how h2{color:#fff;margin:0 0 14px;font-size:clamp(22px,2.6vw,30px)}
 .how ol{margin:0;padding-left:20px;display:grid;gap:8px;line-height:1.5}
@@ -109,7 +111,7 @@ grid.innerHTML=P.map((p,i)=>`<article class="pc" id="${IDS[i]}" data-i="${i}" st
  <div class="bd"><h2>${p.n}</h2><div class="pr"><span class="pv"></span> <small>TTC</small></div><p class="ds">${p.d}</p>
  ${p.lum?seg('Forme',[['Rectangle',0,'Rectangle'],['Cœur',5,'Coeur'],['Rond',5,'Rond']])+seg('Lumière',[['Chaude',0,'Chaude'],['Couleur',5,'Couleur']])+seg('Décor gravé',[['Sans',0,'Sans'],['Avec',5,'Avec']]):''}
  ${seg('Remise',[['Retrait en boutique (gratuit, &lt; 4 h)',0,'r'],['Livraison France',7.9,'l'],['Livraison offerte',0,'f']]).replace(/\+7\.9 €/,'+7,90 €')}
- <div class="pay"><a class="btn p" href="#" rel="noopener">Payer par carte</a><span class="tot"></span></div></div></article>`).join('');
+ <div class="pay"><button type="button" class="btn p add">Ajouter au panier</button><a class="btn quick" href="#" rel="noopener">Payer ce produit seul par carte</a><span class="tot"></span></div></div></article>`).join('');
 grid.querySelectorAll('.pc').forEach(card=>{
   const p=P[+card.dataset.i];
   const upd=()=>{
@@ -123,9 +125,17 @@ grid.querySelectorAll('.pc').forEach(card=>{
     const fb=card.querySelector('.seg:last-of-type [data-k="f"]')||[...card.querySelectorAll('[data-k="f"]')].pop();
     fb.innerHTML='Livraison offerte <small>dès '+min+' pièces</small>';
     card.querySelector('.pv').textContent=eur(price);
-    card.querySelector('.pay a').href=(mode==='l'?set[1]:mode==='f'?set[2]:set[0])+ref;
+    card.querySelector('.pay a.quick').href=(mode==='l'?set[1]:mode==='f'?set[2]:set[0])+ref;
     card.querySelector('.tot').textContent=mode==='l'?'Total : '+eur(price+7.9)+' pour 1 pièce, livraison comprise':mode==='f'?'Livraison offerte : '+min+' pièces = '+eur(price*min)+' (commande dès 50 €)':'Total : '+eur(price)+' – retrait gratuit';
   };
+  card.querySelector('.add').addEventListener('click',()=>{
+    const groups=[...card.querySelectorAll('.seg')].map(g=>g.querySelector('[aria-pressed="true"]'));
+    let price=p.p,opts='',label='';
+    if(p.lum){price=12+groups.slice(0,3).reduce((s,b)=>s+(+b.dataset.v),0);opts=groups.slice(0,3).map(b=>b.dataset.k).join('_');
+      label=groups.slice(0,3).map(b=>b.firstChild.textContent.trim()).join(', ');}
+    const mode=groups[groups.length-1].dataset.k;
+    window.PWCart.add({key:IDS[+card.dataset.i],name:p.n,img:p.img,price,opts,label,qty:1},mode==='r'?'r':'l');
+  });
   card.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
     g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));upd();}));
   upd();
@@ -133,5 +143,6 @@ grid.querySelectorAll('.pc').forEach(card=>{
 if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el)setTimeout(()=>el.scrollIntoView(),50);}
 })();
 </script>
+<script src="cart.js"></script>
 </body>
 </html>

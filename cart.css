@@ -1,0 +1,39 @@
+/* PrintWaveo – panier */
+.cartfab{position:fixed;left:16px;bottom:18px;z-index:60;display:flex;align-items:center;gap:8px;background:var(--navy);color:#f3e9da;border:0;border-radius:999px;padding:0 18px;min-height:56px;font:800 15px Montserrat,sans-serif;box-shadow:0 10px 28px rgba(19,34,74,.35);cursor:pointer}
+.cartfab svg{width:22px;height:22px}
+.cartfab .n{background:#8db8ff;color:#13224a;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+.cartfab[hidden]{display:none}
+.cbg{position:fixed;inset:0;background:rgba(12,23,51,.55);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}
+.cbg.on{opacity:1;pointer-events:auto}
+.cdr{position:fixed;top:0;right:0;bottom:0;width:min(100%,440px);background:#f7f1e6;z-index:71;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.cdr.on{transform:none}
+.cdr header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;background:var(--navy);color:#fff}
+.cdr header h2{margin:0;font-size:20px;color:#fff}
+.cdr header button{background:none;border:2px solid #f3e9da;color:#f3e9da;border-radius:50%;width:40px;height:40px;font-size:20px;cursor:pointer}
+.cbody{flex:1;overflow:auto;padding:16px 20px;display:grid;gap:12px;align-content:start}
+.ci{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:10px}
+.ci img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.ci b{font:700 14px/1.25 Montserrat,sans-serif;color:var(--navy);display:block}
+.ci small{color:#5a6278;display:block}
+.qt{display:flex;align-items:center;gap:6px}
+.qt button{width:34px;height:34px;border-radius:50%;border:2px solid var(--navy);background:#fff;color:var(--navy);font:800 16px Montserrat,sans-serif;cursor:pointer}
+.qt span{min-width:20px;text-align:center;font-weight:700}
+.cfoot{padding:16px 20px 22px;background:#fff;display:grid;gap:10px;box-shadow:0 -8px 22px rgba(19,34,74,.08)}
+.cfoot .seg button{flex:1}
+.crow{display:flex;justify-content:space-between;font-size:15px}
+.crow.t{font:800 18px Montserrat,sans-serif;color:var(--navy)}
+.cfoot .btn{width:100%;justify-content:center}
+.cnote{font-size:13px;color:#5a6278;margin:0}
+.cempty{text-align:center;color:#5a6278;padding:30px 0}
+.cform{display:grid;gap:8px}
+.cform input,.cform textarea{font:15px Lato,sans-serif;padding:12px;border:1px solid #d8c9b2;border-radius:10px;width:100%;box-sizing:border-box}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#13224a;color:#fff;padding:12px 18px;border-radius:999px;z-index:80;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.cdr .opt{display:grid;gap:6px}
+.cdr .opt label.t,.cform label.t{font:700 13px Montserrat,sans-serif;color:var(--navy)}
+.cdr .seg{display:flex;flex-wrap:wrap;gap:6px}
+.cdr .seg button{font:700 13px Montserrat,sans-serif;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 12px;min-height:40px;cursor:pointer}
+.cdr .seg button[aria-pressed="true"]{background:var(--navy);color:#f3e9da}
+.cdr .seg button small{font:400 12px Lato,sans-serif}
+.cdr .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;font:700 15px Montserrat,sans-serif;border:2px solid var(--navy);color:var(--navy);background:transparent;cursor:pointer;text-decoration:none}
+.cdr .btn.p{background:var(--navy);color:#f3e9da}
