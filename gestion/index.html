@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>PrintWaveo Tarif</title>
+<script>if(location.protocol==='http:'&&/printwaveo\.fr$/.test(location.hostname))location.replace('https:'+location.href.slice(5))</script><meta name="robots" content="noindex"><meta name="theme-color" content="#050B18"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PrintWaveo"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="stylesheet" href="style.css"></head><body>
+<header id="top">
+  <img class="logo" src="logo.webp" alt="PrintWaveo">
+  <div class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+    <input id="q" type="text" autocomplete="off" spellcheck="false" enterkeyhint="search"><button id="qx" hidden>×</button></div>
+  <div class="lang" role="group" aria-label="Langue"><button data-l="fr">FR</button><button data-l="en">EN</button></div>
+  <button id="site" hidden></button>
+  <button id="new" class="btn yellow"></button>
+  <button id="cfg" class="btn ghost"></button>
+  <button id="lock" class="btn ghost" hidden></button>
+</header>
+<p id="off" hidden></p>
+<main>
+  <nav id="cats"></nav>
+  <section id="list" tabindex="-1"></section>
+  <aside id="side"><div id="calc"></div><div id="cart"></div></aside>
+</main>
+<div id="inst" hidden><span></span><button aria-label="OK">×</button></div>
+<dialog id="dlg"></dialog><dialog id="pin"></dialog><div id="toast" role="status"></div>
+<script src="config.js"></script><script src="calc.js"></script><script src="catalogue.js"></script><script src="app.js"></script>
+</body></html>
