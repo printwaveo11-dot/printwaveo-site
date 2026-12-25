@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="chrome.css">
-<link rel="stylesheet" href="cart.css?v=6">
+<link rel="stylesheet" href="cart.css?v=7">
 <style>
 .trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin:0 0 clamp(28px,4vw,44px)}
 .tr-it{background:#fff;border-radius:18px;padding:18px;display:grid;grid-template-columns:46px minmax(0,1fr);gap:14px;align-items:start;box-shadow:0 8px 22px rgba(19,34,74,.07)}
@@ -109,7 +109,7 @@ grid.innerHTML=P.map((p,i)=>`<article class="pc" id="${IDS[i]}" data-i="${i}" st
  <img src="${p.img}" alt="${p.n} PrintWaveo" loading="lazy" width="600" height="600">
  <div class="bd"><h2>${p.n}</h2><div class="pr"><span class="pv"></span> <small>TTC</small></div><p class="ds">${p.d}</p>
  ${p.lum?seg('Forme',[['Rectangle',0,'Rectangle'],['Cœur',5,'Coeur'],['Rond',5,'Rond']])+seg('Lumière',[['Chaude',0,'Chaude'],['Couleur',5,'Couleur']])+seg('Décor gravé',[['Sans',0,'Sans'],['Avec',5,'Avec']]):''}
- <div class="pay"><button type="button" class="btn p add">Ajouter au panier</button></div></div></article>`).join('');
+ <div class="ptxt"><label for="pn${i}">Prénom (facultatif)</label><input id="pn${i}" class="pn" maxlength="40" autocomplete="off" placeholder="Ex. Chloé"><label for="pm${i}">Message (facultatif)</label><textarea id="pm${i}" class="pm" rows="2" maxlength="200" placeholder="Ex. Joyeux anniversaire Maman"></textarea><small>Vous enverrez votre photo après le paiement.</small></div><div class="pay"><button type="button" class="btn p add">Ajouter au panier</button></div></div></article>`).join('');
 grid.querySelectorAll('.pc').forEach(card=>{
   const p=P[+card.dataset.i];
   const upd=()=>{
@@ -122,7 +122,7 @@ grid.querySelectorAll('.pc').forEach(card=>{
     let price=p.p,opts='',label='';
     if(p.lum){price=12+groups.slice(0,3).reduce((s,b)=>s+(+b.dataset.v),0);opts=groups.slice(0,3).map(b=>b.dataset.k).join('_');
       label=groups.slice(0,3).map(b=>b.firstChild.textContent.trim()).join(', ');}
-    window.PWCart.add({key:IDS[+card.dataset.i],name:p.n,img:p.img,price,opts,label,qty:1});
+    window.PWCart.add({key:IDS[+card.dataset.i],name:p.n,img:p.img,price,opts,label,qty:1,prenom:card.querySelector('.pn').value,msg:card.querySelector('.pm').value});card.querySelector('.pn').value='';card.querySelector('.pm').value='';
   });
   card.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
     g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));upd();}));
@@ -131,6 +131,6 @@ grid.querySelectorAll('.pc').forEach(card=>{
 if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el)setTimeout(()=>el.scrollIntoView(),50);}
 })();
 </script>
-<script src="cart.js?v=6"></script>
+<script src="cart.js?v=7"></script>
 </body>
 </html>

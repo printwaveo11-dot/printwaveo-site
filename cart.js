@@ -33,14 +33,14 @@ $('cfab').onclick=open;$('cx').onclick=close;$('cbg').onclick=close;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 
 function summary(){
-  return st.items.map(i=>`- ${i.qty} × ${i.name}${i.label?' ('+i.label+')':''} : ${eur(i.price*i.qty)}`).join('\n')+
+  return st.items.map(i=>`- ${i.qty} × ${i.name}${i.label?' ('+i.label+')':''} : ${eur(i.price*i.qty)}${i.prenom?'\n   Prénom : '+i.prenom:''}${i.msg?'\n   Message : '+i.msg:''}`).join('\n')+
    `\nMode : ${st.mode==='l'?'Livraison France'+(ship()?' (+7,90 €)':' (offerte)'):'Retrait en boutique'}\nTotal : ${eur(sub()+ship())}`;
 }
 function render(){
   $('cn').textContent=count();$('cfab').hidden=count()===0;
   const body=$('cbody'),foot=$('cfoot');
   if(!st.items.length){body.innerHTML='<p class="cempty">Votre panier est vide.</p>';foot.innerHTML='';return;}
-  body.innerHTML=st.items.map((i,k)=>`<div class="ci"><img src="${esc(i.img)}" alt=""><div><b>${esc(i.name)}</b>${i.label?`<small>${esc(i.label)}</small>`:''}<small>${eur(i.price)} / pièce</small></div>
+  body.innerHTML=st.items.map((i,k)=>`<div class="ci"><img src="${esc(i.img)}" alt=""><div><b>${esc(i.name)}</b>${i.label?`<small>${esc(i.label)}</small>`:''}${i.prenom?`<small>Prénom : ${esc(i.prenom)}</small>`:''}${i.msg?`<small>Message : ${esc(i.msg)}</small>`:''}<small>${eur(i.price)} / pièce</small></div>
    <div class="qt"><button type="button" data-a="m" data-k="${k}" aria-label="Moins">−</button><span>${i.qty}</span><button type="button" data-a="p" data-k="${k}" aria-label="Plus">+</button></div></div>`).join('');
   const s=sub(),sh=ship(),miss=FREE-s;
   foot.innerHTML=`<div class="opt"><label class="t">Remise</label><div class="seg" role="group" aria-label="Remise">
@@ -88,7 +88,7 @@ function later(){
   $('cbk').onclick=render;
 }
 window.PWCart={
-  add(item,mode){const f=st.items.find(i=>i.key===item.key&&i.opts===item.opts);if(f)f.qty+=item.qty;else st.items.push(item);
+  add(item,mode){item.prenom=(item.prenom||'').trim();item.msg=(item.msg||'').trim();const f=st.items.find(i=>i.key===item.key&&i.opts===item.opts&&(i.prenom||'')===item.prenom&&(i.msg||'')===item.msg);if(f)f.qty+=item.qty;else st.items.push(item);
     if(mode)st.mode=mode;save();render();const t=$('ctoast');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1400);},
   open, clear(){st.items=[];save();render();}
 };

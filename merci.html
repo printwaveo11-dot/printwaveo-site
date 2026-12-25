@@ -20,7 +20,7 @@
 .ok{width:64px;height:64px;border-radius:50%;background:#2fbf71;color:#fff;display:grid;place-items:center;margin-bottom:14px}
 .ok svg{width:34px;height:34px}
 </style>
-<link rel="stylesheet" href="cart.css?v=6">
+<link rel="stylesheet" href="cart.css?v=7">
 </head>
 <body data-page="boutique">
 <script src="nav.js?v=4"></script>
@@ -49,9 +49,14 @@
 (function(){
   const id=new URLSearchParams(location.search).get('commande')||'';
   const ref=id?' (réf. '+id.slice(-8)+')':'';
-  document.getElementById('wa').href='https://wa.me/33753413945?text='+encodeURIComponent('Bonjour PrintWaveo, je viens de payer ma commande en ligne'+ref+'. Voici ma photo et mon texte :');
+  let lines='';
+  try{const s=JSON.parse(localStorage.getItem('pw_cart_v1')||'null');
+    if(s&&s.items&&s.items.length){lines='\nMa commande :\n'+s.items.map(i=>'- '+i.qty+' × '+i.name+(i.label?' ('+i.label+')':'')+(i.prenom?'\n   Prénom : '+i.prenom:'')+(i.msg?'\n   Message : '+i.msg:'')).join('\n')+'\nMode : '+(s.mode==='l'?'Livraison':'Retrait en boutique');
+      sessionStorage.setItem('pw_last_order',lines);}
+    else lines=sessionStorage.getItem('pw_last_order')||'';}catch(e){}
+  document.getElementById('wa').href='https://wa.me/33753413945?text='+encodeURIComponent('Bonjour PrintWaveo, je viens de payer ma commande en ligne'+ref+'.'+lines+'\nVoici ma photo :');
 })();
 </script>
-<script src="cart.js?v=6"></script>
+<script src="cart.js?v=7"></script>
 </body>
 </html>

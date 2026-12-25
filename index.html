@@ -36,7 +36,7 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
-<link rel="stylesheet" href="cart.css?v=6">
+<link rel="stylesheet" href="cart.css?v=7">
 </head>
 <body data-page="home">
 <script src="nav.js?v=4"></script>
@@ -551,6 +551,6 @@ const hd=document.querySelector('header'),lg=document.getElementById('logo');
 new IntersectionObserver(([e])=>{const solid=!e.isIntersecting;hd.classList.toggle('solid',solid);if(solid)lg.src='img/logo-white.webp';else if(window.__tone)lg.src=window.__tone()},{rootMargin:'-70px 0px 0px 0px'}).observe(document.getElementById('hero'));
 }
 </script>
-<script src="cart.js?v=6"></script>
+<script src="cart.js?v=7"></script>
 </body>
 </html>
