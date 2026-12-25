@@ -88,7 +88,7 @@ function update(p,m){
 function create(s,C){
   const id='sw-'+s.r.toLowerCase().replace(/[^a-z0-9-]/g,'-'),cat=CAT[s.c]||s.c;if(!C.some(c=>c.id===cat))return null;
   const p={cat,id,name:s.n||s.r,desc:s.d||'',type:'unit',variants:[{name:''}]};if(s.img)p.img=s.img;
-  if(s.u&&s.u!=='pièce')p.unitLabel=s.u==='m²'?'m²':/[sx]$/.test(s.u)?s.u:s.u+'s';
+  if(s.u&&s.u!=='pièce')p.unitLabel=s.u==='m²'?'m²':/[sx]$/.test(s.u)?s.u:/eau$/.test(s.u)?s.u+'x':s.u+'s';
   const n=s.k.length,V_=s.k.map((c,j)=>({name:n>1?c.n||'':'',g:i=>tx(s,s.p[i][j])}));
   if(s.from){const v=s.p.flat().filter(x=>x!=null);return Object.assign(p,{type:'quote',from:tx(s,Math.min(...v)),variants:undefined,note:'Les prix « dès » dépendent de la taille et du dessin. Devis gratuit.'})}
   if(s.y==='lot'){p.type='lot';delete p.unitLabel;p.lots=s.q.map(q=>[q,int(q)]);p.variants=V_.map(v=>({name:v.name,prices:s.q.map((_,i)=>v.g(i))}))}

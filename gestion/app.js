@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s),B=window.CATALOGUE,VERSION='2.0',API=(window.PW_API||'').replace(/\/$/,'');
 const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mem=(k,v)=>{try{if(v===undefined)return localStorage.getItem('pw-'+k);localStorage.setItem('pw-'+k,v)}catch(e){return null}};
-let lang=mem('lang')||'fr';
+let lang=mem('lang')||(/^en/i.test(navigator.language||'')?'en':'fr');
 const W={
 ph:['Produit et quantité, par exemple : carte de visite 75','Product and quantity, for example: business card 75'],add:['+ Nouveau produit','+ New product'],cfg:['Réglages','Settings'],all:['Tous les produits','All products'],
 none:['Aucun produit trouvé pour « {0} ».','No product found for “{0}”.'],noneTip:['Essayez un mot plus court, ou ajoutez ce produit.','Try a shorter word, or add this product.'],found:['{0} produits trouvés','{0} products found'],found1:['1 produit trouvé','1 product found'],
