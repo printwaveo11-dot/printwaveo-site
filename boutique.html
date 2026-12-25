@@ -89,6 +89,8 @@
   </div>
 </section>
 
+<script>document.write('<script src="tarif-logiciel.js?t='+Math.floor(Date.now()/6e4)+'"><\/script>')</script>
+<script src="tarif-sync.js?v=1"></script>
 <script>
 (function(){
 const P=[
@@ -105,7 +107,8 @@ const eur=v=>v.toFixed(2).replace('.',',')+' €';
 const seg=(name,opts)=>`<div class="opt"><label class="t">${name}</label><div class="seg" role="group" aria-label="${name}">${opts.map((o,i)=>`<button type="button" data-v="${o[1]}" data-k="${o[2]}" aria-pressed="${i===0}">${o[0]}${o[1]?` <small>+${o[1]} €</small>`:''}</button>`).join('')}</div></div>`;
 const grid=document.getElementById('grid');
 const IDS=['mug-photo', 'mug-magique', 'gourde-inox', 'carte-lumineuse', 'bloc-plexi', 'puzzle-photo', 'carte-uv'];
-grid.innerHTML=P.map((p,i)=>`<article class="pc" id="${IDS[i]}" data-i="${i}" style="scroll-margin-top:90px">
+P.forEach((p,i)=>{if(p.lum)p.p=12;const v=window.PW_prix1&&window.PW_prix1(IDS[i]);if(v===null)p.off=true;else if(v!==undefined)p.p=v;}); // prix du logiciel
+grid.innerHTML=P.map((p,i)=>`<article class="pc" id="${IDS[i]}" data-i="${i}" style="scroll-margin-top:90px${p.off?';display:none':''}">
  <img src="${p.img}" alt="${p.n} PrintWaveo" loading="lazy" width="600" height="600">
  <div class="bd"><h2>${p.n}</h2><div class="pr"><span class="pv"></span> <small>TTC</small></div><p class="ds">${p.d}</p>
  ${p.lum?seg('Forme',[['Rectangle',0,'Rectangle'],['Cœur',5,'Coeur'],['Rond',5,'Rond']])+seg('Lumière',[['Chaude',0,'Chaude'],['Couleur',5,'Couleur']])+seg('Décor gravé',[['Sans',0,'Sans'],['Avec',5,'Avec']]):''}
@@ -114,13 +117,13 @@ grid.querySelectorAll('.pc').forEach(card=>{
   const p=P[+card.dataset.i];
   const upd=()=>{
     const groups=[...card.querySelectorAll('.seg')].map(g=>g.querySelector('[aria-pressed="true"]'));
-    const price=p.lum?12+groups.reduce((s,b)=>s+(+b.dataset.v),0):p.p;
+    const price=p.lum?p.p+groups.reduce((s,b)=>s+(+b.dataset.v),0):p.p;
     card.querySelector('.pv').textContent=eur(price);
   };
   card.querySelector('.add').addEventListener('click',()=>{
     const groups=[...card.querySelectorAll('.seg')].map(g=>g.querySelector('[aria-pressed="true"]'));
     let price=p.p,opts='',label='';
-    if(p.lum){price=12+groups.slice(0,3).reduce((s,b)=>s+(+b.dataset.v),0);opts=groups.slice(0,3).map(b=>b.dataset.k).join('_');
+    if(p.lum){price=p.p+groups.slice(0,3).reduce((s,b)=>s+(+b.dataset.v),0);opts=groups.slice(0,3).map(b=>b.dataset.k).join('_');
       label=groups.slice(0,3).map(b=>b.firstChild.textContent.trim()).join(', ');}
     window.PWCart.add({key:IDS[+card.dataset.i],name:p.n,img:p.img,price,opts,label,qty:1,prenom:card.querySelector('.pn').value,msg:card.querySelector('.pm').value});card.querySelector('.pn').value='';card.querySelector('.pm').value='';
   });

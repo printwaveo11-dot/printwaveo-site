@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tous les tarifs PrintWaveo, imprimerie à Paris 11e : photocopies, impressions, cartes de visite, flyers, stickers, textile, cadeaux personnalisés, gravure laser, bâches.">
+<meta name="theme-color" content="#13224a">
+<link rel="canonical" href="https://www.printwaveo.fr/tarif.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Tous nos tarifs – PrintWaveo, imprimerie Paris 11e">
+<meta property="og:description" content="Tous nos prix, par catégorie et selon la quantité.">
+<meta property="og:url" content="https://www.printwaveo.fr/tarif.html">
+<meta property="og:image" content="https://www.printwaveo.fr/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Tous nos tarifs – PrintWaveo, imprimerie Paris 11e</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="chrome.css">
+<link rel="stylesheet" href="cart.css?v=7">
+<style>
+.hero{padding-block:30px 26px!important}
+.lst{padding:0 clamp(16px,4vw,40px) 60px}
+[hidden]{display:none!important}
+.tb{position:sticky;top:0;z-index:20;background:#f8f1e6;margin:0 calc(50% - 50vw);padding:12px calc(50vw - 50%) 10px;overflow:hidden;border-bottom:1px solid #e6d9c4}
+.tb input{font:17px Lato,sans-serif;padding:13px 16px;border:2px solid #d8c9b2;border-radius:14px;width:100%;box-sizing:border-box;background:#fff;color:#13224a}
+.tb input:focus{outline:none;border-color:var(--navy)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chips a{flex:none;font:700 13.5px Montserrat,sans-serif;color:var(--navy);background:#fff;border:2px solid var(--navy);border-radius:999px;padding:8px 14px;text-decoration:none;white-space:nowrap}
+.cat{scroll-margin-top:128px;padding-top:26px}
+.cat h2{font:800 23px/1.2 Montserrat,sans-serif;color:var(--navy);margin:0 0 12px}
+.it{background:#fff;border-radius:14px;margin-bottom:9px;box-shadow:0 5px 16px rgba(19,34,74,.06);overflow:hidden}
+.it summary,.it .one{display:flex;gap:14px;align-items:center;padding:14px 16px;min-height:26px;color:var(--navy)}
+.it summary{cursor:pointer;list-style:none}.it summary::-webkit-details-marker{display:none}
+.it summary::after{content:"";flex:none;width:9px;height:9px;border:solid var(--navy);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .15s}
+.it[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.it summary:focus-visible{outline:3px solid #3b8bff;outline-offset:-3px;border-radius:14px}
+.it b{font:700 16px/1.25 Montserrat,sans-serif;flex:1}
+.it b small{display:block;font:400 14px/1.35 Lato,sans-serif;color:#4c5570;margin-top:3px}
+.it em{font:800 16px Montserrat,sans-serif;white-space:nowrap}.it em small{font:400 14px Lato,sans-serif;color:#4c5570}
+.in{padding:0 16px 16px;color:#2d3a5e;font-size:15px;line-height:1.45}.in p{margin:0 0 10px}
+.sc{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.in table{border-collapse:collapse;width:100%;font-size:16px;margin-bottom:12px}
+.in th,.in td{padding:9px 8px;border-bottom:1px solid #eee5d6;text-align:right;color:var(--navy)}
+.in th{font:700 13.5px/1.25 Montserrat,sans-serif;vertical-align:bottom}.in td{font-weight:700;white-space:nowrap}
+.in th:first-child,.in td:first-child{text-align:left;padding-left:0;font-weight:400;position:sticky;left:0;background:#fff}
+.in .sm td:first-child{white-space:normal}
+.in td s{color:#8d94a8;font-weight:400;text-decoration:none}
+.in .btn{display:inline-flex}
+.nt{font-size:14.5px;color:#4c5570}
+.vide{padding:24px 0}
+@media(min-width:900px){.in{max-width:760px}}
+</style>
+</head>
+<body data-page="catalogue">
+<script src="nav.js?v=4"></script>
+<section class="hero">
+  <div class="wrap">
+    <h1>Tous nos tarifs</h1>
+    <p>Prix TTC. Touchez un produit pour voir ses prix selon la quantité.</p>
+  </div>
+</section>
+<section class="lst"><div class="wrap">
+  <div class="tb"><input type="search" id="q" placeholder="Chercher : photocopie, flyer, mug…" aria-label="Chercher un produit"><nav class="chips" id="chips" aria-label="Catégories"></nav></div>
+  <div id="app"></div>
+</div></section>
+
+<script src="catalogue-data.js?v=4"></script>
+<script>document.write('<script src="tarif-logiciel.js?t='+Math.floor(Date.now()/6e4)+'"><\/script>')</script>
+<script src="tarif-sync.js?v=1"></script>
+<script>
+// Liste de tous les prix. Les prix viennent du logiciel de la boutique (voir README.md).
+(function(){
+const FIRST=['impressions','cartes-visite','flyers-affiches','menus','depliants','stickers','textile','objets-uv','gravure','baches','plaques','enseignes','cartes-metal-nfc','laser','administratif'];
+const LAST=['packs','packs-uv-laser'];
+const rk=c=>{const i=FIRST.indexOf(c.id);return i>=0?i:LAST.includes(c.id)?90+LAST.indexOf(c.id):50};
+const C=[...window.PW_CATS].sort((a,b)=>rk(a)-rk(b)),P=window.PW_PRODUCTS;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const eur=v=>v==null?'<s>–</s>':(Math.abs(v-Math.round(v))<.004?String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g,'\u00a0'):v.toFixed(2).replace('.',','))+'\u00a0€';
+const row=(a,l)=>`<tr><td>${a}</td>${l.map(v=>`<td>${eur(v)}</td>`).join('')}</tr>`;
+const tab=(h,rows,c='')=>`<div class="sc"><table class="${c}"><tr>${h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr>${rows.join('')}</table></div>`;
+const all=p=>p.type==='quote'?[p.from]:(p.variants||[]).flatMap(v=>p.type==='unit'?(p.axes?v.sizes.map(s=>s[1]):[v.price]):p.type==='page'?(v.tiers?v.tiers.map(t=>t[1]):[v.next]):v.prices).filter(x=>x!=null);
+function body(p){
+  const V=p.variants||[],n=V.map(v=>v.name||'Prix');
+  if(p.type==='tier')return `<p>${p.unitLabel==='m²'?'Prix au m².':p.cat==='impressions'?'Prix par page.':'Prix pour 1 pièce.'}</p>`+tab(['Quantité',...n],p.tiers.map((t,i)=>row(esc(t[1]),V.map(v=>v.prices[i]))));
+  if(p.type==='lot')return '<p>Prix pour toute la quantité.</p>'+tab(['Quantité',...n],p.lots.map((l,i)=>row(esc(l[1]),V.map(v=>v.prices[i]))));
+  if(p.type==='page'){
+    const T=[...new Set(V.flatMap(v=>v.tiers?v.tiers.map(t=>t[0]):[1]))].sort((a,b)=>a-b),at=(v,q)=>{let r=v.next;(v.tiers||[]).forEach(t=>{if(t[0]<=q)r=t[1]});return r};
+    const f=V.length?Math.round((V[0].first-V[0].next)*100)/100:0,same=V.every(v=>Math.abs(v.first-v.next-f)<.004);
+    return `<p>Prix par page${f>0&&same?`. 1<sup>re</sup> page : ${eur(f)} de plus`:''}.</p>`+tab(['',...T.map((q,i)=>i===T.length-1&&i?q+' et plus':T[i+1]?`${q} à ${T[i+1]-1}`:'Prix')],V.map(v=>row(esc(v.name),T.map(q=>at(v,q)))),'sm');
+  }
+  if(p.axes){const S=[...new Set(V.flatMap(v=>v.sizes.map(s=>s[0])))];return tab([p.axes[1],...n],S.map(z=>row(esc(z),V.map(v=>(v.sizes.find(s=>s[0]===z)||[])[1]))))}
+  if(p.type==='unit')return tab(['','Prix'],V.map(v=>row(esc(v.name),[v.price])),'sm');
+  return '';
+}
+function item(p){
+  const v=all(p),m=Math.min(...v),many=v.length>1||p.type==='quote',go=`<a class="btn p" href="catalogue.html?p=${encodeURIComponent(p.id)}">${p.type==='quote'?'Demander un devis':'Commander en ligne'}</a>`;
+  if(!v.length)return'';
+  const min=p.min_total>m?`<p>Commande minimum : ${eur(p.min_total)}.</p>`:'';
+  return `<details class="it" id="t-${esc(p.id)}"><summary><b>${esc(p.name)}</b><em>${many?'<small>dès</small> ':''}${eur(m)}</em></summary><div class="in">${p.desc?`<p>${esc(p.desc)}</p>`:''}${body(p)}${min}${p.was?`<p>Prix séparément : ${eur(p.was)}.</p>`:''}${p.note?`<p class="nt">${esc(p.note)}</p>`:''}${go}</div></details>`;
+}
+const app=document.getElementById('app'),chips=document.getElementById('chips'),q=document.getElementById('q');
+const norm=s=>String(s||'').toLowerCase().replace(/œ/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/t-shirt/g,'t-shirt tshirt');
+const stem=w=>w.length>3?w.replace(/[sx]$/,''):w;
+const T=new Map(P.map(p=>[p,norm([p.name,p.desc,(C.find(c=>c.id===p.cat)||{}).name,...(p.variants||[]).map(v=>v.name)].join(' '))]));
+const L=C.filter(c=>P.some(p=>p.cat===c.id));
+function draw(){
+  const w=norm(q.value).split(/[^a-z0-9]+/).filter(x=>x.length>1&&!['de','du','des','le','la','les','un','une','en','et','pour','avec','sur'].includes(x)).map(stem).filter((x,i,a)=>!(x==='shirt'&&a.includes('tshirt')));
+  const hit=p=>w.every(x=>T.get(p).includes(x)),inName=p=>w.filter(x=>norm(p.name).includes(x)).length-norm(p.name).startsWith('pack')*.5,F=w.length?P.filter(hit):P;
+  chips.hidden=w.length>0;
+  if(w.length){const S=[...F].sort((a,b)=>inName(b)-inName(a));app.innerHTML=S.length?`<div class="cat">${S.map(item).join('')}</div>`:'<p class="vide">Aucun produit trouvé. Demandez-nous, nous faisons aussi du sur-mesure : 07 53 41 39 45.</p>';if(S.length<4)app.querySelectorAll('details').forEach(d=>d.open=true)}
+  else app.innerHTML=L.map(c=>`<section class="cat" id="c-${esc(c.id)}"><h2>${esc(c.name)}</h2>${P.filter(p=>p.cat===c.id).map(item).join('')}</section>`).join('');
+}
+chips.innerHTML=L.map(c=>`<a href="#c-${esc(c.id)}">${esc(c.name.replace(/ : .*/,x=>c.id==='gravure'||c.id==='laser'?x:''))}</a>`).join('');
+let t;q.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{draw();if(q.value&&scrollY>app.offsetTop)scrollTo(0,app.offsetTop-120)},80)});
+draw();
+if(location.hash){const e=document.getElementById(location.hash.slice(1));if(e)e.scrollIntoView()}
+})();
+</script>
+</body>
+</html>
