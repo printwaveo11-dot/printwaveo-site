@@ -7,19 +7,19 @@
 //  quote : sur devis (prix « dès »).
 window.PW_CATS=[
  {id:'packs',name:"Offres d'ouverture",desc:'Des packs prêts pour lancer votre activité ou préparer votre événement.',img:'img/s-evenementiel.webp'},
- {id:'packs-uv-laser',name:'Packs impression UV et laser',desc:'Nos exemples de packs, à adapter avec vos couleurs et votre logo.',img:'img/p-stylos.webp'},
+ {id:'packs-uv-laser',name:'Packs impression UV et laser',desc:'Nos exemples de packs, à adapter avec vos couleurs et votre logo.',img:'img/p/c-packs-uv-laser.webp'},
  {id:'impressions',name:'Photocopies, impressions, scans',desc:'Sans rendez-vous, depuis votre papier, clé USB, e-mail ou téléphone.',img:'img/x-copie.webp'},
  {id:'cartes-visite',name:'Cartes de visite',desc:'Papier 350 g brillant ou mat, 85 x 55 mm.',img:'img/s-impression.webp'},
- {id:'cartes-metal-nfc',name:'Cartes en métal et NFC',desc:'Gravées au laser ou imprimées en couleur UV.',img:'img/nfc.webp'},
- {id:'flyers-affiches',name:'Flyers et affiches',desc:'Flyers en couleur, papier 135 g brillant ou mat.',img:'img/s-impression.webp'},
- {id:'menus',name:'Menus de restaurant',desc:'Papier 350 g, pelliculage brillant ou mat compris.',img:'img/s-finitions.webp'},
+ {id:'cartes-metal-nfc',name:'Cartes en métal et NFC',desc:'Gravées au laser ou imprimées en couleur UV.',img:'img/p/c-cartes-metal-nfc.webp'},
+ {id:'flyers-affiches',name:'Flyers et affiches',desc:'Flyers en couleur, papier 135 g brillant ou mat.',img:'img/p/c-flyers-affiches.webp'},
+ {id:'menus',name:'Menus de restaurant',desc:'Papier 350 g, pelliculage brillant ou mat compris.',img:'img/p/c-menus.webp'},
  {id:'depliants',name:'Dépliants, brochures et packaging',desc:'Pour les commerces, mariages, associations et créateurs.',img:'img/s-packaging.webp'},
  {id:'stickers',name:'Stickers et vitrines',desc:'Vinyle résistant à l’eau, pour produits, voitures, murs et vitrines.',img:'img/stickers.webp'},
- {id:'baches',name:'Bâches, panneaux et événements',desc:'Pour façades, salons, fêtes et mariages.',img:'img/s-signaletique.webp'},
+ {id:'baches',name:'Bâches, panneaux et événements',desc:'Pour façades, salons, fêtes et mariages.',img:'img/p/c-baches.webp'},
  {id:'textile',name:'Textile personnalisé',desc:'Vêtement et impression compris, dès une pièce.',img:'img/tshirt.webp'},
  {id:'objets-uv',name:'Objets et cadeaux en couleur UV',desc:'Impression couleur, objet compris, dès une pièce.',img:'img/s-uv.webp'},
  {id:'gravure',name:'Gravure laser : cadeaux',desc:'Bois, cuir, verre, plexi, métal laqué, objet compris.',img:'img/s-laser.webp'},
- {id:'laser',name:'Laser : quantités et matières',desc:'Goodies en bois, bouteilles, contreplaqué, MDF et plexi.',img:'img/porte-cles.webp'},
+ {id:'laser',name:'Laser : quantités et matières',desc:'Goodies en bois, bouteilles, contreplaqué, MDF et plexi.',img:'img/p/c-laser.webp'},
  {id:'plaques',name:'Plaques et tampons',desc:'Pour votre cabinet, votre boutique ou votre boîte aux lettres.',img:'img/s-signaletique.webp'},
  {id:'enseignes',name:'Enseignes et néons',desc:'Pour votre vitrine, votre façade ou votre décoration.',img:'img/s-enseigne.webp'},
  {id:'administratif',name:'Aide administrative et traduction',desc:'Courriers, CV, démarches en ligne et tamoul – français.',img:'img/x-admin.webp'}
@@ -276,3 +276,7 @@ fixed('enseignes','panneau-enseigne','Panneau d’enseigne Dibond','Imprimé, le
 
 window.PW_PRODUCTS=P;
 })();
+
+// Photos des produits : une photo par produit, dans img/p/ (et une version légère dans img/p/s/).
+(function(){const L=' affiche-a3 affiches ardoise attrape-soleil bache balles-golf body-bebe boite-bijoux briquet-decapsuleur brochures caisse-vin caisson carnet-cuir carte-100-impressions carte-metal carte-nfc carte-test-metal cartes-de-visite casquette coque-telephone coupe-massicot courrier coussin-photo creation-menu cv cv-bilingue decor-gateau decoupe-facon demarches depliant-3-volets dessous-verre entretoises etiquettes-produit etiquettes-sac film-protection flyers fond-photo gilet-securite gourde-laquee grand-sticker gravure-votre-objet hoodie horaires-vitrine horloge impression invitations kakemono lampe-led-prenom lettres-relief livre-or magnet magnet-bois marque-page marque-place menus message-court miroir neon-100 neon-50 neon-80 numerisation pack-apero pack-bar pack-bureau pack-cabinet pack-chambre pack-commerce pack-connecte pack-cv pack-decouverte pack-equipe pack-goodies-50 pack-mariage pack-memoire pack-naissance pack-ouverture pack-photo pack-rentree pack-restaurant pack-salon-100 pack-table-mariage packaging panneau panneau-bienvenue panneau-enseigne photo-bois photocopie plan-ville planche-decouper planche-stickers-a4 planche-uvdtf plaque-avis-google plaque-boite-lettres plaque-laser plaque-nfc-logo plaque-porte plaque-pro plastification polo porte-cles-bois porte-cles-cuir porte-cles-plexi portefeuille pose-vitrine prenom-bois puzzle-prenom reliure-metal reliure-plastique roll-up sticker-uvdtf stickers stop-trottoir stylo-bambou stylo-uv sweat t-shirt t-shirt-epais tablier tampon-auto tampon-bois tote-bag traduction trophee-plexi verre-whisky vinyle-m2 visuel-rollup votre-objet-uv votre-vetement ';
+window.PW_PRODUCTS.forEach(p=>{if(L.includes(' '+p.id+' '))p.img='img/p/'+p.id+'.webp';});})();

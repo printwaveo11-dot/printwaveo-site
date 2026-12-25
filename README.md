@@ -16,3 +16,4 @@ Les prix affichés sur le site sont ceux du logiciel « PrintWaveo Tarif » util
 
 Pour changer un prix : le faire dans le logiciel. Un prix changé dans `catalogue-data.js` pour un produit relié ne s'affiche pas.
 Pour un nouveau produit : l'ajouter dans le logiciel, il apparaît seul sur le site.
+- `img/p/` : une photo réaliste par produit (nom du fichier = id du produit), version légère dans `img/p/s/`. Ne pas remettre la même photo sur plusieurs produits.

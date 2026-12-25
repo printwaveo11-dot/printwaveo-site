@@ -39,6 +39,8 @@
 .it summary::after{content:"";flex:none;width:9px;height:9px;border:solid var(--navy);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .15s}
 .it[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
 .it summary:focus-visible{outline:3px solid #3b8bff;outline-offset:-3px;border-radius:14px}
+.it .th{flex:none;width:68px;height:54px;border-radius:10px;object-fit:cover;background:#f3ece0}
+.it summary{padding:10px 16px 10px 10px!important}
 .it b{font:700 16px/1.25 Montserrat,sans-serif;flex:1}
 .it b small{display:block;font:400 14px/1.35 Lato,sans-serif;color:#4c5570;margin-top:3px}
 .it em{font:800 16px Montserrat,sans-serif;white-space:nowrap}.it em small{font:400 14px Lato,sans-serif;color:#4c5570}
@@ -69,7 +71,7 @@
   <div id="app"></div>
 </div></section>
 
-<script src="catalogue-data.js?v=4"></script>
+<script src="catalogue-data.js?v=5"></script>
 <script>document.write('<script src="tarif-logiciel.js?t='+Math.floor(Date.now()/6e4)+'"><\/script>')</script>
 <script src="tarif-sync.js?v=1"></script>
 <script>
@@ -79,6 +81,7 @@ const FIRST=['impressions','cartes-visite','flyers-affiches','menus','depliants'
 const LAST=['packs','packs-uv-laser'];
 const rk=c=>{const i=FIRST.indexOf(c.id);return i>=0?i:LAST.includes(c.id)?90+LAST.indexOf(c.id):50};
 const C=[...window.PW_CATS].sort((a,b)=>rk(a)-rk(b)),P=window.PW_PRODUCTS;
+const petit=u=>u.replace(/^img\/p\//,'img/p/s/').replace(/\?width=\d+/,'?width=240');
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const eur=v=>v==null?'<s>–</s>':(Math.abs(v-Math.round(v))<.004?String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g,'\u00a0'):v.toFixed(2).replace('.',','))+'\u00a0€';
 const row=(a,l)=>`<tr><td>${a}</td>${l.map(v=>`<td>${eur(v)}</td>`).join('')}</tr>`;
@@ -101,7 +104,7 @@ function item(p){
   const v=all(p),m=Math.min(...v),many=v.length>1||p.type==='quote',go=`<a class="btn p" href="catalogue.html?p=${encodeURIComponent(p.id)}">${p.type==='quote'?'Demander un devis':'Commander en ligne'}</a>`;
   if(!v.length)return'';
   const min=p.min_total>m?`<p>Commande minimum : ${eur(p.min_total)}.</p>`:'';
-  return `<details class="it" id="t-${esc(p.id)}"><summary><b>${esc(p.name)}</b><em>${many?'<small>dès</small> ':''}${eur(m)}</em></summary><div class="in">${p.desc?`<p>${esc(p.desc)}</p>`:''}${body(p)}${min}${p.was?`<p>Prix séparément : ${eur(p.was)}.</p>`:''}${p.note?`<p class="nt">${esc(p.note)}</p>`:''}${go}</div></details>`;
+  return `<details class="it" id="t-${esc(p.id)}"><summary><img class="th" src="${esc(petit(p.img||(C.find(c=>c.id===p.cat)||{}).img||''))}" alt="" loading="lazy" width="68" height="54"><b>${esc(p.name)}</b><em>${many?'<small>dès</small> ':''}${eur(m)}</em></summary><div class="in">${p.desc?`<p>${esc(p.desc)}</p>`:''}${body(p)}${min}${p.was?`<p>Prix séparément : ${eur(p.was)}.</p>`:''}${p.note?`<p class="nt">${esc(p.note)}</p>`:''}${go}</div></details>`;
 }
 const app=document.getElementById('app'),chips=document.getElementById('chips'),q=document.getElementById('q');
 const norm=s=>String(s||'').toLowerCase().replace(/œ/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/t-shirt/g,'t-shirt tshirt');
