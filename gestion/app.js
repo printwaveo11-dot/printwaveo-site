@@ -45,7 +45,7 @@ const nf=(v,d)=>v.toLocaleString(lang==='fr'?'fr-FR':'en-GB',{minimumFractionDig
 const int=v=>nf(v,0),eur=v=>nf(v,Math.abs(v-Math.round(v))<.005?0:2)+'\u00a0€',m2=v=>v.toLocaleString(lang==='fr'?'fr-FR':'en-GB',{maximumFractionDigits:2});
 const eu3=v=>{const d=Math.abs(v*100-Math.round(v*100))<1e-6?(Math.abs(v-Math.round(v))<1e-9?0:2):3;return nf(v,d)+'\u00a0€'};
 const tax=P=>t(P.ttc?'TTC':'HT');
-const un=(P,n)=>{const u=(lang==='en'?P.uen:P.ufr)||(lang==='en'?'piece':'pièce');if(n<2||/[sx²V0-9]$/.test(u)||/^\d|de \d|of \d/.test(u))return u==='box'&&n>1?'boxes':u;return u==='copy'?'copies':u+'s'};
+const un=(P,n)=>{const u=(lang==='en'?P.uen:P.ufr)||(lang==='en'?'piece':'pièce');if(n<2||/[sx²V0-9]$/.test(u)||/^\d|de \d|of \d/.test(u))return u==='box'&&n>1?'boxes':u;return u==='copy'?'copies':/eau$/.test(u)?u+'x':u+'s'};
 const sz=s=>s.replace('x',' x ');
 const pill=(txt,on,attr)=>`<button ${attr} class="${on?'on':''}" aria-pressed="${!!on}">${h(txt)}</button>`;
 let toastT;const toast=s=>{const e=$('#toast');e.textContent=s;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2600)};
