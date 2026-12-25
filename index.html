@@ -66,6 +66,7 @@ header .mb{border-color:var(--ink);color:var(--ink);transition:color .9s,border-
 <header>
   <a class="logo" href="#" aria-label="PrintWaveo, accueil"><img id="logo" src="img/logo-white.webp" alt="PrintWaveo"></a>
   <div class="hact">
+    <a class="mb shop" href="boutique.html" aria-label="Boutique en ligne"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 14H5L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></a>
     <a class="call" href="tel:+33753413945"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Appeler<span>&nbsp;07 53 41 39 45</span></a>
     <button class="mb" data-menu aria-label="Ouvrir le menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
@@ -153,6 +154,13 @@ header .mb{border-color:var(--ink);color:var(--ink);transition:color .9s,border-
     <div class="es-cta"><a class="btn p" href="boutique.html">Commander en ligne</a></div>
   </div>
 </section>
+<section class="hshop" aria-label="Nos produits à commander en ligne">
+  <div class="hs-in">
+    <div class="hs-hd"><h2>Commandez en ligne</h2><p>Payez par carte bancaire, retirez en boutique en moins de 4&nbsp;h ou recevez chez vous. Livraison offerte dès 50&nbsp;€.</p></div>
+    <div class="hs-g"><a class="hs-c" href="boutique.html#mug-photo"><img src="https://cdn.shopify.com/s/files/1/1114/9760/9561/files/Mug_Maman_je_t_aime_fleuri.png?width=600" alt="Mug personnalisé photo PrintWaveo" loading="lazy" width="300" height="300"><b>Mug personnalisé photo</b><span>12,00 €</span><em>Commander</em></a><a class="hs-c" href="boutique.html#mug-magique"><img src="https://cdn.shopify.com/s/files/1/1114/9760/9561/files/Mug_magique_pour_anniversaire_avec_photo.png?width=600" alt="Mug magique PrintWaveo" loading="lazy" width="300" height="300"><b>Mug magique</b><span>18,00 €</span><em>Commander</em></a><a class="hs-c" href="boutique.html#gourde-inox"><img src="shop-img/gourde-inox-1.jpg" alt="Gourde inox PrintWaveo" loading="lazy" width="300" height="300"><b>Gourde inox</b><span>18,00 €</span><em>Commander</em></a><a class="hs-c" href="boutique.html#carte-lumineuse"><img src="shop-img/carte-lumineuse-1.jpg" alt="Carte photo lumineuse PrintWaveo" loading="lazy" width="300" height="300"><b>Carte photo lumineuse</b><span>dès 12,00 €</span><em>Commander</em></a><a class="hs-c" href="boutique.html#bloc-plexi"><img src="shop-img/bloc-plexi-1.jpg" alt="Bloc photo plexi PrintWaveo" loading="lazy" width="300" height="300"><b>Bloc photo plexi</b><span>14,40 €</span><em>Commander</em></a><a class="hs-c" href="boutique.html#puzzle-photo"><img src="shop-img/puzzle-photo-1.jpg" alt="Puzzle photo PrintWaveo" loading="lazy" width="300" height="300"><b>Puzzle photo</b><span>12,00 €</span><em>Commander</em></a><a class="hs-c" href="boutique.html#carte-uv"><img src="https://cdn.shopify.com/s/files/1/1114/9760/9561/files/carte-uv-fond-blanc.jpg?width=600" alt="Carte photo UV PrintWaveo" loading="lazy" width="300" height="300"><b>Carte photo UV</b><span>5,00 €</span><em>Commander</em></a></div>
+    <a class="btn p hs-all" href="boutique.html">Voir toute la boutique</a>
+  </div>
+</section>
 
 <style>
 .eshop{position:relative;z-index:1;background:var(--navy);color:#f3e9da;padding:clamp(28px,4vw,48px) max(5vw,16px)}
@@ -165,6 +173,17 @@ header .mb{border-color:var(--ink);color:var(--ink);transition:color .9s,border-
 .eshop .es-cards i{font:800 11px Montserrat,sans-serif;font-style:normal;background:#f3e9da;color:#13224a;border-radius:6px;padding:3px 7px;letter-spacing:.02em}
 .eshop .es-cta{display:flex;align-items:center;justify-content:center}
 .eshop .es-cta .btn{--ink:#f3e9da;--bg:#13224a;width:100%;justify-content:center}
+.hshop{background:var(--beige);padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.hs-in{max-width:1240px;margin:0 auto}
+.hs-hd h2{font:800 clamp(28px,3.4vw,42px)/1.08 Montserrat,sans-serif;color:var(--navy);margin:0 0 6px}
+.hs-hd p{margin:0 0 20px;color:#15151a}
+.hs-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:12px}
+.hs-c{background:#fff;border-radius:16px;overflow:hidden;text-decoration:none;color:var(--navy);display:flex;flex-direction:column;box-shadow:0 8px 22px rgba(19,34,74,.08)}
+.hs-c img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#f3ece0}
+.hs-c b{font:700 14px/1.25 Montserrat,sans-serif;padding:10px 12px 2px}
+.hs-c span{font:800 15px Montserrat,sans-serif;padding:0 12px 10px}
+.hs-c em{font-style:normal;font:700 13px Montserrat,sans-serif;margin:auto 12px 12px;padding:8px;border-radius:999px;background:var(--navy);color:#f3e9da;text-align:center}
+.hs-all{--ink:var(--navy);--bg:var(--beige);margin-top:18px}
 .band{padding:clamp(40px,6vw,80px) max(5vw,16px);background:var(--beige);color:#15151a}
 .band .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;align-items:center}
 .band h2{font:800 clamp(28px,3.4vw,42px)/1.08 Montserrat,sans-serif;margin:0 0 10px;color:var(--navy)}
@@ -376,6 +395,7 @@ header .mb{border-color:var(--ink);color:var(--ink);transition:color .9s,border-
 <script>
 {
 const WA='https://wa.me/33753413945?text=';
+const SHOP={mug:'mug-photo',lumiere:'carte-lumineuse'};
 const S=[
  {k:'mug',w:'MUG',bg:'#13224a',ink:'#f3e9da',acc:'#6fb8ff',word:'rgba(255,255,255,.07)',tone:'d',tag:'Objets personnalisés',n:'Mug personnalisé',h:'Vos idées, à chaque gorgée.',p:'Photo, logo ou message imprimé pour durer. Un cadeau prêt à offrir, à l’unité ou en série.',sz:54,
   fx:[['cyan',-36,-25,27,-12,1.3,0],['ribbon',20,27,42,8,.6,0],['drop',31,-29,9,10,1.9,2],['dots',-31,27,25,0,.8,0],['cmyk',33,6,18,-6,.5,1]]},
@@ -400,7 +420,7 @@ stage.innerHTML=S.map((s,i)=>{
     <div class="word" aria-hidden="true">${s.w}</div>${fx}
     <span class="prod" style="--w:${s.sz};--z:.5"><span class="pp"><img class="fl" src="img/${s.k}.webp" alt="${s.n} PrintWaveo" style="--t:4.6s;--r:-4"></span></span>
     <div class="txt"><p class="tag">${s.tag}</p><h2>${s.n}</h2><h3>${s.h}</h3><p>${s.p}</p>
-      <div class="btns"><a class="btn p" href="devis.html#${s.k}">Demander un devis</a><a class="btn" href="${wa(s)}">${waIcon}WhatsApp</a></div></div>
+      <div class="btns">${SHOP[s.k]?`<a class="btn p" href="boutique.html#${SHOP[s.k]}">Acheter en ligne</a><a class="btn" href="devis.html#${s.k}">Devis</a>`:`<a class="btn p" href="devis.html#${s.k}">Demander un devis</a>`}<a class="btn" href="${wa(s)}">${waIcon}WhatsApp</a></div></div>
   </div>`}).join('');
 thumbs.innerHTML=S.map((s,i)=>`<button class="th" data-i="${i}" aria-label="${s.n}"><img src="img/${s.k}.webp" alt=""></button>`).join('');
 const G=[...stage.children],T=[...thumbs.children];
