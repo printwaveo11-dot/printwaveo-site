@@ -21,7 +21,7 @@ document.body.insertAdjacentHTML('beforeend',`
 <button class="cartfab" id="cfab" type="button" aria-label="Voir mon panier" hidden>${bag}<span>Panier</span><span class="n" id="cn">0</span></button>
 <div class="cbg" id="cbg"></div>
 <aside class="cdr" id="cdr" role="dialog" aria-modal="true" aria-label="Mon panier">
- <header><h2>Mon panier</h2><button type="button" id="cx" aria-label="Fermer">×</button></header>
+ <div class="chd"><h2>Mon panier</h2><button type="button" id="cx" aria-label="Fermer">×</button></div>
  <div class="cbody" id="cbody"></div>
  <div class="cfoot" id="cfoot"></div>
 </aside>
