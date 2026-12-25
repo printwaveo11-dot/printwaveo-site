@@ -4,7 +4,7 @@ const here=document.body.dataset.page||'';
 const phone='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>';
 const wa='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>';
 window.PW_WA_ICON=wa;
-const L=[['index.html','Accueil','home'],['index.html#services','Services','services'],['index.html#produits','Produits','produits'],['devis.html','Devis','devis'],['contact.html','Contact','contact']];
+const L=[['index.html','Accueil','home'],['index.html#services','Services','services'],['index.html#produits','Produits','produits'],['boutique.html','Boutique','boutique'],['devis.html','Devis','devis'],['contact.html','Contact','contact']];
 const isHome=here==='home';
 const nav=L.map(l=>`<a href="${isHome&&l[0].startsWith('index.html#')?l[0].slice(10):l[0]}"${l[2]===here?' aria-current="page"':''}>${l[1]}</a>`).join('');
 const head=isHome?'':`<header class="top"><a class="logo" href="index.html" aria-label="PrintWaveo, accueil"><img src="img/logo-white.webp" alt="PrintWaveo"></a>
