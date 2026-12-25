@@ -44,20 +44,18 @@ function render(){
    <div class="qt"><button type="button" data-a="m" data-k="${k}" aria-label="Moins">−</button><span>${i.qty}</span><button type="button" data-a="p" data-k="${k}" aria-label="Plus">+</button></div></div>`).join('');
   const s=sub(),sh=ship(),miss=FREE-s;
   foot.innerHTML=`<div class="opt"><label class="t">Remise</label><div class="seg" role="group" aria-label="Remise">
-     <button type="button" data-m="r" aria-pressed="${st.mode==='r'}">Retrait en boutique <small>gratuit, &lt; 4 h</small></button>
+     <button type="button" data-m="r" aria-pressed="${st.mode==='r'}">Retrait en boutique</button>
      <button type="button" data-m="l" aria-pressed="${st.mode==='l'}">Livraison France</button></div></div>
    <div class="crow"><span>Produits</span><span>${eur(s)}</span></div>
    ${st.mode==='l'?`<div class="crow"><span>Livraison Colissimo</span><span>${sh?eur(sh):'Offerte'}</span></div>${sh?`<p class="cnote">Plus que ${eur(miss)} pour la livraison offerte.</p>`:''}`:''}
    <div class="crow t"><span>Total</span><span>${eur(s+sh)}</span></div>
    <button type="button" class="btn p" id="cpay">Payer maintenant par carte</button>
    <div class="cards-pay" style="justify-content:center"><i>CB</i><i>VISA</i><i>Mastercard</i><i>Apple Pay</i><i>Google Pay</i></div>
-   <button type="button" class="btn" id="clater">Commander et payer plus tard</button>
-   <p class="cnote">Votre panier reste enregistré sur ce téléphone ou cet ordinateur : vous pouvez revenir plus tard pour le payer.</p>`;
+   <p class="cnote">Votre panier reste enregistré sur ce téléphone : vous pouvez revenir plus tard pour le payer.</p>`;
   body.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const i=st.items[+b.dataset.k];i.qty+=b.dataset.a==='p'?1:-1;
     if(i.qty<=0)st.items.splice(+b.dataset.k,1);save();render();});
   foot.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{st.mode=b.dataset.m;save();render();});
   $('cpay').onclick=CHECKOUT_URL?pay:payLink;
-  $('clater').onclick=later;
 }
 async function pay(){
   const btn=$('cpay');btn.disabled=true;btn.textContent='Ouverture du paiement…';

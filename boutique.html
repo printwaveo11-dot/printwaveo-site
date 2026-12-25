@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Boutique en ligne PrintWaveo : mugs, gourdes, cartes lumineuses, plexi et puzzles personnalisés avec votre photo. Paiement sécurisé par carte bancaire, retrait en boutique en moins de 4 h à Paris 11e.">
+<meta name="description" content="Boutique en ligne PrintWaveo : mugs, gourdes, cartes lumineuses, plexi et puzzles personnalisés avec votre photo. Paiement sécurisé par carte bancaire.">
 <meta name="theme-color" content="#13224a">
 <link rel="canonical" href="https://www.printwaveo.fr/boutique.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Boutique en ligne – PrintWaveo, Paris 11e">
-<meta property="og:description" content="Produits personnalisés avec votre photo. Paiement sécurisé par carte, retrait en boutique en moins de 4 h.">
+<meta property="og:description" content="Produits personnalisés avec votre photo. Paiement sécurisé par carte bancaire.">
 <meta property="og:url" content="https://www.printwaveo.fr/boutique.html">
 <meta property="og:image" content="https://www.printwaveo.fr/og.jpg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -62,7 +62,7 @@
   <div class="wrap">
     <p class="tag">Boutique en ligne</p>
     <h1>Commandez en ligne, payez par carte</h1>
-    <p>Vos produits personnalisés avec votre photo ou votre texte, fabriqués dans notre atelier rue Pache. Retrait gratuit en boutique en moins de 4 h, ou livraison en France.</p>
+    <p>Vos produits personnalisés avec votre photo ou votre texte, fabriqués dans notre atelier rue Pache. Paiement sécurisé par carte bancaire.</p>
   </div>
 </section>
 
@@ -70,8 +70,6 @@
   <div class="wrap">
     <div class="trust">
       <div class="tr-it"><span class="tr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><div class="tr-tx"><b>Paiement 100 % sécurisé</b><p>Par carte bancaire, Apple Pay ou Google Pay.</p><div class="cards-pay" aria-label="Cartes acceptées"><i>CB</i><i>VISA</i><i>Mastercard</i></div></div></div>
-      <div class="tr-it"><span class="tr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><div class="tr-tx"><b>Retrait en moins de 4&nbsp;h</b><p>Gratuit au 6 rue Pache, Paris 11e, après validation de votre aperçu.</p></div></div>
-      <div class="tr-it"><span class="tr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h13v10H1zM14 9h4l3 3v4h-7"/><circle cx="5.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg></span><div class="tr-tx"><b>Livraison en France</b><p>Colissimo avec suivi : 7,90&nbsp;€, offerte dès 50&nbsp;€ d'achat. Expédié sous 3 jours ouvrés.</p></div></div>
       <div class="tr-it"><span class="tr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div class="tr-tx"><b>Aperçu avant fabrication</b><p>Nous vous envoyons le visuel, vous validez, puis nous fabriquons.</p></div></div>
     </div>
 
@@ -80,9 +78,9 @@
     <div class="how">
       <h2>Comment ça marche ?</h2>
       <ol>
-        <li>Choisissez votre produit, le retrait en boutique ou la livraison, puis payez par carte.</li>
+        <li>Ajoutez vos produits au panier, puis payez par carte.</li>
         <li>Envoyez votre photo ou votre texte sur WhatsApp au 07 53 41 39 45 ou à printwaveo11@gmail.com, avec le nom utilisé pour la commande.</li>
-        <li>Nous vous envoyons un aperçu. Après votre accord, votre commande est prête en boutique en moins de 4 h, ou expédiée sous 3 jours ouvrés.</li>
+        <li>Nous vous envoyons un aperçu. Après votre accord, nous fabriquons votre commande.</li>
       </ol>
       <a class="btn" href="https://wa.me/33753413945">Une question ? WhatsApp</a>
     </div>
@@ -110,31 +108,20 @@ grid.innerHTML=P.map((p,i)=>`<article class="pc" id="${IDS[i]}" data-i="${i}" st
  <img src="${p.img}" alt="${p.n} PrintWaveo" loading="lazy" width="600" height="600">
  <div class="bd"><h2>${p.n}</h2><div class="pr"><span class="pv"></span> <small>TTC</small></div><p class="ds">${p.d}</p>
  ${p.lum?seg('Forme',[['Rectangle',0,'Rectangle'],['Cœur',5,'Coeur'],['Rond',5,'Rond']])+seg('Lumière',[['Chaude',0,'Chaude'],['Couleur',5,'Couleur']])+seg('Décor gravé',[['Sans',0,'Sans'],['Avec',5,'Avec']]):''}
- ${seg('Remise',[['Retrait en boutique (gratuit, &lt; 4 h)',0,'r'],['Livraison France',7.9,'l'],['Livraison offerte',0,'f']]).replace(/\+7\.9 €/,'+7,90 €')}
- <div class="pay"><button type="button" class="btn p add">Ajouter au panier</button><a class="btn quick" href="#" rel="noopener">Payer ce produit seul par carte</a><span class="tot"></span></div></div></article>`).join('');
+ <div class="pay"><button type="button" class="btn p add">Ajouter au panier</button></div></div></article>`).join('');
 grid.querySelectorAll('.pc').forEach(card=>{
   const p=P[+card.dataset.i];
   const upd=()=>{
     const groups=[...card.querySelectorAll('.seg')].map(g=>g.querySelector('[aria-pressed="true"]'));
-    const mode=groups[groups.length-1].dataset.k;
-    let price=p.p,set,ref='';
-    if(p.lum){const extra=groups.slice(0,3).reduce((s,b)=>s+(+b.dataset.v),0);price=12+extra;set=p.links[price];
-      ref='?client_reference_id='+encodeURIComponent(groups.slice(0,3).map(b=>b.dataset.k).join('_'));}
-    else set=[p.r,p.l,p.f];
-    const min=Math.ceil(50/price-1e-9);
-    const fb=card.querySelector('.seg:last-of-type [data-k="f"]')||[...card.querySelectorAll('[data-k="f"]')].pop();
-    fb.innerHTML='Livraison offerte <small>dès '+min+' pièces</small>';
+    const price=p.lum?12+groups.reduce((s,b)=>s+(+b.dataset.v),0):p.p;
     card.querySelector('.pv').textContent=eur(price);
-    card.querySelector('.pay a.quick').href=(mode==='l'?set[1]:mode==='f'?set[2]:set[0])+ref;
-    card.querySelector('.tot').textContent=mode==='l'?'Total : '+eur(price+7.9)+' pour 1 pièce, livraison comprise':mode==='f'?'Livraison offerte : '+min+' pièces = '+eur(price*min)+' (commande dès 50 €)':'Total : '+eur(price)+' – retrait gratuit';
   };
   card.querySelector('.add').addEventListener('click',()=>{
     const groups=[...card.querySelectorAll('.seg')].map(g=>g.querySelector('[aria-pressed="true"]'));
     let price=p.p,opts='',label='';
     if(p.lum){price=12+groups.slice(0,3).reduce((s,b)=>s+(+b.dataset.v),0);opts=groups.slice(0,3).map(b=>b.dataset.k).join('_');
       label=groups.slice(0,3).map(b=>b.firstChild.textContent.trim()).join(', ');}
-    const mode=groups[groups.length-1].dataset.k;
-    window.PWCart.add({key:IDS[+card.dataset.i],name:p.n,img:p.img,price,opts,label,qty:1},mode==='r'?'r':'l');
+    window.PWCart.add({key:IDS[+card.dataset.i],name:p.n,img:p.img,price,opts,label,qty:1});
   });
   card.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
     g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));upd();}));

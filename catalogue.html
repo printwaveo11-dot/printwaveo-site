@@ -167,7 +167,7 @@ function viewProduct(id){
   const startQty=p.type==='lot'?p.lots.find((l,i)=>vs[0].prices[i]!=null)[0]:(p.min||(p.tiers?p.tiers[0][0]:1));
   app.innerHTML=catNav(p.cat)+`<p class="crumbs"><a href="catalogue.html">Catalogue</a> › <a href="catalogue.html?c=${c.id}">${esc(c.name)}</a> › ${esc(p.name)}</p>
   <div class="pp"><div class="ph"><img src="${esc(imgOf(p))}" alt="${esc(p.name)} PrintWaveo" width="700" height="700">
-    <div class="info"><div>✅ <b>Aperçu avant fabrication</b> : vous validez le visuel avant l'impression.</div><div>📍 <b>Retrait gratuit</b> au 6 rue Pache, Paris 11e, ou livraison.</div><div>🔒 <b>Paiement sécurisé</b> par carte bancaire.</div></div></div>
+    <div class="info"><div>✅ <b>Aperçu avant fabrication</b> : vous validez le visuel avant l'impression.</div><div>🔒 <b>Paiement sécurisé</b> par carte bancaire.</div></div></div>
    <div><h2 class="pname" style="font:800 clamp(24px,3vw,34px)/1.15 Montserrat,sans-serif;color:var(--navy);margin:0 0 8px">${esc(p.name)}</h2><p class="ds">${esc(p.desc)}</p>
     <div class="box">
      ${p.type==='quote'?`<div class="price na"><span class="t">dès ${eur(p.from)} TTC</span><span class="h">${ht(p.from)} – prix selon la taille et le dessin</span></div>`:`
