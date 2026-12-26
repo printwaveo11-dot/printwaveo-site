@@ -33,7 +33,7 @@ const FALLBACK_TARIF=null;
 // Mêmes poids que dans Shopify. Utilisé par le site (panier) et par le serveur de paiement.
 (function(g){
 const T={ // poids d'une pièce (produit seul)
-'cartes-de-visite':1.6,'carte-metal':16,'carte-nfc':10,'depliant-3-volets':11,'invitations':2.2,
+'cartes-de-visite':1.6,'cartes-5j':1.6,'cartes-12j':1.6,'carte-metal':16,'carte-nfc':10,'depliant-3-volets':11,'invitations':2.2,
 't-shirt':200,'t-shirt-epais':280,'polo':250,'sweat':500,'hoodie':650,'tote-bag':120,'casquette':100,'gilet-securite':150,'tablier':200,
 'stylo-uv':12,'coque-telephone':30,'porte-cles-bois':12,'porte-cles-cuir':15,'dessous-verre':30,'stylo-bambou':15,'magnet-bois':15,'marque-place':10,
 'planche-uvdtf':10,'plaque-avis-google':120,'roll-up':3000,'vinyle-m2':250};
@@ -61,6 +61,7 @@ g.PW_poids=function(p,s,lotQty){
   if(E[id])return E[id]*Math.max(1,q);
   let w;
   switch(id){
+    case 'roll-up':w=q*({85:3000,100:3600,120:4500,150:6000,200:8000}[parseInt(o,10)]||3000);break;
     case 'flyers':w=q*fmt(o)*135;break;
     case 'affiches':w=q*fmt(o)*170+150;break;
     case 'menus':w=q*fmt(o.split(/[ ,]/)[0])*350*1.1;break;
@@ -80,9 +81,45 @@ g.PW_poids=function(p,s,lotQty){
   }
   return Math.round(pack(w));
 };
+// Livraison (TTC). Colissimo selon le poids, offert dès 50 €. Coursier : Paris 20 €, Île-de-France 50 €.
 g.PW_LIVRAISON={free:50,colissimo:[[500,7.9],[1000,9.9],[2000,11.9],[5000,17.9]],
-  zones:[{id:'z3',km:3,prix:10,free:50},{id:'z10',km:10,prix:25},{id:'z25',km:25,prix:45},{id:'z50',km:50,prix:70}]};
+  zones:[{id:'paris',nom:'Paris',prix:20,free:150},{id:'idf',nom:'Île-de-France, hors Paris',prix:50}]};
 g.PW_colissimo=w=>{const r=g.PW_LIVRAISON.colissimo.find(x=>w<=x[0]);return r?r[1]:null};
+// cartes de visite en 5 ou 12 jours : livraison comprise
+g.PW_comprise=id=>id==='cartes-5j'||id==='cartes-12j';
+// frais pour tout le panier. L : [{id,g,n,total}] (total en euros). null = trop lourd pour la poste
+g.PW_port=(mode,L)=>{
+  const V=g.PW_LIVRAISON,sub=L.reduce((s,l)=>s+l.total,0),rest=L.filter(l=>!g.PW_comprise(l.id)),w=rest.reduce((s,l)=>s+l.g*l.n,0);
+  if(mode==='l'){if(!rest.length)return 0;if(w>5000)return null;return sub>=V.free?0:g.PW_colissimo(w)}
+  const z=V.zones.find(z=>z.id===mode);return z?(z.free&&sub>=z.free?0:z.prix):0};
+})(typeof window!=='undefined'?window:globalThis);
+
+// PrintWaveo – délais. Commande avant 15 h : elle compte pour aujourd'hui. Après 15 h : pour le jour suivant. Fermé le dimanche.
+(function(g){
+const COUPE=15,FERIES=['01-01','05-01','12-25'];
+const paris=d=>{const o={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d).forEach(p=>o[p.type]=+p.value);return{j:new Date(Date.UTC(o.year,o.month-1,o.day,12)),h:o.hour+o.minute/60}};
+const plus=(d,n)=>new Date(d.getTime()+n*864e5);
+const ferme=d=>d.getUTCDay()===0||FERIES.includes(d.toISOString().slice(5,10));
+const ouvert=d=>{while(ferme(d))d=plus(d,1);return d};
+// jour où la commande commence à compter
+const depart=now=>{const p=paris(now||new Date());return ouvert(p.h>=COUPE?plus(p.j,1):p.j)};
+g.PW_heure=now=>paris(now||new Date());
+g.PW_date=(k,now)=>{const d=depart(now);return k==='24'?ouvert(plus(d,1)):ouvert(plus(d,+k))};
+g.PW_jour=(d,lang,court)=>new Intl.DateTimeFormat(lang==='en'?'en-GB':'fr-FR',{timeZone:'UTC',weekday:court?'short':'long',day:'numeric',month:court?'short':'long'}).format(d);
+// quantités au-delà desquelles 24 h ne suffisent plus
+const MAX={flyers:1000,stickers:250,invitations:200,'depliant-3-volets':250,menus:100,'carte-metal':50,'carte-nfc':50,affiches:20,'affiche-a3':50,'etiquettes-produit':5,packaging:2,
+ 'roll-up':5,kakemono:5,'visuel-rollup':5};
+const CAT={textile:10,'objets-uv':50,gravure:50,laser:50,baches:5,plaques:10,stickers:10,packs:3,'packs-uv-laser':3,impressions:2000,'cartes-visite':1000};
+// 24 : prêt en 24 h ; 5 ou 12 : cartes moins chères ; plus : plus de 24 h ; rdv : service sur rendez-vous
+g.PW_delai=(p,s)=>{
+  const q=s&&s.qty||1,id=p.id,c=p.cat;
+  if(id==='cartes-5j')return{k:'5'};if(id==='cartes-12j')return{k:'12'};
+  if(c==='administratif'||id==='pose-vitrine'||id==='creation-menu')return{k:'rdv'};
+  if(c==='enseignes')return{k:'plus',why:'enseigne'};
+  if(id==='brochures')return{k:'plus',why:'livre'};
+  if(id==='pack-salon-100'||id==='pack-goodies-50')return{k:'plus',why:'quantite'};
+  const m=MAX[id]||CAT[c];if(m&&q>m)return{k:'plus',why:c==='textile'?'textile':id==='roll-up'?'rollup':'quantite'};
+  return{k:'24'}};
 })(typeof window!=='undefined'?window:globalThis);
 
 function buildCatalogue(T){
@@ -96,7 +133,7 @@ function buildCatalogue(T){
 //  quote : sur devis (prix « dès »).
 window.PW_CATS=[
  {id:'packs',name:"Offres d'ouverture",desc:'Des packs prêts pour lancer votre activité ou préparer votre événement.',img:'img/s-evenementiel.webp'},
- {id:'packs-uv-laser',name:'Packs impression UV et laser',desc:'Nos exemples de packs, à adapter avec vos couleurs et votre logo.',img:'img/p/c-packs-uv-laser.webp'},
+ {id:'packs-uv-laser',name:'Packs cadeaux et goodies',desc:'Nos exemples de packs, à adapter avec vos couleurs et votre logo.',img:'img/p/c-packs-uv-laser.webp'},
  {id:'impressions',name:'Photocopies, impressions, scans',desc:'Sans rendez-vous, depuis votre papier, clé USB, e-mail ou téléphone.',img:'img/x-copie.webp'},
  {id:'cartes-visite',name:'Cartes de visite',desc:'Papier 350 g brillant ou mat, 85 x 55 mm.',img:'img/s-impression.webp'},
  {id:'cartes-metal-nfc',name:'Cartes en métal et NFC',desc:'Gravées au laser ou imprimées en couleur UV.',img:'img/p/c-cartes-metal-nfc.webp'},
@@ -104,11 +141,11 @@ window.PW_CATS=[
  {id:'menus',name:'Menus de restaurant',desc:'Papier 350 g, pelliculage brillant ou mat compris.',img:'img/p/c-menus.webp'},
  {id:'depliants',name:'Dépliants, brochures et packaging',desc:'Pour les commerces, mariages, associations et créateurs.',img:'img/s-packaging.webp'},
  {id:'stickers',name:'Stickers et vitrines',desc:'Vinyle résistant à l’eau, pour produits, voitures, murs et vitrines.',img:'img/stickers.webp'},
- {id:'baches',name:'Bâches, panneaux et événements',desc:'Pour façades, salons, fêtes et mariages.',img:'img/p/c-baches.webp'},
+ {id:'baches',name:'Roll-ups, bâches et panneaux',desc:'Pour façades, salons, fêtes et mariages.',img:'img/p/c-baches.webp'},
  {id:'textile',name:'Textile personnalisé',desc:'Vêtement et impression compris, dès une pièce.',img:'img/tshirt.webp'},
- {id:'objets-uv',name:'Objets et cadeaux en couleur UV',desc:'Impression couleur, objet compris, dès une pièce.',img:'img/s-uv.webp'},
+ {id:'objets-uv',name:'Cadeaux et objets photo',desc:'Impression couleur, objet compris, dès une pièce.',img:'img/s-uv.webp'},
  {id:'gravure',name:'Gravure laser : cadeaux',desc:'Bois, cuir, verre, plexi, métal laqué, objet compris.',img:'img/s-laser.webp'},
- {id:'laser',name:'Laser : quantités et matières',desc:'Goodies en bois, bouteilles, contreplaqué, MDF et plexi.',img:'img/p/c-laser.webp'},
+ {id:'laser',name:'Goodies en bois et gravure',desc:'Goodies en bois, bouteilles, contreplaqué, MDF et plexi.',img:'img/p/c-laser.webp'},
  {id:'plaques',name:'Plaques et tampons',desc:'Pour votre cabinet, votre boutique ou votre boîte aux lettres.',img:'img/s-signaletique.webp'},
  {id:'enseignes',name:'Enseignes et néons',desc:'Pour votre vitrine, votre façade ou votre décoration.',img:'img/s-enseigne.webp'},
  {id:'administratif',name:'Aide administrative et traduction',desc:'Courriers, CV, démarches en ligne et tamoul – français.',img:'img/x-admin.webp'}
@@ -172,11 +209,13 @@ tierP('impressions','affiche-a3','Affiche A3','Papier 135 ou 170 g.',[[1,'1 à 9
 fixed('impressions','planche-stickers-a4','Planche A4 de stickers','Vinyle, prédécoupé, votre visuel.',9.90);
 
 // ---------- Cartes de visite
-add({cat:'cartes-visite',id:'cartes-de-visite',name:'Cartes de visite',desc:'Papier 350 g brillant ou mat, 85 x 55 mm. Cartes de fidélité et de remerciement : même prix.',type:'lot',img:'img/s-impression.webp',
- lots:[[100,'1 à 100 cartes'],[200,'200 cartes'],[300,'300 cartes'],[500,'500 cartes'],[1000,'1 000 cartes']],
- variants:[{name:'Recto',prices:[30,42,60,96,144]},{name:'Recto verso',prices:[42,60,78,96,144]},
-           {name:'Recto pelliculé',prices:[54,72,84,108,144]},{name:'Recto verso pelliculé',prices:[60,86.40,102,108,144]}],
- note:'Pelliculage brillant ou mat, offert pour 1 000 cartes. Papiers spéciaux, dorure et relief : sur devis. Pas de fichier ? Création de votre carte : 20,40 € (2 corrections comprises), offerte dès 200 cartes jusqu’au 31 janvier 2027.'});
+[['cartes-de-visite','Cartes de visite','Papier 350 g brillant ou mat, 85 x 55 mm. Cartes de fidélité et de remerciement : même prix.',[100,200,300,500,1000]],
+ ['cartes-5j','Cartes de visite, livrées en 5 jours','Papier 350 g brillant ou mat, 85 x 55 mm. Livraison comprise.',[100,200,300,500,1000,2500,5000]],
+ ['cartes-12j','Cartes de visite, livrées en 12 jours','Papier 350 g brillant ou mat, 85 x 55 mm. Livraison comprise.',[100,200,300,500,1000,2500,5000]]
+].forEach(([id,name,desc,q])=>add({cat:'cartes-visite',id,name,desc,type:'lot',img:'img/p/cartes-de-visite.webp',avec:id==='cartes-de-visite'?undefined:'cartes-de-visite',
+ lots:q.map(n=>[n,(n>999?Math.floor(n/1000)+' '+String(n%1000).padStart(3,'0'):n)+' cartes']),
+ variants:['Recto','Recto verso','Recto pelliculé','Recto verso pelliculé'].map(name=>({name,prices:q.map(()=>null)})),
+ note:'Pelliculage brillant ou mat. Papiers spéciaux, dorure et relief : sur devis. Pas de fichier ? Création de votre carte : 20,40 € (2 corrections comprises).'}));
 
 // ---------- Cartes en métal et NFC
 add({cat:'cartes-metal-nfc',id:'carte-metal',name:'Carte de visite en métal',desc:'Carte vierge comprise. Gravée au laser ou imprimée en couleur UV.',type:'tier',img:'img/nfc.webp',
@@ -254,7 +293,7 @@ add({cat:'baches',id:'panneau',name:'Panneau imprimé',desc:'L’unité.',type:'
  variants:[{name:'Akilux 3,5 mm (léger, usage court)',sizes:[['40 x 60 cm',20.40],['60 x 80 cm',30],['80 x 120 cm',48]]},
            {name:'PVC 3 mm (rigide, intérieur et extérieur)',sizes:[['40 x 60 cm',24],['60 x 80 cm',39.60],['80 x 120 cm',69.60]]},
            {name:'Dibond 3 mm (aluminium, longue durée)',sizes:[['40 x 60 cm',36],['60 x 80 cm',66],['80 x 120 cm',102]]}]});
-tierP('baches','roll-up','Roll-up 85 x 200 cm','Impression, structure et housse.',[[1,'1 à 2'],[3,'3 et plus']],[78,69.60],{note:'Pas de fichier ? Création du roll-up : 39,60 €.'});
+add({cat:'baches',id:'roll-up',name:'Roll-up',desc:'Impression, structure et housse. Hauteur 200 cm.',type:'tier',tiers:[[1,'1 à 2'],[3,'3 et plus']],variants:['85 x 200 cm','100 x 200 cm','120 x 200 cm','150 x 200 cm','200 x 200 cm'].map(name=>({name,prices:[null,null]})),note:'Pas de fichier ? Création du roll-up : 39,60 €.'});
 fixed('baches','visuel-rollup','Visuel de rechange pour roll-up','Impression seule, 85 x 200 cm.',39.60);
 fixed('baches','kakemono','Kakémono 60 x 160 cm','Avec barres de suspension.',60);
 fixed('baches','stop-trottoir','Stop-trottoir A1','Chevalet et 2 affiches.',118.80);
@@ -367,7 +406,7 @@ window.PW_PRODUCTS=P;
 })();
 
 // Photos des produits : une photo par produit, dans img/p/ (et une version légère dans img/p/s/).
-(function(){const L=' affiche-a3 affiches ardoise attrape-soleil bache balles-golf body-bebe boite-bijoux briquet-decapsuleur brochures caisse-vin caisson carnet-cuir carte-100-impressions carte-metal carte-nfc carte-test-metal cartes-de-visite casquette coque-telephone coupe-massicot courrier coussin-photo creation-menu cv cv-bilingue decor-gateau decoupe-facon demarches depliant-3-volets dessous-verre entretoises etiquettes-produit etiquettes-sac film-protection flyers fond-photo gilet-securite gourde-laquee grand-sticker gravure-votre-objet hoodie horaires-vitrine horloge impression invitations kakemono lampe-led-prenom lettres-relief livre-or magnet magnet-bois marque-page marque-place menus message-court miroir neon-100 neon-50 neon-80 numerisation pack-apero pack-bar pack-bureau pack-cabinet pack-chambre pack-commerce pack-connecte pack-cv pack-decouverte pack-equipe pack-goodies-50 pack-mariage pack-memoire pack-naissance pack-ouverture pack-photo pack-rentree pack-restaurant pack-salon-100 pack-table-mariage packaging panneau panneau-bienvenue panneau-enseigne photo-bois photocopie plan-ville planche-decouper planche-stickers-a4 planche-uvdtf plaque-avis-google plaque-boite-lettres plaque-laser plaque-nfc-logo plaque-porte plaque-pro plastification polo porte-cles-bois porte-cles-cuir porte-cles-plexi portefeuille pose-vitrine prenom-bois puzzle-prenom reliure-metal reliure-plastique roll-up sticker-uvdtf stickers stop-trottoir stylo-bambou stylo-uv sweat t-shirt t-shirt-epais tablier tampon-auto tampon-bois tote-bag traduction trophee-plexi verre-whisky vinyle-m2 visuel-rollup votre-objet-uv votre-vetement ';
+(function(){const L=' mug-photo mug-magique gourde-inox bloc-plexi puzzle-photo carte-lumineuse carte-uv-photo affiche-a3 affiches ardoise attrape-soleil bache balles-golf body-bebe boite-bijoux briquet-decapsuleur brochures caisse-vin caisson carnet-cuir carte-100-impressions carte-metal carte-nfc carte-test-metal cartes-de-visite casquette coque-telephone coupe-massicot courrier coussin-photo creation-menu cv cv-bilingue decor-gateau decoupe-facon demarches depliant-3-volets dessous-verre entretoises etiquettes-produit etiquettes-sac film-protection flyers fond-photo gilet-securite gourde-laquee grand-sticker gravure-votre-objet hoodie horaires-vitrine horloge impression invitations kakemono lampe-led-prenom lettres-relief livre-or magnet magnet-bois marque-page marque-place menus message-court miroir neon-100 neon-50 neon-80 numerisation pack-apero pack-bar pack-bureau pack-cabinet pack-chambre pack-commerce pack-connecte pack-cv pack-decouverte pack-equipe pack-goodies-50 pack-mariage pack-memoire pack-naissance pack-ouverture pack-photo pack-rentree pack-restaurant pack-salon-100 pack-table-mariage packaging panneau panneau-bienvenue panneau-enseigne photo-bois photocopie plan-ville planche-decouper planche-stickers-a4 planche-uvdtf plaque-avis-google plaque-boite-lettres plaque-laser plaque-nfc-logo plaque-porte plaque-pro plastification polo porte-cles-bois porte-cles-cuir porte-cles-plexi portefeuille pose-vitrine prenom-bois puzzle-prenom reliure-metal reliure-plastique roll-up sticker-uvdtf stickers stop-trottoir stylo-bambou stylo-uv sweat t-shirt t-shirt-epais tablier tampon-auto tampon-bois tote-bag traduction trophee-plexi verre-whisky vinyle-m2 visuel-rollup votre-objet-uv votre-vetement ';
 window.PW_PRODUCTS.forEach(p=>{if(L.includes(' '+p.id+' '))p.img='img/p/'+p.id+'.webp';});})();
 
 // PrintWaveo – les prix du site viennent du logiciel « PrintWaveo Tarif » de la boutique.
@@ -397,12 +436,12 @@ const M={
 'photocopie':[['CO-01',0],['CO-02',0],['CO-03',0],['CO-04',0]],
 'numerisation':R('CO-11'),'reliure-plastique':R('RE-01'),'reliure-metal':R('RE-02'),'plastification':[['RE-03',0],['RE-04',0]],'pack-memoire':R('RE-05'),'coupe-massicot':R('RE-06'),
 'affiche-a3':R('FL-04'),'planche-stickers-a4':R('ST-09'),
-'cartes-de-visite':R('CV-01',4),'carte-metal':R('CM-01',4),'carte-nfc':R('CM-02',3),
+'cartes-de-visite':R('CV-01',4),'cartes-5j':R('CV-02',4),'cartes-12j':R('CV-03',4),'carte-metal':R('CM-01',4),'carte-nfc':R('CM-02',3),
 'flyers':[['FL-01',0],['FL-01',1],['FL-02',0],['FL-02',1],['FL-03',0],['FL-03',1]],'affiches':[['FL-05',0],['FL-06',0],['FL-07',0]],
 'menus':[['MN-01',0],['MN-01',1],['MN-02',0],['MN-02',1],['MN-03',0],['MN-04',0]],'creation-menu':R('CR-03',3),
 'depliant-3-volets':R('PA-01'),'invitations':R('PA-02'),'brochures':R('PA-03',4),'packaging':[['PA-04',0],['PA-05',0],['PA-06',0],['PA-07',0]],
 'stickers':R('ST-01',4),'grand-sticker':R('ST-02'),'vinyle-m2':[['ST-03',0],['ST-04',0],['ST-05',0]],'horaires-vitrine':R('ST-06'),'sticker-uvdtf':R('ST-07'),'planche-uvdtf':R('ST-08'),'etiquettes-produit':R('ST-10'),'film-protection':R('ST-11'),'pose-vitrine':R('ST-12'),
-'bache':R('BA-01'),'panneau':R('BA-02',3),'roll-up':R('BA-03'),'visuel-rollup':R('BA-04'),'kakemono':R('BA-05'),'stop-trottoir':R('BA-06'),'fond-photo':[['BA-07',0],['BA-08',0]],'panneau-bienvenue':[['BA-09',0],['BA-10',0]],
+'bache':R('BA-01'),'panneau':R('BA-02',3),'roll-up':R('BA-03',5),'visuel-rollup':R('BA-04'),'kakemono':R('BA-05'),'stop-trottoir':R('BA-06'),'fond-photo':[['BA-07',0],['BA-08',0]],'panneau-bienvenue':[['BA-09',0],['BA-10',0]],
 't-shirt':R('TX-01',2),'t-shirt-epais':R('TX-02',2),'polo':R('TX-03',2),'sweat':R('TX-04',2),'hoodie':R('TX-05',2),'tote-bag':R('TX-06',2),'casquette':R('TX-07'),'gilet-securite':R('TX-08',2),'tablier':R('TX-09'),'body-bebe':R('TX-10'),'coussin-photo':R('TX-11'),'votre-vetement':R('TX-12',2),
 'stylo-uv':R('UV-01'),'porte-cles-plexi':R('UV-02'),'magnet':R('UV-03'),'marque-page':R('UV-04'),'briquet-decapsuleur':R('UV-05'),'mug-photo':R('UV-06'),'mug-magique':R('UV-07'),'gourde-inox':R('UV-08'),'coque-telephone':R('UV-09'),'etiquettes-sac':R('UV-10'),'bloc-plexi':R('UV-11'),'photo-bois':R('UV-12'),'puzzle-photo':R('UV-13'),'carte-lumineuse':R('UV-14'),'attrape-soleil':R('UV-15'),'balles-golf':R('UV-16'),'trophee-plexi':R('UV-17'),'votre-objet-uv':R('UV-18'),'carte-uv-photo':R('UV-99'),
 'verre-whisky':R('LA-01'),'gourde-laquee':R('LA-02'),'planche-decouper':R('LA-03'),'ardoise':R('LA-04'),'prenom-bois':R('LA-05'),'lampe-led-prenom':R('LA-06'),'carnet-cuir':R('LA-07'),'portefeuille':R('LA-08'),'boite-bijoux':R('LA-09'),'caisse-vin':R('LA-10'),'puzzle-prenom':R('LA-11'),'decor-gateau':R('LA-12'),'miroir':R('LA-13'),'horloge':R('LA-14'),'plan-ville':R('LA-15'),'livre-or':R('LA-16'),
@@ -424,6 +463,7 @@ const union=(list)=>[...new Set(list.flatMap(s=>s.q))].sort((a,b)=>a-b);
 function update(p,m){
   const vs=p.variants||[],L=m.map(([r,k],i)=>({s:S[r],k,o:vs[i]||{}})).filter(x=>x.s&&ci(x.s,x.k)>=0);
   const solo=new Set(m.map(x=>x[0])).size===1?S[m[0][0]]:null;
+  p.ht=!L.length||!L[0].s.t;                                            // prix affiché d'abord en HT (imprimés) ou en TTC (cadeaux, copies)
   if(!L.length)return false;                                            // supprimé dans le logiciel
   if(solo&&p.type!=='quote'){const known=new Set(m.map(x=>x[1]));solo.k.forEach(c=>{if(c.k==null||(!known.has(c.k)))L.push({s:solo,k:c.k,c,o:{name:c.n||''}})})}
   // une option ajoutée n'a pas de numéro : on la lit par sa position
@@ -459,7 +499,7 @@ function update(p,m){
 // produit ajouté dans le logiciel
 function create(s,C){
   const id='sw-'+s.r.toLowerCase().replace(/[^a-z0-9-]/g,'-'),cat=CAT[s.c]||s.c;if(!C.some(c=>c.id===cat))return null;
-  const p={cat,id,name:s.n||s.r,desc:s.d||'',type:'unit',variants:[{name:''}]};if(s.img)p.img=s.img;
+  const p={cat,id,ht:!s.t,name:s.n||s.r,desc:s.d||'',type:'unit',variants:[{name:''}]};if(s.img)p.img=s.img;
   if(s.u&&s.u!=='pièce')p.unitLabel=s.u==='m²'?'m²':/[sx]$/.test(s.u)?s.u:/eau$/.test(s.u)?s.u+'x':s.u+'s';
   const n=s.k.length,V_=s.k.map((c,j)=>({name:n>1?c.n||'':'',g:i=>tx(s,s.p[i][j])}));
   if(s.from){const v=s.p.flat().filter(x=>x!=null);return Object.assign(p,{type:'quote',from:tx(s,Math.min(...v)),variants:undefined,note:'Les prix « dès » dépendent de la taille et du dessin. Devis gratuit.'})}
@@ -472,7 +512,7 @@ function create(s,C){
 }
 // prix écrits dans les textes : [produits, texte d'origine, référence, colonne]
 const N=[
-[['cartes-de-visite','carte-metal'],'20,40 €','CR-01',0],[['flyers'],'30,00 €','CR-02',0],[['flyers'],'39,60 €','CR-02',1],[['packaging'],'72,00 €','CR-04',0],[['packaging'],'30,00 €','CR-05',0],[['packaging'],'12,00 €','CR-06',0],
+[['cartes-de-visite','cartes-5j','cartes-12j','carte-metal'],'20,40 €','CR-01',0],[['flyers'],'30,00 €','CR-02',0],[['flyers'],'39,60 €','CR-02',1],[['packaging'],'72,00 €','CR-04',0],[['packaging'],'30,00 €','CR-05',0],[['packaging'],'12,00 €','CR-06',0],
 [['bache'],'30,00 €','CR-08',0],[['roll-up'],'39,60 €','CR-08',1],['textile','20,40 €','CR-09',0],['objets-uv','9,60 €','CR-10',0],['gravure','9,60 €','CR-10',0],['enseignes','30,00 €','CR-11',0],[['carte-test-metal'],'8,40 €','CM-01',0]];
 function texts(P){
   const by=id=>P.find(p=>p.id===id),rep=(p,f,a,b)=>{if(p&&p[f]&&a!==b)p[f]=p[f].replace(a,b)};
@@ -512,8 +552,8 @@ if(window.PW_PRODUCTS&&window.PW_CATS){
 
 const ORIGINS = ['https://www.printwaveo.fr', 'https://printwaveo.fr'];
 const SITE = 'https://www.printwaveo.fr';
-// Livraison : mêmes règles que le site (poids.js) et Shopify
-// Colissimo selon le poids (jusqu'à 5 kg), offert dès 50 € ; livraison PrintWaveo par zone ; retrait gratuit.
+// Livraison : mêmes règles que le site (poids.js). Colissimo selon le poids, coursier Paris / Île-de-France, retrait gratuit.
+// Délais : mêmes règles que le site (delais.js).
 const NO_TEXT = ['impressions', 'administratif', 'enseignes'];
 
 let cache = null, cacheAt = 0;
@@ -553,7 +593,8 @@ export function lineFor(P, it) {
   const n = Math.max(1, Math.min(99, parseInt(it.qty, 10) || 1));
   const txt = NO_TEXT.includes(p.cat) ? {} : { prenom: cut(it.prenom, 40), msg: cut(it.msg, 200) };
   const g = globalThis.PW_poids(p, { v, size, qty }, r.lot || qty);
-  return { name: p.name, label: parts.join(', '), unit: Math.round(r.total * 100), n, g, ...txt };
+  const d = globalThis.PW_delai(p, { v, size, qty: p.type === 'lot' ? qty : qty * n }).k;
+  return { id: p.id, d, name: p.name, label: parts.join(', '), unit: Math.round(r.total * 100), n, g, ...txt };
 }
 
 function cors(origin) {
@@ -600,17 +641,12 @@ export default {
       p.append(`metadata[article_${i + 1}]`, cut(l.n + ' x ' + l.name + ' (' + l.label + ')' + (extra ? ' – ' + extra : ''), 490));
       subtotal += l.unit * l.n;
     });
+    // mêmes règles que le panier du site (poids.js)
     const L = globalThis.PW_LIVRAISON, weight = lines.reduce((s, l) => s + l.g * l.n, 0);
-    let shipName = null, ship = 0;
-    if (mode === 'l') {
-      const c = globalThis.PW_colissimo(weight);
-      if (c == null) return json({ error: 'Votre colis pèse plus de 5 kg : choisissez le retrait en boutique ou la livraison par PrintWaveo.' }, 400, origin);
-      ship = subtotal >= L.free * 100 ? 0 : Math.round(c * 100);
-      shipName = 'Livraison Colissimo France';
-    } else if (zone) {
-      ship = zone.free && subtotal >= zone.free * 100 ? 0 : Math.round(zone.prix * 100);
-      shipName = 'Livraison PrintWaveo – jusqu’à ' + zone.km + ' km de la boutique';
-    }
+    const port = globalThis.PW_port(mode, lines.map(l => ({ id: l.id, g: l.g, n: l.n, total: l.unit * l.n / 100 })));
+    if (port == null) return json({ error: 'Votre colis pèse plus de 5 kg : choisissez le retrait à la boutique ou le coursier.' }, 400, origin);
+    const ship = Math.round(port * 100), slow = lines.every(l => globalThis.PW_comprise(l.id));
+    const shipName = mode === 'l' ? (slow ? 'Livraison comprise' : 'Livraison Colissimo France') : zone ? 'Coursier – ' + zone.nom : null;
     if (shipName) p.append('shipping_address_collection[allowed_countries][0]', 'FR');
     if (shipName && ship > 0) {
       const i = lines.length;
@@ -623,14 +659,17 @@ export default {
     p.append('mode', 'payment');
     p.append('locale', 'fr');
     p.append('success_url', SITE + '/merci.html?commande={CHECKOUT_SESSION_ID}&panier=vide');
-    p.append('cancel_url', SITE + '/catalogue.html');
+    p.append('cancel_url', SITE + '/#panier');
     p.append('phone_number_collection[enabled]', 'true');
-    p.append('custom_text[submit][message]', (mode === 'l'
-      ? 'Livraison Colissimo en France, expédiée sous 3 jours ouvrés après validation de votre aperçu.'
-      : zone ? 'Livraison par PrintWaveo (jusqu’à ' + zone.km + ' km de la boutique) : nous vérifions votre adresse et vous appelons pour convenir de l’heure.'
-      : 'Retrait en boutique, 6 rue Pache, Paris 11e : prêt en moins de 4 h après validation de votre aperçu.')
-      + (shipName && !ship ? ' Livraison offerte.' : '') + ' Après le paiement, envoyez votre photo ou fichier sur WhatsApp au 07 53 41 39 45. En payant, vous acceptez nos CGV : www.printwaveo.fr/cgv.html');
-    p.append('metadata[remise]', mode === 'l' ? 'Colissimo' : zone ? 'livraison PrintWaveo ' + zone.km + ' km' : 'retrait en boutique');
+    const fast = lines.every(l => l.d === '24'), jour = fast ? globalThis.PW_jour(globalThis.PW_date('24'), 'fr') : null;
+    p.append('custom_text[submit][message]', cut((mode === 'l'
+      ? (slow ? 'Livraison comprise dans le prix.' : 'Livraison Colissimo en France, 2 à 3 jours de poste après l’impression.')
+      : zone ? 'Coursier (' + zone.nom + ') : nous vérifions votre adresse et vous appelons pour convenir de l’heure.'
+      : 'Retrait gratuit à la boutique, 6 rue Pache, Paris 11e.')
+      + (jour ? ' Commande prête ' + jour + ' si votre fichier est prêt.' : '')
+      + (shipName && !ship && !slow ? ' Livraison offerte.' : '') + ' Après le paiement, envoyez votre photo ou fichier sur WhatsApp au 07 53 41 39 45. En payant, vous acceptez nos CGV : www.printwaveo.fr/cgv.html', 1100));
+    p.append('metadata[remise]', shipName || 'retrait en boutique');
+    p.append('metadata[delai]', cut(lines.map(l => l.d === '24' ? '24 h' : l.d === '5' || l.d === '12' ? l.d + ' jours' : l.d === 'rdv' ? 'rendez-vous' : 'plus de 24 h').join(' ; '), 490));
     p.append('payment_intent_data[description]', cut('Commande site : ' + lines.map(l => l.n + ' x ' + l.name).join(' ; '), 490));
 
     const r = await fetch('https://api.stripe.com/v1/checkout/sessions', {

@@ -1,16 +1,14 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
+<html lang="fr"><head><meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="PrintWaveo, imprimerie et atelier de personnalisation à Paris 11e : impression, stickers, textile, gravure laser, impression UV, signalétique et cadeaux personnalisés. 6 rue Pache, 75011 Paris.">
-<meta name="theme-color" content="#13224a">
+<meta name="description" content="PrintWaveo, imprimerie et atelier de personnalisation à Paris 11e : objets personnalisés, gravure laser, impression UV, cartes de visite, flyers, roll-ups, stickers et textile. Commandé avant 15 h, prêt le lendemain.">
+<meta name="theme-color" content="#0b1637">
 <link rel="canonical" href="https://www.printwaveo.fr/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="PrintWaveo – Imprimerie et personnalisation à Paris 11e">
-<meta property="og:description" content="PrintWaveo, imprimerie et atelier de personnalisation à Paris 11e : impression, stickers, textile, gravure laser, impression UV, signalétique et cadeaux personnalisés. 6 rue Pache, 75011 Paris.">
+<meta property="og:description" content="PrintWaveo, imprimerie et atelier de personnalisation à Paris 11e : objets personnalisés, gravure laser, impression UV, cartes de visite, flyers, roll-ups, stickers et textile. Commandé avant 15 h, prêt le lendemain.">
 <meta property="og:url" content="https://www.printwaveo.fr/">
 <meta property="og:image" content="https://www.printwaveo.fr/og.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "PrintWaveo", "description": "Imprimerie et atelier de personnalisation à Paris 11e : impression, stickers, vitrophanie, textile, gravure laser, impression UV, signalétique, enseignes et cadeaux personnalisés.", "url": "https://www.printwaveo.fr/", "logo": "https://www.printwaveo.fr/apple-touch-icon.png", "image": "https://www.printwaveo.fr/og.jpg", "telephone": "+33753413945", "email": "printwaveo11@gmail.com", "address": {"@type": "PostalAddress", "streetAddress": "6 rue Pache", "postalCode": "75011", "addressLocality": "Paris", "addressCountry": "FR"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "20:00"}], "sameAs": ["https://www.instagram.com/printwaveo/"]}</script>
@@ -18,586 +16,145 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>PrintWaveo – Imprimerie et personnalisation à Paris 11e</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="chrome.css">
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<title>PrintWaveo – Impression et personnalisation à Paris 11e</title>
 <style>
-/* VOICE: premium print studio, bold and playful like a product launch
-   IDEA: each product is a freshly printed object bursting out of ink
-   PICTURE: full-screen cut-out product, giant word behind, CMYK ink flying around
-   COLOUR and TYPE: one full colour field per product; navy, black, beige brand base; Montserrat + Lato
-   LAYOUT: mobile: text, product, thumbnails stacked; desktop: text left, product right */
-:root{--navy:#13224a;--beige:#efe3cf;--black:#0c0d12;--blue:#2f6bff}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%}
-body{font:16px/1.55 Lato,system-ui,sans-serif;background:var(--black);color:#f3e9da;overflow-x:clip}
-a{color:inherit}
+@font-face{font-family:F;font-weight:400;src:url(f/figtree-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:F;font-weight:500 600;src:url(f/figtree-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:F;font-weight:700;src:url(f/figtree-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:F;font-weight:800;src:url(f/figtree-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:F;font-weight:800;font-style:italic;src:url(f/figtree-latin-800-italic.woff2) format("woff2")}
+@font-face{font-family:S;font-weight:400;font-style:italic;src:url(f/source-serif-4-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:S;font-weight:700;font-style:italic;src:url(f/source-serif-4-latin-700-italic.woff2) format("woff2")}
+@font-face{font-family:S;font-weight:700;src:url(f/source-serif-4-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light;--u:calc(100vw/1536);--ink:#0b1637;--blue:#0f5bf0;--green:#128a10;--gold:#e2bd7c;--navy:#0d2a5c}
+@media(min-width:1921px){:root{--u:1.25px}}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:auto}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 F,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0;padding:0}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}svg{display:block}
+:focus-visible{outline:3px solid #2f86ff;outline-offset:3px}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-</style>
-<link rel="stylesheet" href="cart.css?v=10">
-</head>
-<body data-page="home">
-<script src="catalogue-data.js?v=5"></script>
-<script>document.write('<script src="https://prix.printwaveo.workers.dev/tarif-logiciel.js?t='+Math.floor(Date.now()/6e4)+'"><\/script>')</script>
+
+/* header: picture 3, the same on every page */
+.head{position:sticky;top:0;z-index:30;height:calc(88*var(--u));min-height:64px;max-height:104px;background:#fdfbf9;display:flex;align-items:center;gap:calc(34*var(--u));padding:0 calc(38*var(--u)) 0 calc(58*var(--u));box-shadow:0 1px 0 #0b163712}
+.head .logo{display:block;flex:none;margin-right:auto}.head .logo img{display:block;height:min(calc(70*var(--u)),80px);min-height:48px;width:auto}
+.nav{display:flex;align-items:center;gap:calc(46*var(--u));font-weight:600;font-size:clamp(15px,calc(23*var(--u)),27px);white-space:nowrap}
+.nav>a,.nav .drop>button{position:relative;padding:12px 2px;background:none;border:0;font-weight:600}.nav>a[aria-current]{color:var(--blue)}.nav>a[aria-current]::after,.nav .on::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;border-radius:3px;background:var(--blue)}.nav a:hover,.nav button:hover{color:var(--blue)}
+.drop{position:relative}.drop>button{display:flex;align-items:center;gap:7px}.drop>button svg{width:.6em}.list{position:absolute;top:100%;left:-18px;min-width:240px;background:#fff;border-radius:14px;box-shadow:0 18px 50px #0b163733;padding:10px;display:grid;font-size:17px}.list a,.list button{display:block;padding:11px 14px;border-radius:9px;text-align:left;border:0;background:none}.list a:hover,.list a:focus,.list button:hover{background:#eef4ff}
+.sep{width:1.5px;height:calc(40*var(--u));background:#0b163755}
+.ico{display:flex;align-items:center;gap:calc(20*var(--u))}.ico>button,.ico>.drop>button{background:none;border:0;padding:6px;position:relative;display:flex;align-items:center;gap:6px;font-weight:600;font-size:clamp(15px,calc(22*var(--u)),25px)}.ico svg.i{width:clamp(24px,calc(36*var(--u)),40px);height:auto}.ico svg.v{width:13px}
+.badge{position:absolute;top:-3px;right:-5px;min-width:22px;height:22px;border-radius:11px;background:#1470ff;color:#fff;font:700 13px/22px F;text-align:center}.ico .list{left:auto;right:0;min-width:130px}
+.ico>.ham{display:none}
+
+/* pictures at the top of each page */
+.hero{position:relative;overflow:hidden;--cut:88;height:calc((865 - var(--cut))*var(--u));color:var(--ink)}
+.artbox{position:absolute;inset:0}
+.art{position:absolute;left:50%;top:calc(var(--cut)*-1*var(--u));width:calc(1536*var(--u));margin-left:calc(-768*var(--u));aspect-ratio:1536/865}
+.art>.bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.art .l{position:absolute;will-change:transform;transform:translate(calc(var(--mx,0)*var(--d,0)*1px),calc(var(--my,0)*var(--d,0)*1px))}
+.art .l img{display:block;width:100%;height:auto}
+@keyframes bob{50%{transform:translateY(-3.2%) rotate(var(--r,1deg))}}@keyframes sway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}@keyframes pulse{50%{transform:scale(1.035)}}@keyframes drop{0%,100%{transform:translateY(0)}50%{transform:translateY(16%)}}@keyframes sig{0%,100%{opacity:1}50%{opacity:.35}}@keyframes lit{0%,100%{filter:brightness(1)}45%{filter:brightness(1.09) saturate(1.05)}}@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.bob img{animation:bob var(--s,5s) ease-in-out infinite var(--w,0s)}.sway img{transform-origin:var(--o,50% 6%);animation:sway var(--s,5s) ease-in-out infinite var(--w,0s)}.pulse img{transform-origin:50% 90%;animation:pulse var(--s,4s) ease-in-out infinite var(--w,0s)}.dropl img{animation:drop 3.4s ease-in-out infinite}.sig img{animation:sig 1.8s ease-in-out infinite}.lit img{animation:lit 3.6s ease-in-out infinite}
+.txt{position:absolute;z-index:3;left:calc(var(--x)*var(--u));top:calc((var(--y) - var(--cut))*var(--u))}.txt>*{animation:rise .7s both}.txt>*:nth-child(2){animation-delay:.08s}.txt>*:nth-child(3){animation-delay:.16s}.txt>*:nth-child(4){animation-delay:.24s}.txt>*:nth-child(5){animation-delay:.32s}
+.txt h1{white-space:nowrap}.txt h1 span{display:block}
+.act{display:flex;gap:calc(12*var(--u));margin-top:calc(26*var(--u))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:calc(12*var(--u));height:calc(56*var(--u));min-height:46px;padding:0 calc(22*var(--u));border-radius:99px;font:700 clamp(15px,calc(23.5*var(--u)),28px)/1 F,Arial,sans-serif;letter-spacing:-.01em;white-space:nowrap;border:calc(2.6*var(--u)) solid var(--ink);background:#ffffffd9;color:var(--ink);transition:transform .2s,box-shadow .2s}.btn svg{width:1.45em;height:1.45em;flex:none}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px #0003}
+.btn.wa{background:var(--green);border-color:#fff;color:#fff}
+.hero.dark .btn:not(.wa){background:#00000038;border-color:#fff;color:#fff}
+/* the seven categories */
+.strip{position:absolute;z-index:4;left:calc(32*var(--u));right:calc(32*var(--u));bottom:calc(32*var(--u));height:calc(168*var(--u));border-radius:calc(38*var(--u));border:calc(3.4*var(--u)) solid var(--b,var(--gold));background:linear-gradient(#17427f,#0b2450 60%,#0a1f45);display:flex;box-shadow:var(--sh,0 10px 30px #0b163740);overflow-x:auto;scrollbar-width:none;color:#fff}.strip::-webkit-scrollbar{display:none}
+.strip a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:calc(6*var(--u));padding:0 6px calc(14*var(--u));position:relative;font-weight:600;font-size:clamp(14px,calc(25*var(--u)),30px);line-height:1.15;white-space:nowrap}.strip a+a::before{content:"";position:absolute;left:0;top:16%;bottom:16%;width:max(1px,calc(2*var(--u)));background:#e9d6b4cc}
+.strip img{height:calc(98*var(--u));width:auto;max-width:92%;object-fit:contain;transition:transform .3s}.strip a:hover img{transform:translateY(-5px) scale(1.05)}.strip a[aria-current]{color:#8fd0ff}
+.glowb{--b:#38b6ff;--sh:0 0 24px #2a9bffcc,inset 0 0 14px #2a9bff55}.glowb a+a::before{background:#ffffffb8}
+.icons{position:absolute;z-index:3;left:calc(520*var(--u));width:calc(500*var(--u));top:calc((536 - var(--cut))*var(--u));display:flex}.icons span{flex:1;display:grid;place-items:center}.icons span+span{border-left:2px solid #0b163755}.icons svg{height:calc(54*var(--u));width:auto}
+
+/* page by page */
+#p-stickers .txt{--x:71;--y:140}#p-stickers .eye{font:700 calc(20.5*var(--u))/1.4 F;letter-spacing:.13em;display:flex;align-items:center;gap:calc(14*var(--u))}#p-stickers .eye::after{content:"";width:calc(105*var(--u));height:2px;background:var(--gold)}
+#p-stickers h1{font:800 calc(63*var(--u))/.965 F;letter-spacing:-.035em;margin-top:calc(8*var(--u))}#p-stickers h1 em{display:block;font:italic 800 calc(46*var(--u))/1.1 F;letter-spacing:-.025em;color:var(--blue);margin-top:calc(8*var(--u))}#p-stickers .txt>p:not(.eye){font-size:calc(19.4*var(--u));line-height:1.32;width:calc(500*var(--u));margin-top:calc(12*var(--u))}#p-stickers .act{margin-top:calc(17*var(--u))}
+#p-stickers .strip{--b:#e7c589}
+#p-mugs-cups{background:#0a1240;color:#fff;--cut:48}#p-mugs-cups .txt{--x:54;--y:164}#p-mugs-cups .eye{font:500 calc(22.5*var(--u))/1.4 F;display:flex;align-items:center;gap:calc(16*var(--u))}#p-mugs-cups .eye::before,#p-mugs-cups .eye::after{content:"";width:calc(41*var(--u));height:2px;background:var(--gold)}
+#p-mugs-cups h1{font:italic 400 calc(76*var(--u))/.92 S;letter-spacing:-.03em;margin-top:calc(12*var(--u))}#p-mugs-cups h1 span+span{margin-left:calc(13*var(--u))}#p-mugs-cups .sub{font:italic 400 calc(29*var(--u))/1.2 S;margin:calc(22*var(--u)) 0 0 calc(17*var(--u));word-spacing:.12em}#p-mugs-cups .act{margin:calc(38*var(--u)) 0 0 calc(-11*var(--u))}#p-mugs-cups .strip{background:linear-gradient(#142a63b0,#0d1a4cd0);bottom:calc(34*var(--u));height:calc(146*var(--u))}#p-mugs-cups .strip img{height:calc(86*var(--u))}
+#p-apparel .txt{--x:55;--y:136}#p-apparel .mark{display:flex;align-items:center;gap:calc(12*var(--u));margin-left:calc(110*var(--u))}#p-apparel .mark::before,#p-apparel .mark::after{content:"";width:calc(84*var(--u));height:2px;background:var(--ink)}#p-apparel .mark svg{width:calc(70*var(--u))}
+#p-apparel h1{font:italic 700 calc(80*var(--u))/.94 S;letter-spacing:-.035em;margin-top:calc(8*var(--u));text-align:center;width:calc(490*var(--u))}#p-apparel h1 span+span{color:var(--blue)}#p-apparel .sw{width:calc(290*var(--u));margin:calc(12*var(--u)) 0 0 calc(86*var(--u))}#p-apparel .txt>p{font-size:calc(22.4*var(--u));line-height:1.22;font-weight:500;width:calc(360*var(--u));margin:calc(16*var(--u)) 0 0 calc(40*var(--u))}#p-apparel .act{margin-top:calc(22*var(--u))}
+#p-nfc-cards{background:#000;color:#fff;--cut:56}#p-nfc-cards .txt{--x:53;--y:130}#p-nfc-cards .eye{font:500 calc(24.5*var(--u))/1.4 F;letter-spacing:.17em}#p-nfc-cards h1{font:700 calc(70*var(--u))/1 F;letter-spacing:-.025em;margin-top:calc(18*var(--u))}#p-nfc-cards h1 span+span{background:linear-gradient(#7fd4ff,#2d8dff);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.1em}#p-nfc-cards .txt>p:not(.eye){font-size:calc(28.6*var(--u));line-height:1.23;font-weight:500;width:calc(500*var(--u));margin:calc(8*var(--u)) 0 0 calc(7*var(--u))}#p-nfc-cards .act{margin-top:calc(36*var(--u))}#p-nfc-cards .btn{height:calc(62*var(--u))}#p-nfc-cards .strip{background:#02050ce6;bottom:calc(46*var(--u));height:calc(182*var(--u))}
+#p-light-up-gifts .txt{--x:96;--y:176}#p-light-up-gifts h1{font:700 calc(86*var(--u))/.98 S;letter-spacing:-.035em}#p-light-up-gifts h1 span{margin-left:calc(48*var(--u))}#p-light-up-gifts h1 span+span{margin-left:calc(104*var(--u))}#p-light-up-gifts .sub{font:700 calc(40*var(--u))/1.04 F;letter-spacing:-.02em;margin:calc(14*var(--u)) 0 0 calc(22*var(--u))}#p-light-up-gifts .sub span{display:block}#p-light-up-gifts .sub span+span{margin-left:calc(52*var(--u))}#p-light-up-gifts .txt>p:last-of-type{font-size:calc(22.6*var(--u));line-height:1.2;font-weight:500;width:calc(515*var(--u));margin-top:calc(12*var(--u))}#p-light-up-gifts .strip{bottom:calc(54*var(--u))}
+#p-keychains{background:#fde3ee;color:#08090d;--cut:56}#p-keychains .txt{--x:57;--y:158}#p-keychains .eye{font:700 calc(22*var(--u))/1.4 F}#p-keychains h1{font:800 calc(66*var(--u))/.98 F;letter-spacing:-.035em;margin-top:calc(22*var(--u))}#p-keychains .sub{font:700 calc(40*var(--u))/1.03 F;letter-spacing:-.02em;color:#12296b;margin-top:calc(8*var(--u))}#p-keychains .sub span{display:block}#p-keychains .txt>p:last-of-type{font-size:calc(20*var(--u));line-height:1.3;width:calc(430*var(--u));margin-top:calc(18*var(--u))}#p-keychains .act{margin:calc(20*var(--u)) 0 0 calc(-9*var(--u))}#p-keychains .btn{height:calc(53*var(--u));font-size:clamp(15px,calc(22*var(--u)),26px);padding:0 calc(17*var(--u))}#p-keychains .strip{background:linear-gradient(#0a1c40,#040b1d)}
+
+/* the 3D film */
+.film{height:950vh;position:relative}
+.stage{--night:#050914;--glow:255,96,40;--glow2:190,30,255;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--night);color:#fff;isolation:isolate;z-index:31}
+.stage>*{position:absolute}.slot{inset:0}.gl{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}.gl:active{cursor:grabbing}
+.glow{inset:-10%;background:radial-gradient(38% 46% at 62% 46%,rgba(var(--glow),.62),transparent 72%),radial-gradient(40% 50% at 36% 56%,rgba(var(--glow2),.46),transparent 74%)}
+.night{inset:-4%;background:linear-gradient(90deg,var(--night) 8%,color-mix(in srgb,var(--night) 72%,transparent) 34%,transparent 62%),url(x/nuit.webp) 50% 60%/cover;opacity:0}
+.word{left:0;right:0;top:15svh;text-align:center;font:800 min(var(--fw),62svh)/.8 F,Arial,sans-serif;letter-spacing:-.045em;white-space:nowrap;transform-origin:50% 50%;user-select:none;-webkit-user-select:none}
+.shade{inset:0;pointer-events:none;background:linear-gradient(color-mix(in srgb,var(--night) 70%,transparent),transparent 16%,transparent 80%,color-mix(in srgb,var(--night) 75%,transparent))}
+.cap{left:0;right:0;bottom:15svh;text-align:center;padding:0 24px;font:800 clamp(26px,4.4vw,60px)/1.08 F,Arial,sans-serif;letter-spacing:-.025em;text-wrap:balance;opacity:0;pointer-events:none;text-shadow:0 2px 30px #000c}
+.cap.two{display:flex;justify-content:space-between;align-items:center;top:0;bottom:0;padding:0 clamp(16px,4vw,64px);font-size:clamp(24px,3.6vw,56px)}.cap.two span{width:28%;text-align:left}.cap.two span:last-child{text-align:right}
+.hint{left:50%;bottom:26px;translate:-50% 0;display:grid;justify-items:center;gap:8px;font-size:16px;pointer-events:none;white-space:nowrap}.hint i{width:22px;height:36px;border:2px solid #fff;border-radius:12px;position:relative}.hint i::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:dot 1.6s infinite}@keyframes dot{60%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+.pick{display:flex;gap:14px;bottom:44px}.pick button{width:54px;height:54px;padding:0;border:2px solid #ffffff66;border-radius:50%;background-color:#1a2236;background-repeat:no-repeat;transition:transform .2s,border-color .2s}.pick button[aria-pressed=true]{border-color:#fff;transform:scale(1.16);box-shadow:0 0 0 3px rgba(var(--glow),.9)}
+.end{left:clamp(20px,7vw,120px);top:50%;translate:0 -50%;width:min(440px,40vw);opacity:0;visibility:hidden}.end h2{font:800 clamp(38px,5.6vw,80px)/.98 F,Arial,sans-serif;letter-spacing:-.035em;text-wrap:balance}.end .price{font:800 26px/1.3 F;margin:20px 0 4px;color:#fff}.end p{color:#c9d2e6}.end a{display:inline-flex;align-items:center;min-height:54px;margin:22px 0 14px;padding:0 28px;border-radius:99px;background:#efe3cf;color:#13224a;font:700 18px/1 F}.end a:hover{background:#fff}
+.skip{right:clamp(16px,4vw,48px);top:22px;background:#ffffff1f;border:1px solid #ffffff55;color:#fff;border-radius:99px;padding:11px 18px;font-weight:600;font-size:15px}.skip:hover{background:#ffffff38}
+.fl{left:clamp(16px,4vw,48px);top:20px}.fl img{height:34px;width:auto;display:block}
+.load{inset:0;display:grid;place-content:center;justify-items:center;gap:18px;background:var(--night);transition:opacity .5s}.load b{display:block;width:180px;height:3px;border-radius:3px;background:#ffffff26;overflow:hidden}.load b i{display:block;height:100%;width:0;background:#fff}.load img{width:220px}
+.stillf{height:100svh}.stillf .hint,.stillf .word{display:none}
+
+/* home: the UV printer and the laser */
+.home{height:1250vh;margin-top:calc(-1*clamp(64px,calc(88*var(--u)),104px));--b:#8f5bff}
+.home .stage{--night:#07060f;--glow:255,110,40;--glow2:150,40,255;z-index:1;background:radial-gradient(70% 60% at 68% 34%,#241447,transparent 70%),#07060f}
+.home .glow{background:radial-gradient(34% 40% at 74% 26%,rgba(var(--glow2),.42),transparent 74%),radial-gradient(30% 34% at 92% 60%,rgba(var(--glow),.22),transparent 74%)}
+.home .veil{inset:0;pointer-events:none;background:linear-gradient(90deg,#07060fd9,#07060f66 34%,transparent 52%),linear-gradient(transparent 80%,#07060fbf)}
+.home .poster{inset:0;transition:opacity .5s}.home .poster img{width:100%;height:100%;object-fit:cover;display:block}.home .slot{opacity:0;transition:opacity .5s}.home .on .slot,.home .stage.on .slot{opacity:1}.home .stage.on .poster{opacity:0}
+.home .bar{left:0;right:0;bottom:0;height:3px;background:#ffffff1a;transition:opacity .5s}.home .bar i{display:block;height:100%;width:0;background:#a274ff}.home .stage.on .bar{opacity:0}
+.head{transition:transform .35s ease}.dive .head{transform:translateY(-105%)}
+.htxt{left:clamp(24px,calc(66*var(--u)),110px);top:calc(50% - 5vh);translate:0 -50%;width:min(calc(620*var(--u)),46vw);z-index:3}.htxt .eye{font:700 clamp(14px,calc(19*var(--u)),23px)/1.4 F;letter-spacing:.13em;color:#c9b3ff}.htxt h1{font:800 clamp(38px,calc(76*var(--u)),96px)/.96 F,Arial,sans-serif;letter-spacing:-.04em;margin-top:calc(14*var(--u));white-space:nowrap}.htxt h1 span{display:block}.htxt>p:not(.eye){font-size:clamp(17px,calc(22*var(--u)),27px);line-height:1.42;color:#dcdcea;margin-top:calc(20*var(--u));max-width:27em}
+.home .cap{bottom:7svh}.home .btn:not(.wa){background:#fff;border-color:#fff;color:#16102e}.home .strip{--sh:0 0 26px #7b3dff66;background:linear-gradient(#1b1440e6,#0c0a1ef2);height:calc(150*var(--u));bottom:calc(24*var(--u))}.home .strip img{height:calc(86*var(--u))}.home .strip a+a::before{background:#ffffff4d}
+.home .pick{right:clamp(16px,4vw,48px);top:50%;bottom:auto;translate:0 -50%;flex-direction:column;z-index:3}.home .pick button{background-color:#c3c6cd}.home .pick button[aria-pressed=true]{box-shadow:0 0 0 3px #8f5bff}
+.home .hint{bottom:calc(150*var(--u) + 34*var(--u));left:auto;right:clamp(16px,4vw,48px);translate:0 0;grid-auto-flow:column;align-items:center;gap:12px}
+.sta{left:clamp(24px,6vw,110px);bottom:15svh;width:min(480px,36vw);opacity:0;visibility:hidden;pointer-events:none;text-shadow:0 2px 30px #000}.sta h2{font:800 clamp(36px,4.7vw,76px)/.96 F,Arial,sans-serif;letter-spacing:-.04em}.sta p{margin-top:16px;font-size:clamp(18px,1.55vw,25px);line-height:1.35;color:#dcdcea}
+.home .end{width:min(560px,42vw)}.home .end h2{font-size:clamp(36px,4.9vw,76px)}.home .end p{margin-top:18px;font-size:19px}.home .end a,.home .end .btn{margin:0;min-height:54px;font:700 18px/1 F;padding:0 26px;gap:10px;border-width:2px}.home .end a.wa{background:var(--green);color:#fff}.home .act{flex-wrap:wrap}
+.cats{padding:clamp(48px,6vw,96px) clamp(16px,calc(58*var(--u)),90px);background:#fff}.cats h2{font:800 clamp(32px,4vw,60px)/1.02 F;letter-spacing:-.035em;text-wrap:balance}.cats>div{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,26px);margin-top:clamp(24px,3vw,44px)}.cats a span{display:grid;place-items:center;aspect-ratio:4/3;border-radius:20px;background:var(--c);overflow:hidden;padding:6%}.cats a img{max-width:100%;max-height:100%;object-fit:contain;min-height:0;transition:transform .4s}.cats a:hover img{transform:scale(1.05)}.cats b{display:block;font:700 clamp(17px,1.6vw,24px)/1.3 F;margin-top:12px}
+
+/* other views */
+.simple{min-height:70svh;padding:clamp(48px,8vw,110px) clamp(20px,6vw,90px);background:linear-gradient(120deg,#fff,#e8effc);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:40px;align-items:center}.simple h1{font:800 clamp(38px,5vw,72px)/1 F;letter-spacing:-.035em}.simple p{margin-top:18px;font-size:19px;max-width:60ch}.simple .act{margin-top:28px;flex-wrap:wrap}.simple img{width:100%;max-width:480px;justify-self:center;height:auto}.simple .btn{font-size:18px;height:54px;padding:0 24px;gap:10px;border-width:2px}.simple dl{display:grid;gap:14px;margin:26px 0 0}.simple dt{font-weight:700}.simple dd{margin:0}
+.foot{background:#0b1637;color:#dfe6f5;padding:48px clamp(20px,5vw,80px) 32px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px}.foot img{height:44px;width:auto}.foot h3{font:700 17px F;color:#fff;margin-bottom:8px}.foot a{text-decoration:underline;text-underline-offset:3px}.foot small{grid-column:1/-1;border-top:1px solid #ffffff22;padding-top:18px;font-size:14px}
+
+dialog{border:0;border-radius:22px;padding:0;width:min(620px,calc(100vw - 24px));max-height:calc(100svh - 24px);color:var(--ink)}dialog::backdrop{background:#050914b8}
+dialog form,dialog .box{padding:26px clamp(18px,4vw,34px) 30px;display:grid;gap:14px}dialog h2{font:800 30px/1.1 F;letter-spacing:-.02em;padding-right:44px}dialog label{display:grid;gap:5px;font-weight:700;font-size:15px}dialog input,dialog select,dialog textarea{width:100%;min-height:48px;border:1.5px solid #b9c2d6;border-radius:11px;padding:10px 13px;font-size:16px;font-weight:400;background:#fff}dialog textarea{min-height:92px}dialog .two2{display:grid;grid-template-columns:1fr 1fr;gap:14px}dialog .x{position:absolute;right:16px;top:16px;width:44px;height:44px;border:0;background:#eef2fa;border-radius:50%;font-size:24px;line-height:1}dialog .err{color:#b3261e;font-weight:700}dialog .btn{height:54px;font-size:18px;border-width:2px;gap:10px;padding:0 24px}dialog .go{background:var(--blue);border-color:var(--blue);color:#fff}dialog pre{white-space:pre-wrap;background:#f2f5fb;border-radius:12px;padding:14px;font:15px/1.5 F;margin:0;max-height:240px;overflow:auto}
+.res{display:grid;gap:4px}.res a{padding:12px 14px;border-radius:10px;font-weight:600;display:flex;align-items:center;gap:14px}.res a:hover{background:#eef4ff}.res img{width:64px;height:40px;object-fit:contain;background:#0d2a5c;border-radius:8px;padding:3px}
+
+@media(max-width:900px){
+ .cats>div{grid-template-columns:1fr 1fr}.cats a span{aspect-ratio:1}
+ .head{height:64px;padding:0 14px;gap:6px}.head .logo img{height:44px;min-height:0}.nav,.sep{display:none}.ico>.ham{display:flex}.ico{gap:8px}.ico svg.i{width:27px}.badge{min-width:17px;height:17px;font-size:11px;line-height:17px;top:-1px;right:-3px}.ico .acc{display:none}
+ .nav.open{display:grid;position:fixed;inset:64px 0 0;background:#fff;padding:18px 24px 40px;overflow:auto;align-content:start;gap:4px;font-size:22px;z-index:40;white-space:normal}.nav.open .list{position:static;box-shadow:none;padding:0 0 0 12px;font-size:18px}
+ .hero{height:auto;display:flex;flex-direction:column;padding-top:28px}
+ .artbox{position:relative;inset:auto;order:2;width:100%;height:calc(100vw*(var(--y1) - var(--y0))/(var(--x1) - var(--x0)));overflow:hidden;margin-top:14px;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 88%,transparent)}
+ .art{--s:calc(100vw/(var(--x1) - var(--x0)));left:calc(var(--x0)*-1*var(--s));top:calc(var(--y0)*-1*var(--s));margin:0;width:calc(1536*var(--s))}
+ .txt{position:static;order:1;padding:0 20px;text-align:left}.hero .act{margin:20px 0 0!important;gap:10px}.hero .act .btn{flex:1;height:52px!important;font-size:16.5px!important;padding:0 12px!important;gap:8px;border-width:2px}
+ .strip{position:relative;order:4;inset:auto!important;margin:6px 12px 22px;height:128px!important;border-radius:22px;border-width:2px;scroll-snap-type:x proximity}.strip a{flex:0 0 122px;font-size:15px;padding-bottom:12px;gap:8px;scroll-snap-align:start}.strip img{height:66px!important}
+ .icons{position:static;order:3;width:auto;margin:8px 24px 14px}.icons svg{height:34px}
+ .hero .eye{font-size:14px!important}.hero h1{font-size:13vw!important;white-space:normal}.hero .sub{font-size:23px!important;margin-left:0!important}.hero .txt>p:not(.eye):not(.sub){font-size:18px!important;width:auto!important;margin:12px 0 0!important;line-height:1.4!important}
+ #p-stickers{background:#f5f7fb}#p-stickers h1 em{font-size:9vw!important}#p-apparel{background:linear-gradient(#f3ece5,#d9cbbf)}#p-apparel .mark{display:none}#p-apparel h1{text-align:left;width:auto}#p-apparel .sw{width:180px;margin:10px 0 0}#p-light-up-gifts{background:linear-gradient(#f7e9da,#d9b793)}#p-light-up-gifts h1 span{margin-left:0!important}#p-light-up-gifts .sub span+span{margin-left:0!important}#p-nfc-cards h1{font-size:11.4vw!important}#p-mugs-cups h1 span+span{margin-left:0}
+ .simple{grid-template-columns:1fr}.simple img{max-width:280px}.foot{grid-template-columns:1fr}
+}
+@media (max-aspect-ratio:1/1){
+ .htxt{left:20px;right:20px;top:86px;translate:0 0;width:auto}.htxt h1{font-size:min(11.6vw,72px);margin-top:8px}.htxt .eye{font-size:13px;letter-spacing:.1em}.htxt>p:not(.eye){margin-top:12px;font-size:16.5px;line-height:1.38}.home .act{margin-top:16px;gap:10px;flex-wrap:nowrap}.home .act .btn{flex:1 1 auto;height:50px;font-size:16px;padding:0 13px;gap:8px;border-width:2px}
+ .home .strip{position:absolute;left:12px!important;right:12px!important;bottom:14px!important;top:auto!important;margin:0;height:112px!important}.home .strip img{height:56px!important}.home .strip a{flex-basis:112px}
+ .home .veil{background:linear-gradient(#07060fd9,#07060f99 34%,transparent 46%),linear-gradient(transparent 78%,#07060fbf)}.home .cap{bottom:13svh}.home .pick{top:auto;bottom:142px;right:auto;left:50%;translate:-50% 0;flex-direction:row}.home .pick button{width:44px;height:44px}.home .hint{display:none}
+ .sta{left:20px;right:20px;width:auto;bottom:auto;top:11svh;text-align:center}.sta h2{font-size:min(12.5vw,76px)}.sta p{font-size:18px;margin-top:10px}
+ .home .end{width:auto;bottom:34px}.home .end h2{font-size:min(10vw,62px)}.home .end p{font-size:17px;margin-top:10px}.home .end a,.home .end .btn{width:auto;min-height:52px;font-size:16px;padding:0 13px;margin:0}
+ .cap.two{display:block;top:15svh;bottom:auto;font-size:clamp(28px,8.4vw,54px)}.cap.two span{display:block;width:auto;text-align:center!important}
+ .shade{background:linear-gradient(color-mix(in srgb,var(--night) 70%,transparent),transparent 14%,transparent 62%,color-mix(in srgb,var(--night) 75%,transparent) 84%)}
+ .night{background:linear-gradient(transparent 48%,color-mix(in srgb,var(--night) 90%,transparent) 74%),url(x/nuit.webp) 60% 60%/cover}.word{top:19svh}
+ .end{left:0;right:0;top:auto;bottom:26px;translate:0 0;width:auto;padding:0 22px;text-align:center}.end h2{font-size:40px}.end .price{margin:8px 0 0;font-size:21px}.end a{margin:14px 0 8px;width:100%;justify-content:center}.end small{display:none}.cap{bottom:12svh}.fl img{height:28px}
+ dialog .two2{grid-template-columns:1fr}
+}
+</style><link rel="stylesheet" href="shop.css?v=1"></head><body>
+<header class="head" id="head"></header>
+<main id="main"></main>
+<footer class="foot" id="foot"></footer>
+<dialog id="dlg"></dialog>
+<script src="catalogue-data.js?v=6"></script>
+<script>/* les prix en direct de l'application de la boutique */if(/(^|\.)printwaveo\.fr$/.test(location.hostname))document.write('<script src="https://prix.printwaveo.workers.dev/tarif-logiciel.js?t='+Math.floor(Date.now()/6e4)+'"><\/script>')</script>
 <script>window.PW_TARIF||document.write('<script src="tarif-logiciel.js"><\/script>')</script>
-<script src="tarif-sync.js?v=3"></script>
-<script src="nav.js?v=6"></script>
-
-<style>
-#intro{position:fixed;inset:0;z-index:50;background:var(--navy);display:grid;place-items:center;transition:opacity .6s .1s,visibility .6s .1s}
-#intro img{width:min(72vw,520px);clip-path:inset(0 100% 0 0);animation:reveal 1s .15s cubic-bezier(.7,0,.2,1) forwards;filter:drop-shadow(0 0 30px rgba(47,107,255,.45))}
-#intro.done{opacity:0;visibility:hidden}
-@keyframes reveal{to{clip-path:inset(0 0 0 0)}}
-</style>
-<div id="intro" aria-hidden="true"><img src="img/logo-white.webp" alt=""></div>
-
-<style>
-header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(5vw,16px)}
-.logo img{height:clamp(34px,5vw,48px);width:auto;display:block}
-.hact{display:flex;gap:10px;align-items:center}
-.call{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;font:700 14px Montserrat,sans-serif;text-decoration:none;background:var(--ink);color:var(--bg);transition:background .9s,color .9s}
-.call span{display:none}
-@media(min-width:760px){.call span{display:inline}}
-.call svg{width:18px;height:18px}
-.mb.shop svg{width:20px;height:20px}
-.call svg{flex:none}
-@media(max-width:430px){.logo img{height:28px}.hact{gap:6px}.call{padding:0 13px}}
-header{transition:background .4s,box-shadow .4s}
-header.solid{background:rgba(19,34,74,.94);backdrop-filter:blur(10px);box-shadow:0 6px 20px rgba(0,0,0,.25)}
-header.solid .call{background:#f3e9da;color:#13224a}
-header .mb{border-color:var(--ink);color:var(--ink);transition:color .9s,border-color .9s}header.solid .mb{border-color:#f3e9da;color:#f3e9da}
-</style>
-<header>
-  <a class="logo" href="#" aria-label="PrintWaveo, accueil"><img id="logo" src="img/logo-white.webp" alt="PrintWaveo"></a>
-  <div class="hact">
-    <a class="mb shop" href="catalogue.html" aria-label="Boutique en ligne"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 14H5L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></a>
-    <a class="call" href="tel:+33753413945"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Appeler<span>&nbsp;07 53 41 39 45</span></a>
-    <button class="mb" data-menu aria-label="Ouvrir le menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  </div>
-</header>
-
-<style>
-#hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:var(--bg);color:var(--ink);transition:background-color .9s ease,color .9s ease;
-  --u:1vmin;--cx:63vw;--cy:54%;--s:1;touch-action:pan-y}
-@media(max-width:760px){#hero{--u:1.32vmin;--cx:50vw;--cy:57%}}
-.g{position:absolute;inset:0;visibility:hidden;pointer-events:none}
-.g.on{visibility:visible;pointer-events:auto}
-.g.leave{visibility:visible}
-.word{position:absolute;left:var(--cx);top:var(--cy);transform:translate(-50%,-50%) translateX(calc(var(--s)*30vw));opacity:0;
-  font:900 var(--wf) Montserrat,sans-serif;letter-spacing:-.04em;line-height:.8;white-space:nowrap;color:var(--word);transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .7s}
-.g.on .word{transform:translate(-50%,-50%);opacity:1;transition-delay:.15s}
-.g.leave .word{transform:translate(-50%,-50%) translateX(calc(var(--s)*-30vw));opacity:0}
-.fx,.prod{position:absolute;left:calc(var(--cx) + var(--dx)*var(--u));top:calc(var(--cy) + var(--dy)*var(--u));width:calc(var(--w)*var(--u));
-  translate:-50% -50%;transition:transform .95s cubic-bezier(.2,.9,.25,1.15),opacity .6s,filter .6s}
-.fx{transform:translate(calc(var(--dx)*-1*var(--u)),calc(var(--dy)*-1*var(--u))) scale(.15) rotate(calc(var(--r)*3deg));opacity:0;z-index:1;filter:blur(var(--b))}
-.fx.front{z-index:4}
-.g.on .fx{transform:none;opacity:1;transition-delay:calc(.25s + var(--i)*.07s)}
-.g.leave .fx{transform:translate(calc(var(--dx)*2.4*var(--u) + var(--s)*-20vw),calc(var(--dy)*2.4*var(--u))) scale(1.3) rotate(calc(var(--r)*4deg));opacity:0;filter:blur(12px);transition-duration:.7s}
-.prod{--dx:0;--dy:0;z-index:3;transform:translateX(calc(var(--s)*60vw)) rotate(calc(var(--s)*30deg)) scale(.6);opacity:0}
-.g.on .prod{transform:none;opacity:1;transition-delay:.1s}
-.g.leave .prod{transform:translateX(calc(var(--s)*-65vw)) rotate(calc(var(--s)*-35deg)) scale(.6);opacity:0;transition-duration:.75s}
-.pp{display:block;transform:translate(calc(var(--px)*var(--z)*18px),calc(var(--py)*var(--z)*18px));transition:transform .4s ease-out}
-.fl{display:block;width:100%;height:auto;rotate:calc(var(--r)*1deg);animation:float var(--t) ease-in-out infinite alternate}
-.prod .fl{filter:drop-shadow(0 calc(4*var(--u)) calc(5*var(--u)) rgba(0,0,0,.35))}
-@keyframes float{from{transform:translateY(calc(-1.4*var(--u))) rotate(-2deg)}to{transform:translateY(calc(1.4*var(--u))) rotate(2deg)}}
-</style>
-
-<style>
-.txt{position:absolute;z-index:6;left:max(6vw,16px);top:50%;transform:translateY(-50%);width:min(36vw,460px)}
-.txt>*{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
-.g.on .txt>*{opacity:1;transform:none}
-.g.on .txt>:nth-child(2){transition-delay:.3s}.g.on .txt>:nth-child(3){transition-delay:.38s}.g.on .txt>:nth-child(4){transition-delay:.46s}.g.on .txt>:nth-child(5){transition-delay:.54s}
-.g.leave .txt>*{opacity:0;transform:translateY(-16px);transition-duration:.35s}
-.tag{font:600 14px Lato,sans-serif;opacity:.8;margin:0 0 10px}
-.txt h2{font:800 clamp(30px,4.2vw,54px)/1.04 Montserrat,sans-serif;margin:0;letter-spacing:-.02em;text-wrap:balance}
-.txt h3{font:700 clamp(20px,2.4vw,30px)/1.15 Montserrat,sans-serif;margin:6px 0 14px;color:var(--acc);text-wrap:balance}
-.txt p{margin:0 0 22px;max-width:40ch;font-size:17px;opacity:.9}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:700 15px Montserrat,sans-serif;text-decoration:none;border:2px solid var(--ink);transition:transform .15s}
-.btn:active{transform:scale(.95)}
-.btn.p{background:var(--ink);color:var(--bg)}
-.btn svg{width:18px;height:18px}
-@media(max-width:760px){
-  .txt{top:82px;transform:none;width:auto;right:16px}
-  .txt p{display:none}
-  .txt h3{margin-bottom:12px}
-  .btn{min-height:44px;padding:0 16px;font-size:14px}
-}
-</style>
-
-<style>
-.dots{position:absolute;z-index:8;left:50%;bottom:clamp(18px,4vh,40px);translate:-50% 0;display:flex;align-items:center;gap:10px}
-.th{width:54px;height:54px;border-radius:50%;border:2px solid transparent;background:rgba(255,255,255,.18);padding:6px;cursor:pointer;transition:border-color .3s,transform .3s,background .3s;backdrop-filter:blur(6px)}
-.th img{width:100%;height:100%;object-fit:contain;display:block}
-.th[aria-current=true]{border-color:var(--ink);transform:scale(1.15);background:rgba(255,255,255,.32)}
-.th:focus-visible,.arr:focus-visible,.btn:focus-visible,.call:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.arr{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
-.arr svg{width:20px;height:20px}
-.prog{position:absolute;z-index:8;left:0;bottom:0;height:3px;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(0)}
-.prog.run{animation:prog 6s linear forwards}
-#hero.hold .prog{animation-play-state:paused}
-@keyframes prog{to{transform:scaleX(1)}}
-@media(max-width:760px){.arr{display:none}.th{width:46px;height:46px}.dots{gap:8px}}
-</style>
-<main>
-<h1 class="sr">PrintWaveo, impression et personnalisation à Paris 11e</h1>
-<section id="hero" aria-roledescription="carrousel" aria-label="Nos produits personnalisés">
-  <div id="stage"></div>
-  <div class="dots">
-    <button class="arr" id="prev" aria-label="Produit précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg></button>
-    <div id="thumbs" style="display:flex;gap:inherit"></div>
-    <button class="arr" id="next" aria-label="Produit suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg></button>
-  </div>
-  <div class="prog" id="prog"></div>
-</section>
-<section class="eshop" id="boutique" aria-label="Boutique en ligne">
-  <div class="es-in">
-    <div class="es-it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 14H5L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><div><b>Commandez en ligne</b><span>Sur notre boutique en ligne, 24&nbsp;h/24.</span></div></div>
-    <div class="es-it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><div><b>Retrait en moins de 4&nbsp;h</b><span>Gratuit en boutique, 6 rue Pache, après validation de votre aperçu.</span></div></div>
-    <div class="es-it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h13v10H1zM14 9h4l3 3v4h-7"/><circle cx="5.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg><div><b>Livraison en France</b><span>Colissimo 7,90&nbsp;€, offerte dès 50&nbsp;€ d'achat.</span></div></div>
-    <div class="es-it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><div><b>Paiement par carte bancaire</b><span>Paiement 100 % sécurisé par carte bleue.</span><div class="es-cards" aria-label="Cartes acceptées"><i>CB</i><i>VISA</i><i>Mastercard</i></div></div></div>
-    <div class="es-cta"><a class="btn p" href="catalogue.html">Commander en ligne</a></div>
-  </div>
-</section>
-<section class="hshop" aria-label="Boutique en ligne">
-  <div class="hs-in">
-    <div class="hs-hd"><h2>Commandez en ligne</h2><p>Choisissez vos produits et payez en ligne par carte bancaire.</p></div>
-    <form class="hs-q" action="catalogue.html" role="search"><input type="search" name="q" id="hsq" autocomplete="off" placeholder="Que voulez-vous imprimer ?" aria-label="Rechercher un produit"><button type="submit" aria-label="Rechercher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></form>
-    <div id="hsr"></div>
-    <h3 class="hs-t">Nos catégories</h3>
-    <div class="hs-cats" id="hscats"></div>
-    <a class="btn p hs-all" href="catalogue.html" id="hsall">Voir toute la boutique</a>
-    <h3 class="hs-t">Idées cadeaux</h3>
-    <div class="hs-g"><a class="hs-c" data-id="mug-photo" href="catalogue.html?p=mug-photo"><img src="https://cdn.shopify.com/s/files/1/1114/9760/9561/files/Mug_Maman_je_t_aime_fleuri.png?width=600" alt="Mug personnalisé photo PrintWaveo" loading="lazy" width="300" height="300"><b>Mug personnalisé photo</b><span>12,00 €</span><em>Commander</em></a><a class="hs-c" data-id="mug-magique" href="catalogue.html?p=mug-magique"><img src="https://cdn.shopify.com/s/files/1/1114/9760/9561/files/Mug_magique_pour_anniversaire_avec_photo.png?width=600" alt="Mug magique PrintWaveo" loading="lazy" width="300" height="300"><b>Mug magique</b><span>18,00 €</span><em>Commander</em></a><a class="hs-c" data-id="gourde-inox" href="catalogue.html?p=gourde-inox"><img src="shop-img/gourde-inox-1.jpg" alt="Gourde inox PrintWaveo" loading="lazy" width="300" height="300"><b>Gourde inox</b><span>18,00 €</span><em>Commander</em></a><a class="hs-c" data-id="carte-lumineuse" href="catalogue.html?p=carte-lumineuse"><img src="shop-img/carte-lumineuse-1.jpg" alt="Carte photo lumineuse PrintWaveo" loading="lazy" width="300" height="300"><b>Carte photo lumineuse</b><span>dès 12,00 €</span><em>Commander</em></a><a class="hs-c" data-id="bloc-plexi" href="catalogue.html?p=bloc-plexi"><img src="shop-img/bloc-plexi-1.jpg" alt="Bloc photo plexi PrintWaveo" loading="lazy" width="300" height="300"><b>Bloc photo plexi</b><span>14,40 €</span><em>Commander</em></a><a class="hs-c" data-id="puzzle-photo" href="catalogue.html?p=puzzle-photo"><img src="shop-img/puzzle-photo-1.jpg" alt="Puzzle photo PrintWaveo" loading="lazy" width="300" height="300"><b>Puzzle photo</b><span>12,00 €</span><em>Commander</em></a><a class="hs-c" data-id="carte-uv" href="catalogue.html?p=carte-uv-photo"><img src="https://cdn.shopify.com/s/files/1/1114/9760/9561/files/carte-uv-fond-blanc.jpg?width=600" alt="Carte photo UV PrintWaveo" loading="lazy" width="300" height="300"><b>Carte photo UV</b><span>5,00 €</span><em>Commander</em></a></div>
-  </div>
-</section>
-<script>
-(function(){
-const C=window.PW_CATS,P=window.PW_PRODUCTS;if(!C||!P)return;
-const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const sm=u=>String(u||'').replace(/^img\/p\//,'img/p/s/');
-const im=p=>p.img||((C.find(c=>c.id===p.cat)||{}).img);
-document.getElementById('hscats').innerHTML=C.map(c=>`<a class="hs-k" href="catalogue.html?c=${c.id}"><img src="${esc(sm(c.img))}" alt="" loading="lazy" width="320" height="320"><b>${esc(c.name)}</b></a>`).join('');
-document.getElementById('hsall').textContent='Voir toute la boutique ('+P.length+' produits)';
-const q=document.getElementById('hsq'),r=document.getElementById('hsr');
-const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-q.oninput=()=>{const t=norm(q.value.trim());if(t.length<2){r.className='';r.innerHTML='';return;}
-  const f=P.filter(p=>norm(p.name+' '+(p.desc||'')+' '+(p.variants||[]).map(v=>v.name).join(' ')).includes(t));
-  r.className='hs-r';
-  r.innerHTML=f.length?f.slice(0,6).map(p=>`<a href="catalogue.html?p=${p.id}"><img src="${esc(sm(im(p)))}" alt="" loading="lazy">${esc(p.name)}</a>`).join('')+(f.length>6?`<a class="more" href="catalogue.html?q=${encodeURIComponent(q.value.trim())}">Voir les ${f.length} résultats</a>`:''):'<p>Aucun produit trouvé. <a href="devis.html" style="display:inline;padding:0;background:none">Demandez un devis</a>, nous faisons aussi du sur-mesure.</p>';};
-})();
-</script>
-
-
-<style>
-.eshop{position:relative;z-index:1;background:var(--navy);color:#f3e9da;padding:clamp(28px,4vw,48px) max(5vw,16px)}
-.eshop .es-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;align-items:stretch}
-.eshop .es-it{display:flex;gap:12px;align-items:flex-start;background:#0c1733;border-radius:16px;padding:16px}
-.eshop .es-it svg{flex:none;width:28px;height:28px;color:#8db8ff}
-.eshop b{display:block;font:700 16px/1.25 Montserrat,sans-serif;margin-bottom:4px}
-.eshop .es-it span{font-size:14px;line-height:1.45;opacity:.9}
-.eshop .es-cards{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.eshop .es-cards i{font:800 11px Montserrat,sans-serif;font-style:normal;background:#f3e9da;color:#13224a;border-radius:6px;padding:3px 7px;letter-spacing:.02em}
-.eshop .es-cta{display:flex;align-items:center;justify-content:center}
-.eshop .es-cta .btn{--ink:#f3e9da;--bg:#13224a;width:100%;justify-content:center}
-.hshop{background:var(--beige);padding:clamp(32px,5vw,64px) max(5vw,16px)}
-.hs-in{max-width:1240px;margin:0 auto}
-.hs-hd h2{font:800 clamp(28px,3.4vw,42px)/1.08 Montserrat,sans-serif;color:var(--navy);margin:0 0 6px}
-.hs-hd p{margin:0 0 20px;color:#15151a}
-.hs-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:12px}
-.hs-c{background:#fff;border-radius:16px;overflow:hidden;text-decoration:none;color:var(--navy);display:flex;flex-direction:column;box-shadow:0 8px 22px rgba(19,34,74,.08)}
-.hs-c img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#f3ece0}
-.hs-c b{font:700 14px/1.25 Montserrat,sans-serif;padding:10px 12px 2px}
-.hs-c span{font:800 15px Montserrat,sans-serif;padding:0 12px 10px}
-.hs-c em{font-style:normal;font:700 13px Montserrat,sans-serif;margin:auto 12px 12px;padding:8px;border-radius:999px;background:var(--navy);color:#f3e9da;text-align:center}
-.hs-all{--ink:var(--navy);--bg:var(--beige);margin-top:18px}
-.hs-q{display:flex;gap:8px;margin:0 0 10px}
-.hs-q input{flex:1;min-width:0;font:16px Lato,sans-serif;padding:15px 16px;border:2px solid var(--navy);border-radius:14px;background:#fff;color:var(--navy)}
-.hs-q input:focus{outline:3px solid rgba(19,34,74,.25)}
-.hs-q button{width:56px;border:0;border-radius:14px;background:var(--navy);color:#f3e9da;display:grid;place-items:center;cursor:pointer}
-.hs-q svg{width:24px;height:24px}
-.hs-r{display:grid;gap:8px;margin:0 0 6px}
-.hs-r a{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:8px;text-decoration:none;color:var(--navy);font:700 14px/1.25 Montserrat,sans-serif}
-.hs-r img{width:52px;height:52px;border-radius:9px;object-fit:cover;flex:none;background:#f3ece0}
-.hs-r .more{justify-content:center;background:var(--navy);color:#f3e9da;padding:12px}
-.hs-r p{margin:4px 0;color:#15151a}
-.hs-t{font:800 clamp(20px,2.4vw,26px) Montserrat,sans-serif;color:var(--navy);margin:22px 0 12px}
-.hs-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(30%,170px),1fr));gap:10px}
-.hs-k{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1;display:block;text-decoration:none;background:#13224a}
-.hs-k img{width:100%;height:100%;object-fit:cover;display:block}
-.hs-k b{position:absolute;inset:auto 0 0 0;padding:22px 8px 8px;font:700 12.5px/1.2 Montserrat,sans-serif;color:#fff;background:linear-gradient(transparent,rgba(10,18,40,.88))}
-.hs-all{display:block;text-align:center;margin-top:16px;font-size:17px;padding:16px}
-.hshop .hs-g{grid-template-columns:repeat(auto-fill,minmax(min(30%,160px),1fr));gap:10px}
-.hshop .hs-c b{font-size:12.5px;padding:8px 8px 2px}
-.hshop .hs-c span{font-size:13px;padding:0 8px 6px}
-.hshop .hs-c em{font-size:11.5px;margin:auto 8px 8px;padding:6px}
-
-.band{padding:clamp(40px,6vw,80px) max(5vw,16px);background:var(--beige);color:#15151a}
-.band .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;align-items:center}
-.band h2{font:800 clamp(28px,3.4vw,42px)/1.08 Montserrat,sans-serif;margin:0 0 10px;color:var(--navy)}
-.band p{margin:0}
-.info{display:grid;gap:8px;font-size:17px}
-.info b{font-family:Montserrat,sans-serif}
-.band .btn{--ink:var(--navy);--bg:var(--beige);margin-top:18px}
-.note{font-size:13px;opacity:.65;margin-top:18px}
-</style>
-<style>
-.sv{background:var(--beige);color:#15151a;padding:clamp(48px,7vw,96px) 0}
-.svh{max-width:1240px;margin:0 auto 28px;padding:0 max(5vw,16px);display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
-.svh .tag{color:#2f5bd8;opacity:1}
-.svh h2{font:800 clamp(30px,4vw,48px)/1.06 Montserrat,sans-serif;margin:0 0 10px;color:var(--navy)}
-.svh p{margin:0;max-width:52ch}
-.svnav{display:flex;gap:10px}
-.svnav button{width:46px;height:46px;border-radius:50%;border:2px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer;display:grid;place-items:center}
-.svnav svg{width:20px;height:20px}
-.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(5vw,16px) 20px;scrollbar-width:none;scroll-padding-inline:max(5vw,16px)}
-.track::-webkit-scrollbar{display:none}
-.card{flex:0 0 min(80vw,340px);scroll-snap-align:start;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(19,34,74,.12);display:flex;flex-direction:column;
-  opacity:0;transform:translateY(40px);transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
-.card.in{opacity:1;transform:none}
-.card:hover{box-shadow:0 18px 40px rgba(19,34,74,.22);transform:translateY(-6px)}
-.ph{aspect-ratio:25/16;overflow:hidden;clip-path:inset(0 0 100% 0);transition:clip-path 1s cubic-bezier(.7,0,.2,1) .15s}
-.card.in .ph{clip-path:inset(0 0 0 0)}
-.ph img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.18);transition:transform 1.6s cubic-bezier(.2,.8,.2,1) .15s}
-.card.in .ph img{transform:scale(1)}
-.card:hover .ph img{transform:scale(1.06)}
-.cb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
-.cb h3{font:800 20px/1.2 Montserrat,sans-serif;margin:0;color:var(--navy)}
-.cb p{margin:0;font-size:16px;color:#3a3a44;flex:1}
-.cl{display:flex;gap:18px;margin-top:8px}
-.cl a{font:700 15px Montserrat,sans-serif;color:#2f5bd8;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-.sv .note{max-width:1240px;margin:6px auto 0;padding:0 max(5vw,16px)}
-@media(min-width:1000px){
-  .track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;max-width:1240px;margin:0 auto;gap:24px}
-  .svnav{display:none}
-  .card:nth-child(3n+2){transition-delay:.08s}.card:nth-child(3n){transition-delay:.16s}
-}
-</style>
-<section class="sv" id="services">
-  <div class="svh">
-    <div>
-      <p class="tag">Nos services</p>
-      <h2>Tout imprimer, sous un même toit</h2>
-      <p>Du papier au textile, du bois au verre : nous imprimons, gravons et personnalisons vos projets dans notre atelier du 11e.</p>
-    </div>
-    <div class="svnav">
-      <button id="svp" aria-label="Service précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg></button>
-      <button id="svn" aria-label="Service suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg></button>
-    </div>
-  </div>
-  <div class="track" id="track"></div>
-  <p class="note">Visuels illustratifs, générés par IA.</p>
-</section>
-
-<style>
-.tx{background:radial-gradient(120% 80% at 50% 30%,#1c2f5e,var(--navy) 70%);color:#f3e9da;padding:clamp(48px,7vw,96px) 0 clamp(40px,6vw,80px);overflow:hidden}
-.txh{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
-.txh .tag{color:#9cc4ff;opacity:1}
-.txh h2{font:800 clamp(30px,4vw,48px)/1.06 Montserrat,sans-serif;margin:0 0 10px}
-.txh p{margin:0;max-width:56ch;opacity:.85}
-.rack{position:relative;height:clamp(330px,56vh,540px);margin-top:28px;--ry:46px;--iw:clamp(104px,15vw,200px);touch-action:pan-y}
-.rail{position:absolute;left:4%;right:4%;top:var(--ry);height:8px;border-radius:4px;background:linear-gradient(#f4f6fa,#9aa3b2 55%,#5d6575);box-shadow:0 6px 12px rgba(0,0,0,.35)}
-.rail::before,.rail::after{content:"";position:absolute;top:-40px;width:6px;height:48px;background:linear-gradient(90deg,#9aa3b2,#e8ecf2,#7c8494)}
-.rail::before{left:6px}.rail::after{right:6px}
-.it{position:absolute;top:calc(var(--ry) - 14px);left:var(--x);width:var(--iw);translate:-50% 0;transform-origin:50% 0;border:0;padding:0;background:none;cursor:pointer;z-index:var(--zi);
-  transition:transform .85s cubic-bezier(.2,.9,.25,1.08),filter .5s,opacity .5s}
-.it:focus-visible{outline:3px solid #9cc4ff;outline-offset:4px;border-radius:8px}
-.sw{position:relative;display:block;transform-origin:50% 0;animation:sway var(--d) ease-in-out infinite alternate}
-.sw img{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 14px rgba(0,0,0,.4))}
-.tint{position:absolute;inset:0;background:var(--c,transparent);mix-blend-mode:multiply;opacity:0;transition:opacity .4s,background-color .4s;
-  -webkit-mask:var(--m) center/100% 100% no-repeat,linear-gradient(transparent 17%,#000 21%);-webkit-mask-composite:source-in;mask:var(--m) center/100% 100% no-repeat,linear-gradient(transparent 17%,#000 21%);mask-composite:intersect}
-.it.tinted .tint{opacity:1}
-@keyframes sway{from{rotate:-2.2deg}to{rotate:2.2deg}}
-@keyframes swing{0%{rotate:-16deg}28%{rotate:10deg}52%{rotate:-6deg}74%{rotate:3deg}100%{rotate:0deg}}
-.rack.sel .it{filter:blur(6px);opacity:.3;transform:scale(.9)}
-.rack.sel .it.on{filter:none;opacity:1;z-index:20;transform:translateX(var(--mx)) scale(var(--sc))}
-.rack.sel .it.on .sw{animation:swing 1.3s ease-out}
-.tinfo{max-width:1240px;margin:8px auto 0;padding:0 max(5vw,16px);text-align:center;min-height:170px}
-.tinfo h3{font:800 clamp(24px,3vw,34px)/1.1 Montserrat,sans-serif;margin:0 0 4px}
-.tinfo .tech{opacity:.8;margin:0 0 14px}
-.hint{opacity:.75;font-size:17px}
-.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:18px}
-.tg{width:44px;height:44px;border-radius:8px 8px 8px 8px;border:2px solid rgba(255,255,255,.35);cursor:pointer;position:relative;clip-path:polygon(0 18%,22% 0,100% 0,100% 100%,0 100%)}
-.tg::after{content:"";position:absolute;left:7px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--navy)}
-.tg[aria-pressed=true]{border-color:#fff;transform:translateY(-4px) rotate(-6deg)}
-.tinfo .btns{justify-content:center}
-.tinfo .btn{--ink:#f3e9da;--bg:var(--navy)}
-.rack{}
-@media(max-width:600px){.rack{--iw:92px;height:340px}.tinfo{min-height:120px}}
-.back{background:none;border:0;color:#9cc4ff;font:700 15px Lato,sans-serif;margin-top:14px;min-height:44px;cursor:pointer;text-decoration:underline}
-</style>
-<section class="tx" id="textile">
-  <div class="txh">
-    <p class="tag">Textile</p>
-    <h2>Textile personnalisé</h2>
-    <p>Choisissez une pièce sur le portant : nous l’imprimons en DTF ou DTG, ou nous la brodons à votre image.</p>
-  </div>
-  <div class="rack" id="rack"><div class="rail"></div></div>
-  <div class="tinfo" id="tinfo" aria-live="polite"></div>
-</section>
-
-<style>
-.pd{background:#f7f1e6;color:#15151a;padding:clamp(48px,7vw,96px) max(5vw,16px)}
-.pd .wrap{max-width:1240px;margin:0 auto}
-.pd .tag{color:#2f5bd8;opacity:1}
-.pd h2{font:800 clamp(30px,4vw,48px)/1.06 Montserrat,sans-serif;margin:0 0 10px;color:var(--navy)}
-.pd .lead{margin:0 0 28px;max-width:56ch}
-.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(220px,auto);gap:16px}
-.tile{position:relative;border-radius:20px;overflow:hidden;background:var(--tb,#fff);color:var(--tc,#fff);min-height:220px;display:flex;align-items:flex-end;
-  opacity:0;transform:translateY(40px) scale(.97);transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--k)*.07s)}
-.tile.in{opacity:1;transform:none}
-.tile.w2{grid-column:span 2}
-.tile.ph2>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 14s ease-in-out infinite alternate}
-.tile.ph2::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(8,14,32,.75))}
-@keyframes kb{from{transform:scale(1)}to{transform:scale(1.1) translate(-2%,-1%)}}
-.tile.co>img{position:absolute;left:50%;top:40%;width:62%;max-height:58%;object-fit:contain;translate:-50% -50%;filter:drop-shadow(0 16px 18px rgba(0,0,0,.3));
-  animation:bob 4s ease-in-out infinite alternate;transition:scale .4s}
-.tile.co:hover>img{scale:1.08}
-@keyframes bob{from{transform:translateY(-6px) rotate(-4deg)}to{transform:translateY(6px) rotate(3deg)}}
-.tl{position:relative;z-index:2;padding:16px 18px;width:100%;display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap}
-.tl h3{font:800 clamp(17px,1.6vw,21px)/1.15 Montserrat,sans-serif;margin:0}
-.tl a{font:700 14px Montserrat,sans-serif;text-decoration:none;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--navy)}
-.tile.cta{--tb:var(--navy);flex-direction:column;align-items:flex-start;justify-content:center;padding:24px}
-.tile.cta h3{font:800 clamp(22px,2.4vw,30px)/1.1 Montserrat,sans-serif;margin:0 0 8px}
-.tile.cta p{margin:0 0 16px;opacity:.85}
-.tile.cta .btn{--ink:#f3e9da;--bg:var(--navy)}
-@media(max-width:760px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;grid-auto-rows:minmax(190px,auto)}.tile{min-height:190px}.tl{padding:12px 14px}.tl a{display:none}}
-</style>
-<section class="pd" id="produits">
-  <div class="wrap">
-    <p class="tag">Produits personnalisés</p>
-    <h2>Petits objets, grandes attentions</h2>
-    <p class="lead">Votre visuel, vos souvenirs, votre message : des créations uniques à commander en boutique ou à distance.</p>
-    <div class="bento" id="bento"></div>
-    <p class="note">Visuels illustratifs, générés par IA.</p>
-  </div>
-</section>
-
-<style>
-.xm{position:relative;min-height:clamp(520px,90vh,760px);display:flex;align-items:flex-end;overflow:hidden;color:#fff;background:#0b1224}
-.xm>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 2.4s cubic-bezier(.2,.8,.2,1)}
-.xm.in>img{transform:scale(1.02)}
-.xm::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,18,36,.15) 30%,rgba(11,18,36,.92))}
-.snow{position:absolute;inset:0;z-index:2;pointer-events:none}
-.snow i{position:absolute;top:-10px;left:var(--l);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.85;filter:blur(.5px);animation:fall var(--t) linear var(--d) infinite}
-@keyframes fall{to{transform:translate(var(--x),110vh)}}
-.xmc{position:relative;z-index:3;max-width:1240px;margin:0 auto;width:100%;padding:0 max(5vw,16px) clamp(36px,6vw,72px)}
-.xmc .tag{color:#ffd27a;opacity:1}
-.xmc h2{font:800 clamp(34px,5vw,62px)/1.03 Montserrat,sans-serif;margin:0 0 12px;max-width:16ch;text-wrap:balance}
-.xmc p{margin:0 0 22px;max-width:50ch;font-size:17px;opacity:.92}
-.xmc>*{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
-.xm.in .xmc>*{opacity:1;transform:none}.xm.in .xmc>:nth-child(2){transition-delay:.12s}.xm.in .xmc>:nth-child(3){transition-delay:.24s}.xm.in .xmc>:nth-child(4){transition-delay:.36s}
-.xmc .btn{--ink:#fff;--bg:#13224a}
-.xm .note{position:absolute;z-index:3;right:16px;top:14px;margin:0;color:#fff}
-</style>
-<section class="xm" id="noel">
-  <img src="img/noel.webp" alt="Collection de Noël PrintWaveo : mugs, t-shirts, cartes lumineuses et porte-clés personnalisés" loading="lazy">
-  <div class="snow" id="snow" aria-hidden="true"></div>
-  <p class="note">Visuel illustratif, généré par IA.</p>
-  <div class="xmc">
-    <p class="tag">Collection Noël 2026</p>
-    <h2>Des cadeaux qui vous ressemblent</h2>
-    <p>Mugs au prénom, t-shirts, cartes lumineuses, porte-clés et emballages : offrez une attention unique, préparée dans notre atelier.</p>
-    <div class="btns"><a class="btn p" href="https://wa.me/33753413945?text=Bonjour%20PrintWaveo%2C%20je%20souhaite%20commander%20un%20cadeau%20de%20No%C3%ABl%20personnalis%C3%A9.">Commander sur WhatsApp</a><a class="btn" href="#produits">Voir les produits</a></div>
-  </div>
-</section>
-
-<style>
-.pr{background:var(--beige);color:#15151a;padding:clamp(48px,7vw,96px) max(5vw,16px)}
-.pr .wrap{max-width:1240px;margin:0 auto}
-.pr .tag{color:#2f5bd8;opacity:1}
-.pr h2{font:800 clamp(30px,4vw,48px)/1.06 Montserrat,sans-serif;margin:0 0 24px;color:var(--navy)}
-.prg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
-.pr .card{flex:none}
-.pr .card .ph{aspect-ratio:3/2}
-.pr ul{margin:4px 0 0;padding-left:20px;color:#3a3a44}
-.pr li{margin:2px 0}
-</style>
-<section class="pr" id="pratique">
-  <div class="wrap">
-    <p class="tag">Au quotidien</p>
-    <h2>Les services pratiques du quartier</h2>
-    <div class="prg" id="prg"></div>
-  </div>
-</section>
-
-<section class="band" id="devis">
-  <div class="in">
-    <div>
-      <h2>Vous l'imaginez, nous l'imprimons.</h2>
-      <p>Impression, personnalisation et communication visuelle au cœur du 11e.</p>
-      <div class="btns" style="margin-top:18px"><a class="btn p" href="devis.html">Demander un devis</a><a class="btn" href="contact.html">Nous trouver</a></div>
-    </div>
-    <div class="info">
-      <div><b>Adresse</b> · 6 rue Pache, 75011 Paris</div>
-      <div><b>Horaires</b> · du lundi au samedi, 9h00–20h00</div>
-      <div><b>Téléphone / WhatsApp</b> · 07 53 41 39 45</div>
-      <div><b>E-mail</b> · printwaveo11@gmail.com</div>
-      <div><b>Instagram</b> · @printwaveo</div>
-    </div>
-  </div>
-  <p class="note" style="max-width:1240px;margin-inline:auto">Visuels produits illustratifs, générés par IA.</p>
-</section>
-</main>
-
-<script>
-{
-const WA='https://wa.me/33753413945?text=';
-const SHOP={mug:'mug-photo',lumiere:'carte-lumineuse'};
-const S=[
- {k:'mug',w:'MUG',bg:'#13224a',ink:'#f3e9da',acc:'#6fb8ff',word:'rgba(255,255,255,.07)',tone:'d',tag:'Objets personnalisés',n:'Mug personnalisé',h:'Vos idées, à chaque gorgée.',p:'Photo, logo ou message imprimé pour durer. Un cadeau prêt à offrir, à l’unité ou en série.',sz:54,
-  fx:[['cyan',-36,-25,27,-12,1.3,0],['ribbon',20,27,42,8,.6,0],['drop',31,-29,9,10,1.9,2],['dots',-31,27,25,0,.8,0],['cmyk',33,6,18,-6,.5,1]]},
- {k:'tshirt',w:'T-SHIRT',bg:'#8cc0ea',ink:'#0e1c3d',acc:'#13224a',word:'rgba(255,255,255,.38)',tone:'l',tag:'Textile',n:'T-shirt personnalisé',h:'Votre style, imprimé.',p:'DTF, DTG ou broderie : de la pièce unique aux tenues de toute votre équipe.',sz:60,
-  fx:[['magenta',-36,-24,26,10,1.2,0],['paper',32,-27,24,14,.7,0],['yellow',32,24,23,-8,1.6,0],['ribbon',-31,29,34,-10,.6,1],['drop',-10,-38,7,0,1.9,2]]},
- {k:'nfc',w:'NFC',bg:'#0c0d12',ink:'#f1ece4',acc:'#4f9bff',word:'rgba(255,255,255,.06)',tone:'d',tag:'Cartes de visite',n:'Carte de visite NFC',h:'Un geste. Un contact.',p:'Carte premium imprimée en UV : un simple toucher partage toutes vos coordonnées.',sz:64,
-  fx:[['ribbon',-28,-25,42,-14,.7,0],['drop',33,-24,10,12,1.8,2],['cyan',31,25,25,8,1.2,0],['cmyk',-31,26,22,4,.6,0]]},
- {k:'lumiere',w:'LUMIÈRE',bg:'#c47a2c',ink:'#1b1209',acc:'#fff1d6',word:'rgba(255,240,215,.22)',tone:'l',tag:'Cadeaux',n:'Carte photo lumineuse',h:'Vos souvenirs s’illuminent.',p:'Votre photo sur acrylique, éclairée par un socle LED en bois. Un cadeau qui marque.',sz:46,
-  fx:[['yellow',-33,-24,26,-6,1.2,0],['paper',31,-23,22,-10,.8,0],['dots',29,28,26,6,.6,0],['drop',-30,26,8,-10,1.9,2]]},
- {k:'porte-cles',w:'PORTE-CLÉS',bg:'#e8b3c1',ink:'#2a1320',acc:'#13224a',word:'rgba(255,255,255,.4)',tone:'l',tag:'Objets personnalisés',n:'Porte-clés personnalisé',h:'Un petit objet, une grande attention.',p:'Acrylique, bois ou métal, avec votre logo, une photo ou un message.',sz:44,
-  fx:[['magenta',31,-23,25,-10,1.2,0],['cmyk',-31,-26,22,6,.7,0],['drop',-29,25,9,8,1.8,2],['ribbon',25,29,34,6,.6,0]]},
- {k:'stickers',w:'STICKERS',bg:'#efe3cf',ink:'#15151a',acc:'#2f5bd8',word:'rgba(19,34,74,.08)',tone:'l',tag:'Stickers et vitrophanie',n:'Stickers & vitrophanie',h:'Des idées qui collent.',p:'Stickers découpés, étiquettes et vitrophanie pour votre vitrine ou vos produits.',sz:64,
-  fx:[['cyan',-33,-25,22,-8,1,0],['magenta',31,-27,22,10,1.3,0],['yellow',29,26,22,-6,.9,0],['paper',-31,25,22,8,.6,0],['drop',0,-38,7,0,1.9,2]]}
-];
-const hero=document.getElementById('hero'),stage=document.getElementById('stage'),thumbs=document.getElementById('thumbs'),prog=document.getElementById('prog'),logo=document.getElementById('logo');
-const wa=s=>WA+encodeURIComponent('Bonjour PrintWaveo, je souhaite un devis pour : '+s.n);
-const waIcon='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>';
-stage.innerHTML=S.map((s,i)=>{
-  const wf=`min(${Math.min(40,150/s.w.length).toFixed(1)}vw,40vh)`;
-  const fx=s.fx.map((f,j)=>`<span class="fx${f[5]>1.5?' front':''}" style="--dx:${f[1]};--dy:${f[2]};--w:${f[3]};--r:${f[4]};--z:${f[5]};--b:${f[6]}px;--i:${j}"><span class="pp"><img class="fl" src="img/fx-${f[0]}.webp" alt="" style="--t:${(3.2+j*.55).toFixed(2)}s"></span></span>`).join('');
-  return `<div class="g" data-i="${i}" style="--wf:${wf};--word:${s.word}" aria-hidden="true">
-    <div class="word" aria-hidden="true">${s.w}</div>${fx}
-    <span class="prod" style="--w:${s.sz};--z:.5"><span class="pp"><img class="fl" src="img/${s.k}.webp" alt="${s.n} PrintWaveo" style="--t:4.6s;--r:-4"></span></span>
-    <div class="txt"><p class="tag">${s.tag}</p><h2>${s.n}</h2><h3>${s.h}</h3><p>${s.p}</p>
-      <div class="btns">${SHOP[s.k]?`<a class="btn p" href="catalogue.html?p=${SHOP[s.k]}">Acheter en ligne</a><a class="btn" href="devis.html#${s.k}">Devis</a>`:`<a class="btn p" href="devis.html#${s.k}">Demander un devis</a>`}<a class="btn" href="${wa(s)}">${waIcon}WhatsApp</a></div></div>
-  </div>`}).join('');
-thumbs.innerHTML=S.map((s,i)=>`<button class="th" data-i="${i}" aria-label="${s.n}"><img src="img/${s.k}.webp" alt=""></button>`).join('');
-const G=[...stage.children],T=[...thumbs.children];
-let cur=-1,timer=null,held=false;
-function go(n,dir){
-  n=(n+S.length)%S.length; if(n===cur)return;
-  hero.style.setProperty('--s',dir||1);
-  const s=S[n];
-  hero.style.setProperty('--bg',s.bg);hero.style.setProperty('--ink',s.ink);hero.style.setProperty('--acc',s.acc);
-  document.documentElement.style.setProperty('--bg',s.bg);document.documentElement.style.setProperty('--ink',s.ink);
-  window.__tone=()=>s.tone==='d'?'img/logo-white.webp':'img/logo-dark.webp';if(!document.querySelector('header.solid'))logo.src=window.__tone();
-  G.forEach(g=>g.classList.remove('leave'));
-  if(cur>=0){const o=G[cur];o.classList.remove('on');o.classList.add('leave');o.setAttribute('aria-hidden','true');setTimeout(()=>o.classList.remove('leave'),900)}
-  const g=G[n];void g.offsetWidth;g.classList.add('on');g.removeAttribute('aria-hidden');
-  T.forEach((t,i)=>t.setAttribute('aria-current',i===n));
-  cur=n;restart();
-}
-function restart(){prog.classList.remove('run');void prog.offsetWidth;prog.classList.add('run');clearTimeout(timer);if(!held)timer=setTimeout(()=>go(cur+1,1),6000)}
-thumbs.addEventListener('click',e=>{const b=e.target.closest('.th');if(b){const n=+b.dataset.i;go(n,n>cur?1:-1)}});
-document.getElementById('prev').onclick=()=>go(cur-1,-1);
-document.getElementById('next').onclick=()=>go(cur+1,1);
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1,1);if(e.key==='ArrowLeft')go(cur-1,-1)});
-let x0=null,y0=0;
-hero.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;held=true;hero.classList.add('hold');clearTimeout(timer)},{passive:true});
-hero.addEventListener('touchend',e=>{held=false;hero.classList.remove('hold');if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
-  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))go(cur+(dx<0?1:-1),dx<0?1:-1);else restart()});
-hero.addEventListener('mouseenter',()=>{held=true;hero.classList.add('hold');clearTimeout(timer)});
-hero.addEventListener('mouseleave',()=>{held=false;hero.classList.remove('hold');restart()});
-hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=hero.getBoundingClientRect();
-  hero.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));hero.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3))});
-hero.style.setProperty('--px',0);hero.style.setProperty('--py',0);
-const intro=document.getElementById('intro');
-const start=()=>{intro.classList.add('done');go(0,1)};
-const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-setTimeout(start,reduce?0:1500);
-}
-</script>
-<script>
-{
-const N='#38383d',M='#2b3a66';
-const R=[
- {k:'t-blanc',n:'T-shirt',c:[['Blanc',''],['Noir','@t-noir'],['Marine',M],['Bleu roi','#3c6ee0'],['Rouge','#c8323a'],['Rose','#f2a7b8']]},
- {k:'hoodie',n:'Hoodie',c:[['Blanc',''],['Noir',N],['Marine',M],['Gris','#9a9aa2'],['Bordeaux','#7a2436'],['Beige','#d9c7a8']]},
- {k:'sweat',n:'Sweat',c:[['Blanc',''],['Noir',N],['Marine',M],['Vert','#2f6b4f'],['Beige','#d9c7a8']]},
- {k:'polo',n:'Polo',c:[['Blanc',''],['Noir',N],['Marine',M],['Bleu ciel','#8cc0ea'],['Rouge','#c8323a']]},
- {k:'tote',n:'Tote bag',c:[['Naturel',''],['Noir','#4a4a50'],['Marine','#3b4a78']]},
- {k:'tablier',n:'Tablier',c:[['Blanc',''],['Noir',N],['Marine',M],['Bordeaux','#7a2436']]}
-];
-const sw0={'':'#f4f1ea'};
-const rack=document.getElementById('rack'),info=document.getElementById('tinfo');
-rack.insertAdjacentHTML('beforeend',R.map((r,i)=>{const x=(innerWidth<600?16:10)+i*(innerWidth<600?68:80)/(R.length-1);return `<button class="it" data-i="${i}" aria-label="${r.n}, voir de près" style="--x:${x}%;--zi:${i%2?2:3};--d:${(2.6+i*.37).toFixed(2)}s"><span class="sw"><img src="img/r-${r.k}.webp" alt=""><span class="tint" style="--m:url(img/r-${r.k}.webp)"></span></span></button>`}).join(''));
-const I=[...rack.querySelectorAll('.it')];let sel=-1,col=0;
-const waT='https://wa.me/33753413945?text=';
-function hint(){info.innerHTML='<p class="hint">Touchez une pièce pour la voir de près et choisir sa couleur.</p>'}
-function panel(){const r=R[sel];
-  info.innerHTML=`<h3>${r.n} personnalisé</h3><p class="tech">DTF · DTG · broderie · ${r.c[col][0].toLowerCase()}</p>
-  <div class="tags">${r.c.map((c,j)=>`<button class="tg" data-j="${j}" aria-label="${c[0]}" aria-pressed="${j===col}" style="background:${c[1]===''?(r.k==='tote'?'#e8dcc4':'#f4f1ea'):c[1][0]==='@'?'#18181b':c[1]}"></button>`).join('')}</div>
-  <div class="btns"><a class="btn p" href="devis.html#textile">Demander un devis</a><a class="btn" href="${waT+encodeURIComponent('Bonjour PrintWaveo, je souhaite un devis pour : '+r.n+' personnalisé ('+r.c[col][0]+')')}">WhatsApp</a></div>
-  <button class="back" id="back">Retour au portant</button>`}
-function paint(){const r=R[sel],c=r.c[col][1],it=I[sel],img=it.querySelector('img'),t=it.querySelector('.tint');
-  I.forEach((o,i)=>{if(i!==sel){o.classList.remove('tinted');o.querySelector('img').src='img/r-'+R[i].k+'.webp'}});
-  if(c&&c[0]==='@'){img.src='img/r-'+c.slice(1)+'.webp';it.classList.remove('tinted')}
-  else{img.src='img/r-'+r.k+'.webp';if(c){t.style.setProperty('--c',c);it.classList.add('tinted')}else it.classList.remove('tinted')}}
-function place(){if(sel<0)return;const it=I[sel],rb=rack.getBoundingClientRect(),ib=it.getBoundingClientRect();
-  const cx=parseFloat(it.style.getPropertyValue('--x'))/100*rb.width;
-  const h=it.offsetHeight,sc=Math.min(1.9,(rb.height-70)/h,rb.width*.62/it.offsetWidth);
-  it.style.setProperty('--mx',(rb.width/2-cx)+'px');it.style.setProperty('--sc',sc.toFixed(2))}
-function pick(i){if(i===sel){return}
-  I.forEach(o=>o.classList.remove('on'));sel=(i+R.length)%R.length;col=0;
-  const it=I[sel];rack.classList.add('sel');place();void it.offsetWidth;it.classList.add('on');paint();panel()}
-function clear(){sel=-1;rack.classList.remove('sel');I.forEach(o=>{o.classList.remove('on','tinted');o.querySelector('img').src='img/r-'+R[+o.dataset.i].k+'.webp'});hint()}
-rack.addEventListener('click',e=>{const it=e.target.closest('.it');if(it){const i=+it.dataset.i;i===sel?clear():pick(i)}else clear()});
-info.addEventListener('click',e=>{const t=e.target.closest('.tg');if(t){col=+t.dataset.j;paint();panel()}if(e.target.id==='back')clear()});
-let sx=null,sy=0;
-rack.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-rack.addEventListener('touchend',e=>{if(sx===null||sel<0)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
-  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){e.preventDefault();pick(sel+(dx<0?1:-1))}});
-const ro=new ResizeObserver(place);ro.observe(rack);
-hint();
-const SV=[
- ['impression','Impression professionnelle et édition','Flyers, brochures, cartes de visite, affiches et catalogues, en petite ou grande série.'],
- ['vitrophanie','Stickers, adhésifs et vitrophanie','Vitrines, adhésifs dépolis, lettrage et étiquettes découpées à vos formes.'],
- ['finitions','Finitions premium','Dorure, pelliculage soft-touch et gaufrage : la touche qui fait la différence.'],
- ['evenementiel','Produits événementiels','Roll-up, kakémonos, beach flags, stands et PLV pour vos salons et événements.'],
- ['uv','Impression UV et personnalisation multisupports','Bois, verre, métal, plexiglas ou coques : impression directe aux couleurs éclatantes.'],
- ['uvdtf','UV-DTF','Transferts autocollants haute définition pour bouteilles, gourdes, boîtes et objets.'],
- ['textile','Textile (DTG / DTF)','T-shirts, sweats, tote bags et tenues de travail, de la pièce unique à la série.'],
- ['laser','Découpe et gravure laser','Gravure sur bois, cuir et acrylique, et découpe précise de vos créations.'],
- ['signaletique','Signalétique','Plaques de porte, panneaux directionnels et signalétique intérieure ou extérieure.'],
- ['cylindrique','Objets cylindriques et formes complexes','Gourdes, mugs isothermes et tubes imprimés tout autour de l’objet.'],
- ['enseigne','Enseignes lumineuses','Lettres découpées et rétroéclairées : votre façade visible de jour comme de nuit.'],
- ['packaging','Packaging et emballages personnalisés','Boîtes, sacs kraft, étiquettes et rubans à votre image.']
-];
-const tr=document.getElementById('track');
-tr.innerHTML=SV.map(s=>`<article class="card"><div class="ph"><img src="img/s-${s[0]}.webp" alt="${s[1]}" loading="lazy"></div><div class="cb"><h3>${s[1]}</h3><p>${s[2]}</p><div class="cl"><a href="devis.html#${s[0]}">Demander un devis</a><a href="${waT+encodeURIComponent('Bonjour PrintWaveo, je souhaite un devis pour : '+s[1])}">WhatsApp</a></div></div></article>`).join('');
-const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');cio.unobserve(e.target)}}),{threshold:.15});
-tr.querySelectorAll('.card').forEach(c=>cio.observe(c));
-const step=()=>tr.querySelector('.card').offsetWidth+16;
-document.getElementById('svp').onclick=()=>tr.scrollBy({left:-step(),behavior:'smooth'});
-document.getElementById('svn').onclick=()=>tr.scrollBy({left:step(),behavior:'smooth'});
-const P=[
- {t:'ph2 w2',i:'p-stylos',n:'Stylos personnalisés'},
- {t:'co',i:'mug',n:'Mugs',bg:'#13224a'},
- {t:'co',i:'lumiere',n:'Cartes photo lumineuses',bg:'#c47a2c'},
- {t:'ph2 w2',i:'p-calendrier',n:'Mini calendriers photo'},
- {t:'ph2 w2',i:'p-puzzle',n:'Cartes puzzle à message'},
- {t:'co',i:'porte-cles',n:'Porte-clés',bg:'#e8b3c1',c:'#2a1320'},
- {t:'co',i:'tshirt',n:'T-shirts',bg:'#8cc0ea',c:'#0e1c3d'}
-];
-const bento=document.getElementById('bento');
-bento.innerHTML=P.map((p,k)=>`<div class="tile ${p.t}" style="--k:${k%4};${p.bg?'--tb:'+p.bg+';':''}${p.c?'--tc:'+p.c:''}"><img src="img/${p.i}.webp" alt="${p.n} PrintWaveo" loading="lazy"><div class="tl"><h3>${p.n}</h3><a href="${waT+encodeURIComponent('Bonjour PrintWaveo, je souhaite un devis pour : '+p.n)}">Devis</a></div></div>`).join('')
- +`<div class="tile cta w2" style="--k:2"><h3>Une autre idée ?</h3><p>Envoyez-nous votre visuel : nous trouvons le bon support et la bonne technique.</p><a class="btn p" href="${waT+encodeURIComponent('Bonjour PrintWaveo, j’ai une idée de produit personnalisé.')}">Écrire sur WhatsApp</a></div>`;
-bento.querySelectorAll('.tile').forEach(t=>cio.observe(t));
-const xm=document.getElementById('noel');cio.observe(xm);
-const sn=document.getElementById('snow');
-sn.innerHTML=Array.from({length:innerWidth<600?28:55},()=>`<i style="--l:${(Math.random()*100).toFixed(1)}%;--s:${(2+Math.random()*4).toFixed(1)}px;--t:${(7+Math.random()*9).toFixed(1)}s;--d:-${(Math.random()*16).toFixed(1)}s;--x:${(Math.random()*80-40).toFixed(0)}px"></i>`).join('');
-const PR=[
- ['x-copie','Impressions et photocopies','Vos documents imprimés sur place, rapidement.',['A4 et A3, couleur ou noir et blanc','Scan de vos documents','Reliure et plastification']],
- ['x-admin','Aide administrative et traduction','Un coup de main pour vos démarches, en français et en tamoul.',['Aide pour vos formulaires et démarches','Traduction tamoul – français (non assermentée)','Rédaction et mise en page de vos courriers']]
-];
-const prg=document.getElementById('prg');
-prg.innerHTML=PR.map(s=>`<article class="card"><div class="ph"><img src="img/${s[0]}.webp" alt="${s[1]}" loading="lazy"></div><div class="cb"><h3>${s[1]}</h3><p>${s[2]}</p><ul>${s[3].map(x=>`<li>${x}</li>`).join('')}</ul><div class="cl"><a href="${waT+encodeURIComponent('Bonjour PrintWaveo, j’ai une question sur : '+s[1])}">Nous écrire sur WhatsApp</a></div></div></article>`).join('');
-prg.querySelectorAll('.card').forEach(c=>cio.observe(c));
-const hd=document.querySelector('header'),lg=document.getElementById('logo');
-new IntersectionObserver(([e])=>{const solid=!e.isIntersecting;hd.classList.toggle('solid',solid);if(solid)lg.src='img/logo-white.webp';else if(window.__tone)lg.src=window.__tone()},{rootMargin:'-70px 0px 0px 0px'}).observe(document.getElementById('hero'));
-}
-</script>
-<script src="cart.js?v=10"></script>
-</body>
-</html>
+<script src="tarif-sync.js?v=4"></script><script src="poids.js?v=2"></script><script src="delais.js?v=1"></script><script src="noms-en.js?v=1"></script>
+<script type="module" src="app.js"></script>
+</body></html>

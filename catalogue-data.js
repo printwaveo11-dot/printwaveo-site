@@ -7,7 +7,7 @@
 //  quote : sur devis (prix « dès »).
 window.PW_CATS=[
  {id:'packs',name:"Offres d'ouverture",desc:'Des packs prêts pour lancer votre activité ou préparer votre événement.',img:'img/s-evenementiel.webp'},
- {id:'packs-uv-laser',name:'Packs impression UV et laser',desc:'Nos exemples de packs, à adapter avec vos couleurs et votre logo.',img:'img/p/c-packs-uv-laser.webp'},
+ {id:'packs-uv-laser',name:'Packs cadeaux et goodies',desc:'Nos exemples de packs, à adapter avec vos couleurs et votre logo.',img:'img/p/c-packs-uv-laser.webp'},
  {id:'impressions',name:'Photocopies, impressions, scans',desc:'Sans rendez-vous, depuis votre papier, clé USB, e-mail ou téléphone.',img:'img/x-copie.webp'},
  {id:'cartes-visite',name:'Cartes de visite',desc:'Papier 350 g brillant ou mat, 85 x 55 mm.',img:'img/s-impression.webp'},
  {id:'cartes-metal-nfc',name:'Cartes en métal et NFC',desc:'Gravées au laser ou imprimées en couleur UV.',img:'img/p/c-cartes-metal-nfc.webp'},
@@ -15,11 +15,11 @@ window.PW_CATS=[
  {id:'menus',name:'Menus de restaurant',desc:'Papier 350 g, pelliculage brillant ou mat compris.',img:'img/p/c-menus.webp'},
  {id:'depliants',name:'Dépliants, brochures et packaging',desc:'Pour les commerces, mariages, associations et créateurs.',img:'img/s-packaging.webp'},
  {id:'stickers',name:'Stickers et vitrines',desc:'Vinyle résistant à l’eau, pour produits, voitures, murs et vitrines.',img:'img/stickers.webp'},
- {id:'baches',name:'Bâches, panneaux et événements',desc:'Pour façades, salons, fêtes et mariages.',img:'img/p/c-baches.webp'},
+ {id:'baches',name:'Roll-ups, bâches et panneaux',desc:'Pour façades, salons, fêtes et mariages.',img:'img/p/c-baches.webp'},
  {id:'textile',name:'Textile personnalisé',desc:'Vêtement et impression compris, dès une pièce.',img:'img/tshirt.webp'},
- {id:'objets-uv',name:'Objets et cadeaux en couleur UV',desc:'Impression couleur, objet compris, dès une pièce.',img:'img/s-uv.webp'},
+ {id:'objets-uv',name:'Cadeaux et objets photo',desc:'Impression couleur, objet compris, dès une pièce.',img:'img/s-uv.webp'},
  {id:'gravure',name:'Gravure laser : cadeaux',desc:'Bois, cuir, verre, plexi, métal laqué, objet compris.',img:'img/s-laser.webp'},
- {id:'laser',name:'Laser : quantités et matières',desc:'Goodies en bois, bouteilles, contreplaqué, MDF et plexi.',img:'img/p/c-laser.webp'},
+ {id:'laser',name:'Goodies en bois et gravure',desc:'Goodies en bois, bouteilles, contreplaqué, MDF et plexi.',img:'img/p/c-laser.webp'},
  {id:'plaques',name:'Plaques et tampons',desc:'Pour votre cabinet, votre boutique ou votre boîte aux lettres.',img:'img/s-signaletique.webp'},
  {id:'enseignes',name:'Enseignes et néons',desc:'Pour votre vitrine, votre façade ou votre décoration.',img:'img/s-enseigne.webp'},
  {id:'administratif',name:'Aide administrative et traduction',desc:'Courriers, CV, démarches en ligne et tamoul – français.',img:'img/x-admin.webp'}
@@ -83,11 +83,13 @@ tierP('impressions','affiche-a3','Affiche A3','Papier 135 ou 170 g.',[[1,'1 à 9
 fixed('impressions','planche-stickers-a4','Planche A4 de stickers','Vinyle, prédécoupé, votre visuel.',9.90);
 
 // ---------- Cartes de visite
-add({cat:'cartes-visite',id:'cartes-de-visite',name:'Cartes de visite',desc:'Papier 350 g brillant ou mat, 85 x 55 mm. Cartes de fidélité et de remerciement : même prix.',type:'lot',img:'img/s-impression.webp',
- lots:[[100,'1 à 100 cartes'],[200,'200 cartes'],[300,'300 cartes'],[500,'500 cartes'],[1000,'1 000 cartes']],
- variants:[{name:'Recto',prices:[30,42,60,96,144]},{name:'Recto verso',prices:[42,60,78,96,144]},
-           {name:'Recto pelliculé',prices:[54,72,84,108,144]},{name:'Recto verso pelliculé',prices:[60,86.40,102,108,144]}],
- note:'Pelliculage brillant ou mat, offert pour 1 000 cartes. Papiers spéciaux, dorure et relief : sur devis. Pas de fichier ? Création de votre carte : 20,40 € (2 corrections comprises), offerte dès 200 cartes jusqu’au 31 janvier 2027.'});
+[['cartes-de-visite','Cartes de visite','Papier 350 g brillant ou mat, 85 x 55 mm. Cartes de fidélité et de remerciement : même prix.',[100,200,300,500,1000]],
+ ['cartes-5j','Cartes de visite, livrées en 5 jours','Papier 350 g brillant ou mat, 85 x 55 mm. Livraison comprise.',[100,200,300,500,1000,2500,5000]],
+ ['cartes-12j','Cartes de visite, livrées en 12 jours','Papier 350 g brillant ou mat, 85 x 55 mm. Livraison comprise.',[100,200,300,500,1000,2500,5000]]
+].forEach(([id,name,desc,q])=>add({cat:'cartes-visite',id,name,desc,type:'lot',img:'img/p/cartes-de-visite.webp',avec:id==='cartes-de-visite'?undefined:'cartes-de-visite',
+ lots:q.map(n=>[n,(n>999?Math.floor(n/1000)+' '+String(n%1000).padStart(3,'0'):n)+' cartes']),
+ variants:['Recto','Recto verso','Recto pelliculé','Recto verso pelliculé'].map(name=>({name,prices:q.map(()=>null)})),
+ note:'Pelliculage brillant ou mat. Papiers spéciaux, dorure et relief : sur devis. Pas de fichier ? Création de votre carte : 20,40 € (2 corrections comprises).'}));
 
 // ---------- Cartes en métal et NFC
 add({cat:'cartes-metal-nfc',id:'carte-metal',name:'Carte de visite en métal',desc:'Carte vierge comprise. Gravée au laser ou imprimée en couleur UV.',type:'tier',img:'img/nfc.webp',
@@ -165,7 +167,7 @@ add({cat:'baches',id:'panneau',name:'Panneau imprimé',desc:'L’unité.',type:'
  variants:[{name:'Akilux 3,5 mm (léger, usage court)',sizes:[['40 x 60 cm',20.40],['60 x 80 cm',30],['80 x 120 cm',48]]},
            {name:'PVC 3 mm (rigide, intérieur et extérieur)',sizes:[['40 x 60 cm',24],['60 x 80 cm',39.60],['80 x 120 cm',69.60]]},
            {name:'Dibond 3 mm (aluminium, longue durée)',sizes:[['40 x 60 cm',36],['60 x 80 cm',66],['80 x 120 cm',102]]}]});
-tierP('baches','roll-up','Roll-up 85 x 200 cm','Impression, structure et housse.',[[1,'1 à 2'],[3,'3 et plus']],[78,69.60],{note:'Pas de fichier ? Création du roll-up : 39,60 €.'});
+add({cat:'baches',id:'roll-up',name:'Roll-up',desc:'Impression, structure et housse. Hauteur 200 cm.',type:'tier',tiers:[[1,'1 à 2'],[3,'3 et plus']],variants:['85 x 200 cm','100 x 200 cm','120 x 200 cm','150 x 200 cm','200 x 200 cm'].map(name=>({name,prices:[null,null]})),note:'Pas de fichier ? Création du roll-up : 39,60 €.'});
 fixed('baches','visuel-rollup','Visuel de rechange pour roll-up','Impression seule, 85 x 200 cm.',39.60);
 fixed('baches','kakemono','Kakémono 60 x 160 cm','Avec barres de suspension.',60);
 fixed('baches','stop-trottoir','Stop-trottoir A1','Chevalet et 2 affiches.',118.80);
@@ -278,5 +280,5 @@ window.PW_PRODUCTS=P;
 })();
 
 // Photos des produits : une photo par produit, dans img/p/ (et une version légère dans img/p/s/).
-(function(){const L=' affiche-a3 affiches ardoise attrape-soleil bache balles-golf body-bebe boite-bijoux briquet-decapsuleur brochures caisse-vin caisson carnet-cuir carte-100-impressions carte-metal carte-nfc carte-test-metal cartes-de-visite casquette coque-telephone coupe-massicot courrier coussin-photo creation-menu cv cv-bilingue decor-gateau decoupe-facon demarches depliant-3-volets dessous-verre entretoises etiquettes-produit etiquettes-sac film-protection flyers fond-photo gilet-securite gourde-laquee grand-sticker gravure-votre-objet hoodie horaires-vitrine horloge impression invitations kakemono lampe-led-prenom lettres-relief livre-or magnet magnet-bois marque-page marque-place menus message-court miroir neon-100 neon-50 neon-80 numerisation pack-apero pack-bar pack-bureau pack-cabinet pack-chambre pack-commerce pack-connecte pack-cv pack-decouverte pack-equipe pack-goodies-50 pack-mariage pack-memoire pack-naissance pack-ouverture pack-photo pack-rentree pack-restaurant pack-salon-100 pack-table-mariage packaging panneau panneau-bienvenue panneau-enseigne photo-bois photocopie plan-ville planche-decouper planche-stickers-a4 planche-uvdtf plaque-avis-google plaque-boite-lettres plaque-laser plaque-nfc-logo plaque-porte plaque-pro plastification polo porte-cles-bois porte-cles-cuir porte-cles-plexi portefeuille pose-vitrine prenom-bois puzzle-prenom reliure-metal reliure-plastique roll-up sticker-uvdtf stickers stop-trottoir stylo-bambou stylo-uv sweat t-shirt t-shirt-epais tablier tampon-auto tampon-bois tote-bag traduction trophee-plexi verre-whisky vinyle-m2 visuel-rollup votre-objet-uv votre-vetement ';
+(function(){const L=' mug-photo mug-magique gourde-inox bloc-plexi puzzle-photo carte-lumineuse carte-uv-photo affiche-a3 affiches ardoise attrape-soleil bache balles-golf body-bebe boite-bijoux briquet-decapsuleur brochures caisse-vin caisson carnet-cuir carte-100-impressions carte-metal carte-nfc carte-test-metal cartes-de-visite casquette coque-telephone coupe-massicot courrier coussin-photo creation-menu cv cv-bilingue decor-gateau decoupe-facon demarches depliant-3-volets dessous-verre entretoises etiquettes-produit etiquettes-sac film-protection flyers fond-photo gilet-securite gourde-laquee grand-sticker gravure-votre-objet hoodie horaires-vitrine horloge impression invitations kakemono lampe-led-prenom lettres-relief livre-or magnet magnet-bois marque-page marque-place menus message-court miroir neon-100 neon-50 neon-80 numerisation pack-apero pack-bar pack-bureau pack-cabinet pack-chambre pack-commerce pack-connecte pack-cv pack-decouverte pack-equipe pack-goodies-50 pack-mariage pack-memoire pack-naissance pack-ouverture pack-photo pack-rentree pack-restaurant pack-salon-100 pack-table-mariage packaging panneau panneau-bienvenue panneau-enseigne photo-bois photocopie plan-ville planche-decouper planche-stickers-a4 planche-uvdtf plaque-avis-google plaque-boite-lettres plaque-laser plaque-nfc-logo plaque-porte plaque-pro plastification polo porte-cles-bois porte-cles-cuir porte-cles-plexi portefeuille pose-vitrine prenom-bois puzzle-prenom reliure-metal reliure-plastique roll-up sticker-uvdtf stickers stop-trottoir stylo-bambou stylo-uv sweat t-shirt t-shirt-epais tablier tampon-auto tampon-bois tote-bag traduction trophee-plexi verre-whisky vinyle-m2 visuel-rollup votre-objet-uv votre-vetement ';
 window.PW_PRODUCTS.forEach(p=>{if(L.includes(' '+p.id+' '))p.img='img/p/'+p.id+'.webp';});})();

@@ -2,7 +2,7 @@
 // Mêmes poids que dans Shopify. Utilisé par le site (panier) et par le serveur de paiement.
 (function(g){
 const T={ // poids d'une pièce (produit seul)
-'cartes-de-visite':1.6,'carte-metal':16,'carte-nfc':10,'depliant-3-volets':11,'invitations':2.2,
+'cartes-de-visite':1.6,'cartes-5j':1.6,'cartes-12j':1.6,'carte-metal':16,'carte-nfc':10,'depliant-3-volets':11,'invitations':2.2,
 't-shirt':200,'t-shirt-epais':280,'polo':250,'sweat':500,'hoodie':650,'tote-bag':120,'casquette':100,'gilet-securite':150,'tablier':200,
 'stylo-uv':12,'coque-telephone':30,'porte-cles-bois':12,'porte-cles-cuir':15,'dessous-verre':30,'stylo-bambou':15,'magnet-bois':15,'marque-place':10,
 'planche-uvdtf':10,'plaque-avis-google':120,'roll-up':3000,'vinyle-m2':250};
@@ -30,6 +30,7 @@ g.PW_poids=function(p,s,lotQty){
   if(E[id])return E[id]*Math.max(1,q);
   let w;
   switch(id){
+    case 'roll-up':w=q*({85:3000,100:3600,120:4500,150:6000,200:8000}[parseInt(o,10)]||3000);break;
     case 'flyers':w=q*fmt(o)*135;break;
     case 'affiches':w=q*fmt(o)*170+150;break;
     case 'menus':w=q*fmt(o.split(/[ ,]/)[0])*350*1.1;break;
@@ -49,7 +50,15 @@ g.PW_poids=function(p,s,lotQty){
   }
   return Math.round(pack(w));
 };
+// Livraison (TTC). Colissimo selon le poids, offert dès 50 €. Coursier : Paris 20 €, Île-de-France 50 €.
 g.PW_LIVRAISON={free:50,colissimo:[[500,7.9],[1000,9.9],[2000,11.9],[5000,17.9]],
-  zones:[{id:'z3',km:3,prix:10,free:50},{id:'z10',km:10,prix:25},{id:'z25',km:25,prix:45},{id:'z50',km:50,prix:70}]};
+  zones:[{id:'paris',nom:'Paris',prix:20,free:150},{id:'idf',nom:'Île-de-France, hors Paris',prix:50}]};
 g.PW_colissimo=w=>{const r=g.PW_LIVRAISON.colissimo.find(x=>w<=x[0]);return r?r[1]:null};
+// cartes de visite en 5 ou 12 jours : livraison comprise
+g.PW_comprise=id=>id==='cartes-5j'||id==='cartes-12j';
+// frais pour tout le panier. L : [{id,g,n,total}] (total en euros). null = trop lourd pour la poste
+g.PW_port=(mode,L)=>{
+  const V=g.PW_LIVRAISON,sub=L.reduce((s,l)=>s+l.total,0),rest=L.filter(l=>!g.PW_comprise(l.id)),w=rest.reduce((s,l)=>s+l.g*l.n,0);
+  if(mode==='l'){if(!rest.length)return 0;if(w>5000)return null;return sub>=V.free?0:g.PW_colissimo(w)}
+  const z=V.zones.find(z=>z.id===mode);return z?(z.free&&sub>=z.free?0:z.prix):0};
 })(typeof window!=='undefined'?window:globalThis);

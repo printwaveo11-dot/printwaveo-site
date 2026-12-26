@@ -25,12 +25,12 @@ const M={
 'photocopie':[['CO-01',0],['CO-02',0],['CO-03',0],['CO-04',0]],
 'numerisation':R('CO-11'),'reliure-plastique':R('RE-01'),'reliure-metal':R('RE-02'),'plastification':[['RE-03',0],['RE-04',0]],'pack-memoire':R('RE-05'),'coupe-massicot':R('RE-06'),
 'affiche-a3':R('FL-04'),'planche-stickers-a4':R('ST-09'),
-'cartes-de-visite':R('CV-01',4),'carte-metal':R('CM-01',4),'carte-nfc':R('CM-02',3),
+'cartes-de-visite':R('CV-01',4),'cartes-5j':R('CV-02',4),'cartes-12j':R('CV-03',4),'carte-metal':R('CM-01',4),'carte-nfc':R('CM-02',3),
 'flyers':[['FL-01',0],['FL-01',1],['FL-02',0],['FL-02',1],['FL-03',0],['FL-03',1]],'affiches':[['FL-05',0],['FL-06',0],['FL-07',0]],
 'menus':[['MN-01',0],['MN-01',1],['MN-02',0],['MN-02',1],['MN-03',0],['MN-04',0]],'creation-menu':R('CR-03',3),
 'depliant-3-volets':R('PA-01'),'invitations':R('PA-02'),'brochures':R('PA-03',4),'packaging':[['PA-04',0],['PA-05',0],['PA-06',0],['PA-07',0]],
 'stickers':R('ST-01',4),'grand-sticker':R('ST-02'),'vinyle-m2':[['ST-03',0],['ST-04',0],['ST-05',0]],'horaires-vitrine':R('ST-06'),'sticker-uvdtf':R('ST-07'),'planche-uvdtf':R('ST-08'),'etiquettes-produit':R('ST-10'),'film-protection':R('ST-11'),'pose-vitrine':R('ST-12'),
-'bache':R('BA-01'),'panneau':R('BA-02',3),'roll-up':R('BA-03'),'visuel-rollup':R('BA-04'),'kakemono':R('BA-05'),'stop-trottoir':R('BA-06'),'fond-photo':[['BA-07',0],['BA-08',0]],'panneau-bienvenue':[['BA-09',0],['BA-10',0]],
+'bache':R('BA-01'),'panneau':R('BA-02',3),'roll-up':R('BA-03',5),'visuel-rollup':R('BA-04'),'kakemono':R('BA-05'),'stop-trottoir':R('BA-06'),'fond-photo':[['BA-07',0],['BA-08',0]],'panneau-bienvenue':[['BA-09',0],['BA-10',0]],
 't-shirt':R('TX-01',2),'t-shirt-epais':R('TX-02',2),'polo':R('TX-03',2),'sweat':R('TX-04',2),'hoodie':R('TX-05',2),'tote-bag':R('TX-06',2),'casquette':R('TX-07'),'gilet-securite':R('TX-08',2),'tablier':R('TX-09'),'body-bebe':R('TX-10'),'coussin-photo':R('TX-11'),'votre-vetement':R('TX-12',2),
 'stylo-uv':R('UV-01'),'porte-cles-plexi':R('UV-02'),'magnet':R('UV-03'),'marque-page':R('UV-04'),'briquet-decapsuleur':R('UV-05'),'mug-photo':R('UV-06'),'mug-magique':R('UV-07'),'gourde-inox':R('UV-08'),'coque-telephone':R('UV-09'),'etiquettes-sac':R('UV-10'),'bloc-plexi':R('UV-11'),'photo-bois':R('UV-12'),'puzzle-photo':R('UV-13'),'carte-lumineuse':R('UV-14'),'attrape-soleil':R('UV-15'),'balles-golf':R('UV-16'),'trophee-plexi':R('UV-17'),'votre-objet-uv':R('UV-18'),'carte-uv-photo':R('UV-99'),
 'verre-whisky':R('LA-01'),'gourde-laquee':R('LA-02'),'planche-decouper':R('LA-03'),'ardoise':R('LA-04'),'prenom-bois':R('LA-05'),'lampe-led-prenom':R('LA-06'),'carnet-cuir':R('LA-07'),'portefeuille':R('LA-08'),'boite-bijoux':R('LA-09'),'caisse-vin':R('LA-10'),'puzzle-prenom':R('LA-11'),'decor-gateau':R('LA-12'),'miroir':R('LA-13'),'horloge':R('LA-14'),'plan-ville':R('LA-15'),'livre-or':R('LA-16'),
@@ -52,6 +52,7 @@ const union=(list)=>[...new Set(list.flatMap(s=>s.q))].sort((a,b)=>a-b);
 function update(p,m){
   const vs=p.variants||[],L=m.map(([r,k],i)=>({s:S[r],k,o:vs[i]||{}})).filter(x=>x.s&&ci(x.s,x.k)>=0);
   const solo=new Set(m.map(x=>x[0])).size===1?S[m[0][0]]:null;
+  p.ht=!L.length||!L[0].s.t;                                            // prix affiché d'abord en HT (imprimés) ou en TTC (cadeaux, copies)
   if(!L.length)return false;                                            // supprimé dans le logiciel
   if(solo&&p.type!=='quote'){const known=new Set(m.map(x=>x[1]));solo.k.forEach(c=>{if(c.k==null||(!known.has(c.k)))L.push({s:solo,k:c.k,c,o:{name:c.n||''}})})}
   // une option ajoutée n'a pas de numéro : on la lit par sa position
@@ -87,7 +88,7 @@ function update(p,m){
 // produit ajouté dans le logiciel
 function create(s,C){
   const id='sw-'+s.r.toLowerCase().replace(/[^a-z0-9-]/g,'-'),cat=CAT[s.c]||s.c;if(!C.some(c=>c.id===cat))return null;
-  const p={cat,id,name:s.n||s.r,desc:s.d||'',type:'unit',variants:[{name:''}]};if(s.img)p.img=s.img;
+  const p={cat,id,ht:!s.t,name:s.n||s.r,desc:s.d||'',type:'unit',variants:[{name:''}]};if(s.img)p.img=s.img;
   if(s.u&&s.u!=='pièce')p.unitLabel=s.u==='m²'?'m²':/[sx]$/.test(s.u)?s.u:/eau$/.test(s.u)?s.u+'x':s.u+'s';
   const n=s.k.length,V_=s.k.map((c,j)=>({name:n>1?c.n||'':'',g:i=>tx(s,s.p[i][j])}));
   if(s.from){const v=s.p.flat().filter(x=>x!=null);return Object.assign(p,{type:'quote',from:tx(s,Math.min(...v)),variants:undefined,note:'Les prix « dès » dépendent de la taille et du dessin. Devis gratuit.'})}
@@ -100,7 +101,7 @@ function create(s,C){
 }
 // prix écrits dans les textes : [produits, texte d'origine, référence, colonne]
 const N=[
-[['cartes-de-visite','carte-metal'],'20,40 €','CR-01',0],[['flyers'],'30,00 €','CR-02',0],[['flyers'],'39,60 €','CR-02',1],[['packaging'],'72,00 €','CR-04',0],[['packaging'],'30,00 €','CR-05',0],[['packaging'],'12,00 €','CR-06',0],
+[['cartes-de-visite','cartes-5j','cartes-12j','carte-metal'],'20,40 €','CR-01',0],[['flyers'],'30,00 €','CR-02',0],[['flyers'],'39,60 €','CR-02',1],[['packaging'],'72,00 €','CR-04',0],[['packaging'],'30,00 €','CR-05',0],[['packaging'],'12,00 €','CR-06',0],
 [['bache'],'30,00 €','CR-08',0],[['roll-up'],'39,60 €','CR-08',1],['textile','20,40 €','CR-09',0],['objets-uv','9,60 €','CR-10',0],['gravure','9,60 €','CR-10',0],['enseignes','30,00 €','CR-11',0],[['carte-test-metal'],'8,40 €','CM-01',0]];
 function texts(P){
   const by=id=>P.find(p=>p.id===id),rep=(p,f,a,b)=>{if(p&&p[f]&&a!==b)p[f]=p[f].replace(a,b)};

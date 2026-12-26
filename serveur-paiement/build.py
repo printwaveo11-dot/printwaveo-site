@@ -6,14 +6,14 @@ cd=(R/'catalogue-data.js').read_text()
 ts=(R/'tarif-sync.js').read_text()
 cut=ts.index('// boutique et accueil : prix pour 1 pièce')
 ts=ts[:cut]+'})();\n'
-html=(R/'catalogue.html').read_text()
-a=html.index('function tierIndex');b=html.index('function fromPrice')
+html=(R/'shop.js').read_text()
+a=html.index('function tierIndex');b=html.index('/*FIN*/')
 po=html[a:b]
 tl=(R/'tarif-logiciel.js').read_text()
 k=tl.index('window.PW_TARIF=')
 fallback=tl[k+len('window.PW_TARIF='):].strip().rstrip(';')
 main=(R/'serveur-paiement/worker.js').read_text()
-poids=(R/'poids.js').read_text()
+poids=(R/'poids.js').read_text()+'\n'+(R/'delais.js').read_text()
 out=f'''// FICHIER GÉNÉRÉ par build.py – ne pas modifier à la main.
 const eur=v=>v.toFixed(2).replace('.',',')+'\\u00a0€';
 {po}

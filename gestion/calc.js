@@ -5,8 +5,11 @@ const R={from:30,step:5};                       // rounding rule, changed in the
 const up=(v,s)=>Math.ceil(v/s-1e-7)*s;
 const c2=v=>Math.round(v*100)/100;
 const whole=v=>Math.abs(v-Math.round(v))<1e-7;
-// Price between two list prices: next whole euro, and next multiple of 5 from 30 euros
-const roundBetween=v=>v>=R.from-EPS?up(v,R.step):up(v,1);
+// All prices end in .99 (or .x9 under 5 euros), always rounded up. Copies, binding and paperwork keep their small prices.
+const SMALL={copies:1,finition:1,admin:1};
+const nine=v=>c2(v>=5-EPS?up(v+.01,1)-.01:up(v+.01,.1)-.01),nineDown=v=>v>=5.99-EPS?c2(Math.floor(v+.01+1e-7)-.01):c2(v);
+// Price between two list prices: next .99, and next 4.99 or 9.99 from 30 euros
+const roundBetween=v=>v>=R.from-EPS?c2(up(v+.01,R.step)-.01):nine(v);
 const area=s=>{const[a,b]=String(s).split('x').map(Number);return a*b/1e4};
 function tiers(rows,p,o){return rows.map((q,i)=>[q,p[i][o]]).filter(r=>r[1]!=null)}
 // Never more than the price of the next quantity
@@ -30,7 +33,7 @@ function line(P,x){
     if(nulls.length&&q>=Math.min(...nulls))return{...r,quote:true};
     const m=best(tiers(P.rows,P.p,o),q);if(!m)return{...r,quote:true};
     r.exact=m.v+(P.first||0);r.each=m.p;if(m.at>q){r.why='same';r.at=m.at}
-    r.say=P.ttc?up(r.exact,.05):up(r.exact,1);
+    r.say=SMALL[P.cat]&&m.p<2.9?up(r.exact,.05):q===1?r.exact:nine(r.exact);
   }
   else if(T==='taille'){
     const w=+x.w||0,h=+x.h||0;if(!(w>0&&h>0))return{...r,need:'size'};
@@ -46,7 +49,7 @@ function line(P,x){
   else if(T==='m2'){
     const w=+x.w||0,h=+x.h||0;if(!(w>0&&h>0))return{...r,need:'size'};
     const s=area(w+'x'+h)*q,m=best(tiers(P.rows,P.p,o),s);r.area=s;r.exact=m.v;r.each=m.p;r.w=w;r.h=h;if(m.at>s+EPS){r.why='same-m2';r.at=m.at}
-    r.say=whole(r.exact)?Math.round(r.exact):roundBetween(r.exact);
+    r.say=s<=1+EPS&&m.at<=1?c2(r.exact)===m.p?m.p:roundBetween(r.exact):roundBetween(r.exact);
   }
   if(P.lz&&r.w&&Math.min(r.w,r.h)>P.lz)r.wide=P.lz;
   if(P.min&&r.say<P.min){r.exact=r.say=P.min;r.why='min'}
@@ -61,12 +64,12 @@ function total(lines,client){
   if(client==='stu'){
     for(const l of ok){
       if(l.P.sp){const v=c2(l.P.sp[l.o]*l.q+(l.P.first||0));if(v<l.say-EPS){l.say=v;l.disc='stu'}}
-      else if(l.P.stu&&l.q<=l.P.stu){if(base>=20-EPS){l.say=Math.floor(l.say*.75+1e-7);l.disc='stu'}else out.note='stu20'}
+      else if(l.P.stu&&l.q<=l.P.stu){if(base>=20-EPS){l.say=nineDown(l.say*.75);l.disc='stu'}else out.note='stu20'}
     }
     if(ok.length&&!ok.some(l=>l.disc)&&!out.note)out.note='stuNo';
   }
   if(client==='pro'){
-    if(base>=50-EPS){for(const l of ok)if(!l.P.pack){l.say=l.ttc?Math.floor(l.say*.9/.05+1e-7)*.05:Math.floor(l.say*.9+1e-7);l.say=c2(l.say);l.disc='pro'}
+    if(base>=50-EPS){for(const l of ok)if(!l.P.pack){l.say=SMALL[l.P.cat]?c2(Math.floor(l.say*.9/.05+1e-7)*.05):nineDown(l.say*.9);l.disc='pro'}
       if(ok.length&&ok.every(l=>l.P.pack))out.note='proNo'}
     else out.note=ok.length&&ok.every(l=>l.P.pack)?'proNo':'pro50';
   }
