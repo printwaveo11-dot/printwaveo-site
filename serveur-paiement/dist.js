@@ -81,9 +81,9 @@ g.PW_poids=function(p,s,lotQty){
   }
   return Math.round(pack(w));
 };
-// Livraison (TTC). Colissimo selon le poids, offert dès 50 €. Coursier : Paris 20 €, Île-de-France 50 €.
+// Livraison (TTC). Colissimo selon le poids, offert dès 50 €. Coursier : Paris selon le poids, à partir de 6,99 €, offert dès 150 € ; Île-de-France 50 €.
 g.PW_LIVRAISON={free:50,colissimo:[[500,7.9],[1000,9.9],[2000,11.9],[5000,17.9]],
-  zones:[{id:'paris',nom:'Paris',prix:20,free:150},{id:'idf',nom:'Île-de-France, hors Paris',prix:50}]};
+  zones:[{id:'paris',nom:'Paris',prix:[[500,6.99],[2000,9.99],[5000,14.99],[1e9,19.99]],free:150},{id:'idf',nom:'Île-de-France, hors Paris',prix:50}]};
 g.PW_colissimo=w=>{const r=g.PW_LIVRAISON.colissimo.find(x=>w<=x[0]);return r?r[1]:null};
 // cartes de visite en 5 ou 12 jours : livraison comprise
 g.PW_comprise=id=>id==='cartes-5j'||id==='cartes-12j';
@@ -91,7 +91,7 @@ g.PW_comprise=id=>id==='cartes-5j'||id==='cartes-12j';
 g.PW_port=(mode,L)=>{
   const V=g.PW_LIVRAISON,sub=L.reduce((s,l)=>s+l.total,0),rest=L.filter(l=>!g.PW_comprise(l.id)),w=rest.reduce((s,l)=>s+l.g*l.n,0);
   if(mode==='l'){if(!rest.length)return 0;if(w>5000)return null;return sub>=V.free?0:g.PW_colissimo(w)}
-  const z=V.zones.find(z=>z.id===mode);return z?(z.free&&sub>=z.free?0:z.prix):0};
+  const z=V.zones.find(z=>z.id===mode);return z?(z.free&&sub>=z.free?0:z.prix.find?z.prix.find(x=>w<=x[0])[1]:z.prix):0};
 })(typeof window!=='undefined'?window:globalThis);
 
 // PrintWaveo – délais. Commande avant 15 h : elle compte pour aujourd'hui. Après 15 h : pour le jour suivant. Fermé le dimanche.

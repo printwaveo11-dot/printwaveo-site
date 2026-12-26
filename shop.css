@@ -66,3 +66,6 @@
 /* signs: starting prices, call us */
 .sg{font-size:16.5px;line-height:1.5}.signs{margin-top:24px;padding:clamp(20px,2.4vw,34px);border-radius:22px;background:#0b0a1a;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px 40px;flex-wrap:wrap}.signs p{font-size:clamp(17px,1.4vw,20px);line-height:1.45;max-width:46ch;flex:1 1 320px}.signs>div{display:flex;gap:12px;flex-wrap:wrap}.signs .btn:not(.go){background:none;border-color:#ffffff80;color:#fff}
 @media(max-width:900px){.signs>div{width:100%}.signs .btn{width:100%}}
+/* Google review */
+.rev{padding:clamp(36px,4vw,64px) var(--pad);display:flex;align-items:center;justify-content:space-between;gap:22px 48px;flex-wrap:wrap}.rev h2{font:800 clamp(28px,2.8vw,42px)/1.05 F;letter-spacing:-.03em}.rev p{margin-top:10px;font-size:clamp(17px,1.3vw,20px);line-height:1.45;color:var(--mut,#55607a);max-width:44ch}.rev .btn{height:54px;min-height:0;font-size:17.5px;border-width:2px;padding:0 24px;gap:10px}
+#foot .av{margin-top:14px}@media(max-width:900px){.rev .btn{width:100%}}
