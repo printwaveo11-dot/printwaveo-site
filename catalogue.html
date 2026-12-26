@@ -216,7 +216,7 @@ function viewProduct(id){
   const desc=()=>{const s=st(),parts=[];if(ov&&vs[s.v].name)parts.push(vs[s.v].name);if(os)parts.push(vs[s.v].sizes[s.size][0]);
     const r=priceOf(p,s);parts.push(p.type==='lot'?r.lotLabel:s.qty+' '+(p.unitLabel||'pièce'+(s.qty>1?'s':'')));return {s,r,label:parts.join(', ')};};
   document.getElementById('badd').onclick=()=>{const d=desc();if(d.r.err)return;
-    const pn=document.getElementById('pn'),pm=document.getElementById('pm');window.PWCart.add({key:'cat:'+p.id,name:p.name,img:imgOf(p),price:d.r.total,opts:d.label,label:d.label,qty:1,prenom:pn?pn.value:'',msg:pm?pm.value:''});if(pn){pn.value='';pm.value='';}};
+    const pn=document.getElementById('pn'),pm=document.getElementById('pm');window.PWCart.add({key:'cat:'+p.id,name:p.name,img:imgOf(p),price:d.r.total,opts:d.label,label:d.label,qty:1,sel:{id:p.id,v:d.s.v,size:d.s.size,qty:d.s.qty},prenom:pn?pn.value:'',msg:pm?pm.value:''});if(pn){pn.value='';pm.value='';}};
   document.getElementById('bdev').onclick=()=>{const d=desc();devis(p,d.label,d.r&&!d.r.err?d.r.total:null);};
 }
 function devis(p,label,total){
@@ -228,6 +228,6 @@ function devis(p,label,total){
 if(q.get('p'))viewProduct(q.get('p'));else if(q.get('c'))viewCat(q.get('c'));else viewHome();
 })();
 </script>
-<script src="cart.js?v=7"></script>
+<script src="cart.js?v=8"></script>
 </body>
 </html>

@@ -1,25 +1,54 @@
-// PrintWaveo – serveur de paiement (Cloudflare Worker)
-// Crée une page de paiement Stripe pour tout le panier, en une seule fois.
-// Secret à ajouter dans Cloudflare (jamais dans ce fichier) : STRIPE_SECRET_KEY = clé restreinte Stripe (rk_live_...)
-// avec la permission « Checkout Sessions : écriture ».
+// PrintWaveo – serveur de paiement (Cloudflare Worker « paiement »)
+// Le client envoie seulement ce qu'il a choisi (produit, option, taille, quantité).
+// Le serveur recalcule le prix avec les tarifs du logiciel, puis crée la page de paiement Stripe :
+// le client ne peut pas changer le montant.
+// Secret à ajouter dans Cloudflare (jamais dans ce fichier) : STRIPE_SECRET_KEY (clé restreinte rk_live_…)
+// Lien « PRIX » : le serveur des prix (service binding vers le worker « prix »).
 
 const ORIGINS = ['https://www.printwaveo.fr', 'https://printwaveo.fr'];
 const SITE = 'https://www.printwaveo.fr';
-const FREE_FROM = 5000; // livraison offerte dès 50 € (en centimes)
-const SHIP_PRICE = 'price_1UqaQmHjdhm33dvgqiAujAAS'; // Livraison Colissimo France 7,90 €
+const FREE_FROM = 50;          // livraison offerte dès 50 € TTC
+const SHIP = 7.9;              // Colissimo France
+const NO_TEXT = ['impressions', 'administratif', 'enseignes'];
 
-// Les prix sont fixés ici, côté serveur : le client ne peut pas les modifier.
-const PRODUCTS = {
-  'mug-photo':    { name: 'Mug personnalisé photo', price: 'price_1UqaPrHjdhm33dvguhZJYyaU', amount: 1200 },
-  'mug-magique':  { name: 'Mug magique personnalisé', price: 'price_1UqaQAHjdhm33dvgJMBT2hin', amount: 1800 },
-  'gourde-inox':  { name: 'Gourde inox personnalisée', price: 'price_1UqaQBHjdhm33dvgCmDfGBdS', amount: 1800 },
-  'bloc-plexi':   { name: 'Bloc photo plexi', price: 'price_1UqaQCHjdhm33dvgT5NWwywt', amount: 1440 },
-  'puzzle-photo': { name: 'Puzzle photo personnalisé', price: 'price_1UqaQCHjdhm33dvgTVqyVUHg', amount: 1200 },
-  'carte-uv':     { name: 'Carte photo UV', price: 'price_1UqaQDHjdhm33dvgnUesrdzO', amount: 500 },
-};
-const LUM = { 1200: 'price_1UqaQEHjdhm33dvgBd0VKY3M', 1700: 'price_1UqaQKHjdhm33dvg60JUJEka',
-              2200: 'price_1UqaQLHjdhm33dvgVoRD7X18', 2700: 'price_1UqaQMHjdhm33dvglyEN6QfT' };
-const LUM_OPTS = [{ Rectangle: 0, Coeur: 500, Rond: 500 }, { Chaude: 0, Couleur: 500 }, { Sans: 0, Avec: 500 }];
+let cache = null, cacheAt = 0;
+async function catalogue(env) {
+  if (cache && Date.now() - cacheAt < 60000) return cache;
+  let T = null;
+  try {
+    const r = env.PRIX ? await env.PRIX.fetch('https://prix/tarif-logiciel.js') : null;
+    if (r && r.ok) {
+      const t = await r.text(), k = t.indexOf('window.PW_TARIF=');
+      if (k >= 0) T = JSON.parse(t.slice(k + 16).trim().replace(/;\s*$/, ''));
+    }
+  } catch (e) {}
+  if (!T || T.v !== 1 || !Array.isArray(T.p) || !T.p.length) throw new Error('Les prix ne peuvent pas être lus. Réessayez dans un instant.');
+  cache = buildCatalogue(T); cacheAt = Date.now();
+  return cache;
+}
+
+const cut = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
+
+// Même calcul et même description que la page produit du site
+export function lineFor(P, it) {
+  const s = it && it.sel;
+  if (!s || typeof s.id !== 'string') throw new Error('Un article de votre panier est ancien. Videz le panier et ajoutez-le à nouveau.');
+  const p = P.find(x => x.id === s.id);
+  if (!p || p.type === 'quote') throw new Error('Un produit de votre panier n\'est plus disponible en ligne.');
+  const vs = p.variants || [];
+  const v = Math.max(0, parseInt(s.v, 10) || 0), size = Math.max(0, parseInt(s.size, 10) || 0);
+  const qty = Math.max(0, Math.min(100000, parseInt(s.qty, 10) || 0));
+  if (v >= Math.max(1, vs.length) || (p.axes && (!vs[v] || size >= vs[v].sizes.length)) || !qty) throw new Error('Option invalide.');
+  const r = priceOf(p, { v, size, qty });
+  if (r.err || r.quote || !(r.total > 0)) throw new Error(r.err || 'Prix indisponible.');
+  const parts = [];
+  if (vs[v] && vs[v].name && (vs.length > 1 || vs[v].name)) parts.push(vs[v].name);
+  if (p.axes) parts.push(vs[v].sizes[size][0]);
+  parts.push(p.type === 'lot' ? r.lotLabel : qty + ' ' + (p.unitLabel || 'pièce' + (qty > 1 ? 's' : '')));
+  const n = Math.max(1, Math.min(99, parseInt(it.qty, 10) || 1));
+  const txt = NO_TEXT.includes(p.cat) ? {} : { prenom: cut(it.prenom, 40), msg: cut(it.msg, 200) };
+  return { name: p.name, label: parts.join(', '), unit: Math.round(r.total * 100), n, ...txt };
+}
 
 function cors(origin) {
   return {
@@ -36,58 +65,51 @@ export default {
   async fetch(req, env) {
     const origin = req.headers.get('Origin') || '';
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors(origin) });
+    if (req.method === 'GET') return json({ ok: true, cle: !!env.STRIPE_SECRET_KEY }, 200, origin);
     if (req.method !== 'POST') return json({ error: 'method' }, 405, origin);
     if (!ORIGINS.includes(origin)) return json({ error: 'origin' }, 403, origin);
+    if (!env.STRIPE_SECRET_KEY) return json({ error: 'Le paiement en ligne n\'est pas encore activé.' }, 503, origin);
 
     let body;
     try { body = await req.json(); } catch { return json({ error: 'json' }, 400, origin); }
-    const items = Array.isArray(body.items) ? body.items.slice(0, 20) : [];
+    const items = Array.isArray(body.items) ? body.items.slice(0, 30) : [];
     const delivery = body.mode === 'l';
-    if (!items.length) return json({ error: 'panier vide' }, 400, origin);
+    if (!items.length) return json({ error: 'Votre panier est vide.' }, 400, origin);
+
+    let lines;
+    try { const { P } = await catalogue(env); lines = items.map(it => lineFor(P, it)); }
+    catch (e) { return json({ error: e.message }, 400, origin); }
 
     const p = new URLSearchParams();
-    let subtotal = 0, n = 0;
-    const detail = [];
-    for (const it of items) {
-      const qty = Math.max(1, Math.min(99, parseInt(it.qty, 10) || 0));
-      let price, amount, label;
-      if (it.key === 'carte-lumineuse') {
-        const o = String(it.opts || '').split('_');
-        if (o.length !== 3 || !o.every((v, i) => v in LUM_OPTS[i])) return json({ error: 'options' }, 400, origin);
-        amount = 1200 + o.reduce((s, v, i) => s + LUM_OPTS[i][v], 0);
-        price = LUM[amount]; label = 'Carte photo lumineuse (' + o.join(', ') + ')';
-      } else {
-        const pr = PRODUCTS[it.key];
-        if (!pr) return json({ error: 'produit' }, 400, origin);
-        price = pr.price; amount = pr.amount; label = pr.name;
-      }
-      p.append(`line_items[${n}][price]`, price);
-      p.append(`line_items[${n}][quantity]`, String(qty));
-      n++; subtotal += amount * qty; detail.push(qty + ' x ' + label);
-    }
-    if (delivery && subtotal < FREE_FROM) {
-      p.append(`line_items[${n}][price]`, SHIP_PRICE);
-      p.append(`line_items[${n}][quantity]`, '1');
+    let subtotal = 0;
+    lines.forEach((l, i) => {
+      const extra = [l.prenom && 'Prénom : ' + l.prenom, l.msg && 'Message : ' + l.msg].filter(Boolean).join(' – ');
+      p.append(`line_items[${i}][price_data][currency]`, 'eur');
+      p.append(`line_items[${i}][price_data][unit_amount]`, String(l.unit));
+      p.append(`line_items[${i}][price_data][product_data][name]`, cut(l.name + ' – ' + l.label, 250));
+      if (extra) p.append(`line_items[${i}][price_data][product_data][description]`, cut(extra, 300));
+      p.append(`line_items[${i}][quantity]`, String(l.n));
+      p.append(`metadata[article_${i + 1}]`, cut(l.n + ' x ' + l.name + ' (' + l.label + ')' + (extra ? ' – ' + extra : ''), 490));
+      subtotal += l.unit * l.n;
+    });
+    if (delivery && subtotal < FREE_FROM * 100) {
+      const i = lines.length;
+      p.append(`line_items[${i}][price_data][currency]`, 'eur');
+      p.append(`line_items[${i}][price_data][unit_amount]`, String(Math.round(SHIP * 100)));
+      p.append(`line_items[${i}][price_data][product_data][name]`, 'Livraison Colissimo France');
+      p.append(`line_items[${i}][quantity]`, '1');
     }
     if (delivery) p.append('shipping_address_collection[allowed_countries][0]', 'FR');
-
-    const d = detail.join(' ; ').slice(0, 490);
     p.append('mode', 'payment');
     p.append('locale', 'fr');
     p.append('success_url', SITE + '/merci.html?commande={CHECKOUT_SESSION_ID}&panier=vide');
-    p.append('cancel_url', SITE + '/boutique.html');
+    p.append('cancel_url', SITE + '/catalogue.html');
     p.append('phone_number_collection[enabled]', 'true');
-    p.append('custom_fields[0][key]', 'texte');
-    p.append('custom_fields[0][label][type]', 'custom');
-    p.append('custom_fields[0][label][custom]', 'Texte ou prénom à imprimer (facultatif)');
-    p.append('custom_fields[0][type]', 'text');
-    p.append('custom_fields[0][optional]', 'true');
     p.append('custom_text[submit][message]', delivery
-      ? 'Livraison Colissimo en France, expédiée sous 3 jours ouvrés après validation de votre aperçu. Après le paiement, envoyez votre photo sur WhatsApp au 07 53 41 39 45.'
-      : 'Retrait gratuit en boutique, 6 rue Pache, Paris 11e : prêt en moins de 4 h après validation de votre aperçu. Après le paiement, envoyez votre photo sur WhatsApp au 07 53 41 39 45.');
-    p.append('metadata[panier]', d);
-    p.append('metadata[remise]', delivery ? 'livraison' : 'retrait');
-    p.append('payment_intent_data[description]', 'Panier : ' + d);
+      ? 'Livraison Colissimo en France, expédiée sous 3 jours ouvrés après validation de votre aperçu. Après le paiement, envoyez votre photo ou fichier sur WhatsApp au 07 53 41 39 45.'
+      : 'Retrait en boutique, 6 rue Pache, Paris 11e : prêt en moins de 4 h après validation de votre aperçu. Après le paiement, envoyez votre photo ou fichier sur WhatsApp au 07 53 41 39 45.');
+    p.append('metadata[remise]', delivery ? 'livraison' : 'retrait en boutique');
+    p.append('payment_intent_data[description]', cut('Commande site : ' + lines.map(l => l.n + ' x ' + l.name).join(' ; '), 490));
 
     const r = await fetch('https://api.stripe.com/v1/checkout/sessions', {
       method: 'POST',
@@ -95,7 +117,7 @@ export default {
       body: p,
     });
     const s = await r.json();
-    if (!r.ok) return json({ error: (s.error && s.error.message) || 'stripe' }, 502, origin);
-    return json({ url: s.url }, 200, origin);
+    if (!r.ok) return json({ error: 'stripe', detail: (s.error && s.error.message) || '' }, 502, origin);
+    return json({ url: s.url, total: (subtotal + (delivery && subtotal < FREE_FROM * 100 ? SHIP * 100 : 0)) / 100 }, 200, origin);
   },
 };

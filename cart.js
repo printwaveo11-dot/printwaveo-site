@@ -2,7 +2,7 @@
 (function(){
 const KEY='pw_cart_v1';
 // Adresse du petit serveur de paiement (Cloudflare Worker). Vide = bouton « Payer maintenant » masqué.
-const CHECKOUT_URL=window.PW_CHECKOUT_URL||'';
+const CHECKOUT_URL=window.PW_CHECKOUT_URL||'https://paiement.printwaveo.workers.dev';
 const WA='33753413945';
 const FREE=50, SHIP=7.9;
 // Liens Stripe « montant du panier » (en attendant le serveur de paiement)
@@ -59,13 +59,16 @@ function render(){
 }
 async function pay(){
   const btn=$('cpay');btn.disabled=true;btn.textContent='Ouverture du paiement…';
+  const reset=()=>{btn.disabled=false;btn.textContent='Payer maintenant par carte';};
   try{
     const r=await fetch(CHECKOUT_URL,{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({mode:st.mode,items:st.items.map(i=>({key:i.key,opts:i.opts,qty:i.qty}))})});
-    const d=await r.json();
+      body:JSON.stringify({mode:st.mode,items:st.items.map(i=>({sel:i.sel,qty:i.qty,prenom:i.prenom||'',msg:i.msg||''}))})});
+    const d=await r.json().catch(()=>({}));
     if(d.url){location.href=d.url;return;}
+    if(r.status===503){payLink();return;}           // paiement sécurisé pas encore activé
+    if(r.status===400&&d.error){alert(d.error);reset();return;}
     throw new Error(d.error||'erreur');
-  }catch(e){alert('Le paiement n\'a pas pu s\'ouvrir. Réessayez dans un instant.');btn.disabled=false;btn.textContent='Payer maintenant par carte';}
+  }catch(e){alert('Le paiement n\'a pas pu s\'ouvrir. Réessayez dans un instant, ou appelez-nous au 07 53 41 39 45.');reset();}
 }
 function payLink(){
   const total=Math.round((sub()+ship())*100);
