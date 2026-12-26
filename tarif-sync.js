@@ -129,6 +129,6 @@ if(window.PW_PRODUCTS&&window.PW_CATS){
 }
 // boutique et accueil : prix pour 1 pièce, ou null si le produit n'existe plus dans le logiciel
 window.PW_prix1=id=>HOME[id]?one(HOME[id]):undefined;
-const home=()=>document.querySelectorAll('a.hs-c[href^="boutique.html#"]').forEach(a=>{const v=window.PW_prix1(a.getAttribute('href').split('#')[1]);if(v===undefined)return;if(v===null){a.style.display='none';return}const s=a.querySelector('span');if(s)s.textContent=(/^dès/.test(s.textContent)?'dès ':'')+eur(v)});
+const home=()=>document.querySelectorAll('a.hs-c[data-id]').forEach(a=>{const v=window.PW_prix1(a.dataset.id);if(v===undefined)return;if(v===null){a.style.display='none';return}const s=a.querySelector('span');if(s)s.textContent=(/^dès/.test(s.textContent)?'dès ':'')+eur(v)});
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',home):home();
 })();
