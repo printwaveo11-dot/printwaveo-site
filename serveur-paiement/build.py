@@ -13,10 +13,12 @@ tl=(R/'tarif-logiciel.js').read_text()
 k=tl.index('window.PW_TARIF=')
 fallback=tl[k+len('window.PW_TARIF='):].strip().rstrip(';')
 main=(R/'serveur-paiement/worker.js').read_text()
+poids=(R/'poids.js').read_text()
 out=f'''// FICHIER GÉNÉRÉ par build.py – ne pas modifier à la main.
 const eur=v=>v.toFixed(2).replace('.',',')+'\\u00a0€';
 {po}
 const FALLBACK_TARIF=null;
+{poids}
 function buildCatalogue(T){{
   const window={{PW_TARIF:T}};const console={{warn(){{}},log(){{}}}};
 {cd}

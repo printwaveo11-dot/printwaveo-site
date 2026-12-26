@@ -7,8 +7,8 @@
 
 const ORIGINS = ['https://www.printwaveo.fr', 'https://printwaveo.fr'];
 const SITE = 'https://www.printwaveo.fr';
-const FREE_FROM = 50;          // livraison offerte dès 50 € TTC
-const SHIP = 7.9;              // Colissimo France
+// Livraison : mêmes règles que le site (poids.js) et Shopify
+// Colissimo selon le poids (jusqu'à 5 kg), offert dès 50 € ; livraison PrintWaveo par zone ; retrait gratuit.
 const NO_TEXT = ['impressions', 'administratif', 'enseignes'];
 
 let cache = null, cacheAt = 0;
@@ -47,7 +47,8 @@ export function lineFor(P, it) {
   parts.push(p.type === 'lot' ? r.lotLabel : qty + ' ' + (p.unitLabel || 'pièce' + (qty > 1 ? 's' : '')));
   const n = Math.max(1, Math.min(99, parseInt(it.qty, 10) || 1));
   const txt = NO_TEXT.includes(p.cat) ? {} : { prenom: cut(it.prenom, 40), msg: cut(it.msg, 200) };
-  return { name: p.name, label: parts.join(', '), unit: Math.round(r.total * 100), n, ...txt };
+  const g = globalThis.PW_poids(p, { v, size, qty }, r.lot || qty);
+  return { name: p.name, label: parts.join(', '), unit: Math.round(r.total * 100), n, g, ...txt };
 }
 
 function cors(origin) {
@@ -73,7 +74,9 @@ export default {
     let body;
     try { body = await req.json(); } catch { return json({ error: 'json' }, 400, origin); }
     const items = Array.isArray(body.items) ? body.items.slice(0, 30) : [];
-    const delivery = body.mode === 'l';
+    const mode = String(body.mode || 'r');
+    const zone = (globalThis.PW_LIVRAISON.zones.find(z => z.id === mode)) || null;
+    const delivery = mode === 'l' || !!zone;
     if (!items.length) return json({ error: 'Votre panier est vide.' }, 400, origin);
 
     let lines;
@@ -92,23 +95,37 @@ export default {
       p.append(`metadata[article_${i + 1}]`, cut(l.n + ' x ' + l.name + ' (' + l.label + ')' + (extra ? ' – ' + extra : ''), 490));
       subtotal += l.unit * l.n;
     });
-    if (delivery && subtotal < FREE_FROM * 100) {
+    const L = globalThis.PW_LIVRAISON, weight = lines.reduce((s, l) => s + l.g * l.n, 0);
+    let shipName = null, ship = 0;
+    if (mode === 'l') {
+      const c = globalThis.PW_colissimo(weight);
+      if (c == null) return json({ error: 'Votre colis pèse plus de 5 kg : choisissez le retrait en boutique ou la livraison par PrintWaveo.' }, 400, origin);
+      ship = subtotal >= L.free * 100 ? 0 : Math.round(c * 100);
+      shipName = 'Livraison Colissimo France';
+    } else if (zone) {
+      ship = zone.free && subtotal >= zone.free * 100 ? 0 : Math.round(zone.prix * 100);
+      shipName = 'Livraison PrintWaveo – jusqu’à ' + zone.km + ' km de la boutique';
+    }
+    if (shipName) p.append('shipping_address_collection[allowed_countries][0]', 'FR');
+    if (shipName && ship > 0) {
       const i = lines.length;
       p.append(`line_items[${i}][price_data][currency]`, 'eur');
-      p.append(`line_items[${i}][price_data][unit_amount]`, String(Math.round(SHIP * 100)));
-      p.append(`line_items[${i}][price_data][product_data][name]`, 'Livraison Colissimo France');
+      p.append(`line_items[${i}][price_data][unit_amount]`, String(ship));
+      p.append(`line_items[${i}][price_data][product_data][name]`, shipName);
       p.append(`line_items[${i}][quantity]`, '1');
     }
-    if (delivery) p.append('shipping_address_collection[allowed_countries][0]', 'FR');
+    p.append('metadata[poids_estime]', Math.round(weight) + ' g');
     p.append('mode', 'payment');
     p.append('locale', 'fr');
     p.append('success_url', SITE + '/merci.html?commande={CHECKOUT_SESSION_ID}&panier=vide');
     p.append('cancel_url', SITE + '/catalogue.html');
     p.append('phone_number_collection[enabled]', 'true');
-    p.append('custom_text[submit][message]', delivery
-      ? 'Livraison Colissimo en France, expédiée sous 3 jours ouvrés après validation de votre aperçu. Après le paiement, envoyez votre photo ou fichier sur WhatsApp au 07 53 41 39 45.'
-      : 'Retrait en boutique, 6 rue Pache, Paris 11e : prêt en moins de 4 h après validation de votre aperçu. Après le paiement, envoyez votre photo ou fichier sur WhatsApp au 07 53 41 39 45.');
-    p.append('metadata[remise]', delivery ? 'livraison' : 'retrait en boutique');
+    p.append('custom_text[submit][message]', (mode === 'l'
+      ? 'Livraison Colissimo en France, expédiée sous 3 jours ouvrés après validation de votre aperçu.'
+      : zone ? 'Livraison par PrintWaveo (jusqu’à ' + zone.km + ' km de la boutique) : nous vérifions votre adresse et vous appelons pour convenir de l’heure.'
+      : 'Retrait en boutique, 6 rue Pache, Paris 11e : prêt en moins de 4 h après validation de votre aperçu.')
+      + (shipName && !ship ? ' Livraison offerte.' : '') + ' Après le paiement, envoyez votre photo ou fichier sur WhatsApp au 07 53 41 39 45. En payant, vous acceptez nos CGV : www.printwaveo.fr/cgv.html');
+    p.append('metadata[remise]', mode === 'l' ? 'Colissimo' : zone ? 'livraison PrintWaveo ' + zone.km + ' km' : 'retrait en boutique');
     p.append('payment_intent_data[description]', cut('Commande site : ' + lines.map(l => l.n + ' x ' + l.name).join(' ; '), 490));
 
     const r = await fetch('https://api.stripe.com/v1/checkout/sessions', {
@@ -118,6 +135,6 @@ export default {
     });
     const s = await r.json();
     if (!r.ok) return json({ error: 'stripe', detail: (s.error && s.error.message) || '' }, 502, origin);
-    return json({ url: s.url, total: (subtotal + (delivery && subtotal < FREE_FROM * 100 ? SHIP * 100 : 0)) / 100 }, 200, origin);
+    return json({ url: s.url }, 200, origin);
   },
 };

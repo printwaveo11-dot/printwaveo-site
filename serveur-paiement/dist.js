@@ -29,6 +29,62 @@ function priceOf(p,s){ // s={v,size,qty}
 }
 
 const FALLBACK_TARIF=null;
+// PrintWaveo – poids estimés (en grammes, emballage compris) pour calculer la livraison.
+// Mêmes poids que dans Shopify. Utilisé par le site (panier) et par le serveur de paiement.
+(function(g){
+const T={ // poids d'une pièce (produit seul)
+'cartes-de-visite':1.6,'carte-metal':16,'carte-nfc':10,'depliant-3-volets':11,'invitations':2.2,
+'t-shirt':200,'t-shirt-epais':280,'polo':250,'sweat':500,'hoodie':650,'tote-bag':120,'casquette':100,'gilet-securite':150,'tablier':200,
+'stylo-uv':12,'coque-telephone':30,'porte-cles-bois':12,'porte-cles-cuir':15,'dessous-verre':30,'stylo-bambou':15,'magnet-bois':15,'marque-place':10,
+'planche-uvdtf':10,'plaque-avis-google':120,'roll-up':3000,'vinyle-m2':250};
+const E={ // poids fixe d'une commande (emballage compris)
+'pack-commerce':1050,'pack-ouverture':5650,'pack-restaurant':7650,'pack-equipe':5650,'pack-mariage':2650,'pack-naissance':850,'carte-100-impressions':170,'carte-test-metal':166,
+'pack-decouverte':750,'pack-goodies-50':2150,'pack-salon-100':4150,'pack-bureau':6150,'pack-bar':2350,'pack-cabinet':1750,'pack-connecte':450,'pack-photo':1050,'pack-rentree':650,
+'pack-chambre':950,'pack-table-mariage':2650,'pack-apero':1650,'horaires-vitrine':250,'sticker-uvdtf':155,'etiquettes-produit':250,'film-protection':300,
+'visuel-rollup':650,'kakemono':1150,'stop-trottoir':6150,'body-bebe':230,'coussin-photo':550,'tampon-auto':230,'tampon-bois':210,'plaque-boite-lettres':170,
+'plaque-porte':210,'entretoises':190,'plaque-nfc-logo':300};
+const S={ // objets personnalisés : poids d'une pièce, emballage compris (comme dans Shopify)
+'mug-photo':450,'mug-magique':450,'gourde-inox':350,'puzzle-photo':250,'carte-lumineuse':300,'bloc-plexi':400,'carte-uv-photo':30,'photo-bois':500,
+'porte-cles-plexi':30,'magnet':30,'marque-page':20,'briquet-decapsuleur':60,'etiquettes-sac':40,'attrape-soleil':100,'trophee-plexi':600,'balles-golf':150,
+'lampe-led-prenom':400,'prenom-bois':150,'puzzle-prenom':400,'planche-decouper':800,'verre-whisky':350,'ardoise':600,'gourde-laquee':350,'carnet-cuir':250,
+'portefeuille':150,'boite-bijoux':500,'caisse-vin':700,'miroir':500,'horloge':800,'plan-ville':700,'decor-gateau':50,'livre-or':900};
+const ZERO=new Set(['creation-menu','pose-vitrine','votre-vetement','votre-objet-uv','gravure-votre-objet','decoupe-facon']);
+const A4=0.06237,F={A0:1,A1:.4997,A2:.2495,A3:.1247,A4:A4,A5:A4/2,A6:A4/4};
+const fmt=s=>{const m=/A[0-6]/.exec(s||'');return m?F[m[0]]:null};
+const cm2=s=>{const m=/(\d+)\s*x\s*(\d+)/.exec(s||'');return m?m[1]*m[2]/1e4:null};
+const pack=w=>w<=0?0:w+(w<500?100:w<3000?200:400);
+// p : produit du catalogue, s : {v,size,qty}, lotQty : quantité réelle du lot
+g.PW_poids=function(p,s,lotQty){
+  const id=p.id,vs=p.variants||[],v=vs[s.v]||{},o=v.name||'',z=p.axes&&v.sizes?v.sizes[s.size][0]:'',q=lotQty||s.qty||1;
+  if(ZERO.has(id)||p.cat==='administratif')return 0;
+  if(S[id])return Math.round(S[id]*q);
+  if(E[id])return E[id]*Math.max(1,q);
+  let w;
+  switch(id){
+    case 'flyers':w=q*fmt(o)*135;break;
+    case 'affiches':w=q*fmt(o)*170+150;break;
+    case 'menus':w=q*fmt(o.split(/[ ,]/)[0])*350*1.1;break;
+    case 'brochures':w=q*(parseInt(o,10)/4)*A4*135;break;
+    case 'packaging':w=/^50 sacs|^25 bo/.test(o)?2500:/^100 étiquettes/.test(o)?300:600;break;
+    case 'stickers':w=q*Math.pow(parseInt(o,10)/100,2)*250;break;
+    case 'grand-sticker':w=cm2(o)*250;break;
+    case 'bache':case 'fond-photo':w=cm2(o)*500;break;
+    case 'panneau-bienvenue':w=fmt(o)*1500;break;
+    case 'panneau':w=cm2(z)*(/Akilux/.test(o)?650:/PVC/.test(o)?1500:3800);break;
+    case 'plaque-laser':w=cm2(z)*(/Plexi/.test(o)?3600:2000);break;
+    case 'plaque-pro':w=cm2(o)*3600;break;
+    default:
+      if(T[id]!=null){w=q*T[id];break}
+      if(p.cat==='impressions')return Math.round(100+q*5);       // environ 5 g par page
+      return 6000;                                              // inconnu : traité comme un gros colis
+  }
+  return Math.round(pack(w));
+};
+g.PW_LIVRAISON={free:50,colissimo:[[500,7.9],[1000,9.9],[2000,11.9],[5000,17.9]],
+  zones:[{id:'z3',km:3,prix:10,free:50},{id:'z10',km:10,prix:25},{id:'z25',km:25,prix:45},{id:'z50',km:50,prix:70}]};
+g.PW_colissimo=w=>{const r=g.PW_LIVRAISON.colissimo.find(x=>w<=x[0]);return r?r[1]:null};
+})(typeof window!=='undefined'?window:globalThis);
+
 function buildCatalogue(T){
   const window={PW_TARIF:T};const console={warn(){},log(){}};
 // PrintWaveo – catalogue et prix (d'après le tarif « Prix de lancement », TTC)
@@ -456,8 +512,8 @@ if(window.PW_PRODUCTS&&window.PW_CATS){
 
 const ORIGINS = ['https://www.printwaveo.fr', 'https://printwaveo.fr'];
 const SITE = 'https://www.printwaveo.fr';
-const FREE_FROM = 50;          // livraison offerte dès 50 € TTC
-const SHIP = 7.9;              // Colissimo France
+// Livraison : mêmes règles que le site (poids.js) et Shopify
+// Colissimo selon le poids (jusqu'à 5 kg), offert dès 50 € ; livraison PrintWaveo par zone ; retrait gratuit.
 const NO_TEXT = ['impressions', 'administratif', 'enseignes'];
 
 let cache = null, cacheAt = 0;
@@ -496,7 +552,8 @@ export function lineFor(P, it) {
   parts.push(p.type === 'lot' ? r.lotLabel : qty + ' ' + (p.unitLabel || 'pièce' + (qty > 1 ? 's' : '')));
   const n = Math.max(1, Math.min(99, parseInt(it.qty, 10) || 1));
   const txt = NO_TEXT.includes(p.cat) ? {} : { prenom: cut(it.prenom, 40), msg: cut(it.msg, 200) };
-  return { name: p.name, label: parts.join(', '), unit: Math.round(r.total * 100), n, ...txt };
+  const g = globalThis.PW_poids(p, { v, size, qty }, r.lot || qty);
+  return { name: p.name, label: parts.join(', '), unit: Math.round(r.total * 100), n, g, ...txt };
 }
 
 function cors(origin) {
@@ -522,7 +579,9 @@ export default {
     let body;
     try { body = await req.json(); } catch { return json({ error: 'json' }, 400, origin); }
     const items = Array.isArray(body.items) ? body.items.slice(0, 30) : [];
-    const delivery = body.mode === 'l';
+    const mode = String(body.mode || 'r');
+    const zone = (globalThis.PW_LIVRAISON.zones.find(z => z.id === mode)) || null;
+    const delivery = mode === 'l' || !!zone;
     if (!items.length) return json({ error: 'Votre panier est vide.' }, 400, origin);
 
     let lines;
@@ -541,23 +600,37 @@ export default {
       p.append(`metadata[article_${i + 1}]`, cut(l.n + ' x ' + l.name + ' (' + l.label + ')' + (extra ? ' – ' + extra : ''), 490));
       subtotal += l.unit * l.n;
     });
-    if (delivery && subtotal < FREE_FROM * 100) {
+    const L = globalThis.PW_LIVRAISON, weight = lines.reduce((s, l) => s + l.g * l.n, 0);
+    let shipName = null, ship = 0;
+    if (mode === 'l') {
+      const c = globalThis.PW_colissimo(weight);
+      if (c == null) return json({ error: 'Votre colis pèse plus de 5 kg : choisissez le retrait en boutique ou la livraison par PrintWaveo.' }, 400, origin);
+      ship = subtotal >= L.free * 100 ? 0 : Math.round(c * 100);
+      shipName = 'Livraison Colissimo France';
+    } else if (zone) {
+      ship = zone.free && subtotal >= zone.free * 100 ? 0 : Math.round(zone.prix * 100);
+      shipName = 'Livraison PrintWaveo – jusqu’à ' + zone.km + ' km de la boutique';
+    }
+    if (shipName) p.append('shipping_address_collection[allowed_countries][0]', 'FR');
+    if (shipName && ship > 0) {
       const i = lines.length;
       p.append(`line_items[${i}][price_data][currency]`, 'eur');
-      p.append(`line_items[${i}][price_data][unit_amount]`, String(Math.round(SHIP * 100)));
-      p.append(`line_items[${i}][price_data][product_data][name]`, 'Livraison Colissimo France');
+      p.append(`line_items[${i}][price_data][unit_amount]`, String(ship));
+      p.append(`line_items[${i}][price_data][product_data][name]`, shipName);
       p.append(`line_items[${i}][quantity]`, '1');
     }
-    if (delivery) p.append('shipping_address_collection[allowed_countries][0]', 'FR');
+    p.append('metadata[poids_estime]', Math.round(weight) + ' g');
     p.append('mode', 'payment');
     p.append('locale', 'fr');
     p.append('success_url', SITE + '/merci.html?commande={CHECKOUT_SESSION_ID}&panier=vide');
     p.append('cancel_url', SITE + '/catalogue.html');
     p.append('phone_number_collection[enabled]', 'true');
-    p.append('custom_text[submit][message]', delivery
-      ? 'Livraison Colissimo en France, expédiée sous 3 jours ouvrés après validation de votre aperçu. Après le paiement, envoyez votre photo ou fichier sur WhatsApp au 07 53 41 39 45.'
-      : 'Retrait en boutique, 6 rue Pache, Paris 11e : prêt en moins de 4 h après validation de votre aperçu. Après le paiement, envoyez votre photo ou fichier sur WhatsApp au 07 53 41 39 45.');
-    p.append('metadata[remise]', delivery ? 'livraison' : 'retrait en boutique');
+    p.append('custom_text[submit][message]', (mode === 'l'
+      ? 'Livraison Colissimo en France, expédiée sous 3 jours ouvrés après validation de votre aperçu.'
+      : zone ? 'Livraison par PrintWaveo (jusqu’à ' + zone.km + ' km de la boutique) : nous vérifions votre adresse et vous appelons pour convenir de l’heure.'
+      : 'Retrait en boutique, 6 rue Pache, Paris 11e : prêt en moins de 4 h après validation de votre aperçu.')
+      + (shipName && !ship ? ' Livraison offerte.' : '') + ' Après le paiement, envoyez votre photo ou fichier sur WhatsApp au 07 53 41 39 45. En payant, vous acceptez nos CGV : www.printwaveo.fr/cgv.html');
+    p.append('metadata[remise]', mode === 'l' ? 'Colissimo' : zone ? 'livraison PrintWaveo ' + zone.km + ' km' : 'retrait en boutique');
     p.append('payment_intent_data[description]', cut('Commande site : ' + lines.map(l => l.n + ' x ' + l.name).join(' ; '), 490));
 
     const r = await fetch('https://api.stripe.com/v1/checkout/sessions', {
@@ -567,7 +640,7 @@ export default {
     });
     const s = await r.json();
     if (!r.ok) return json({ error: 'stripe', detail: (s.error && s.error.message) || '' }, 502, origin);
-    return json({ url: s.url, total: (subtotal + (delivery && subtotal < FREE_FROM * 100 ? SHIP * 100 : 0)) / 100 }, 200, origin);
+    return json({ url: s.url }, 200, origin);
   },
 };
 

@@ -4,14 +4,23 @@ const KEY='pw_cart_v1';
 // Adresse du petit serveur de paiement (Cloudflare Worker). Vide = bouton « Payer maintenant » masqué.
 const CHECKOUT_URL=window.PW_CHECKOUT_URL||'https://paiement.printwaveo.workers.dev';
 const WA='33753413945';
-const FREE=50, SHIP=7.9;
+const FREE=50;
+// mêmes règles que poids.js et le serveur de paiement
+const COLI=[[500,7.9],[1000,9.9],[2000,11.9],[5000,17.9]];
+const ZONES={z3:{km:3,prix:10,free:true},z10:{km:10,prix:25},z25:{km:25,prix:45},z50:{km:50,prix:70}};
 // Liens Stripe « montant du panier » (en attendant le serveur de paiement)
 const eur=v=>v.toFixed(2).replace('.',',')+'\u00a0€';
 let st={items:[],mode:'r'};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.items))st=s;}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
 const sub=()=>st.items.reduce((s,i)=>s+i.price*i.qty,0);
-const ship=()=>st.mode==='l'?(sub()>=FREE?0:SHIP):0;
+const poids=()=>st.items.reduce((s,i)=>s+(i.g||0)*i.qty,0);
+const heavy=()=>poids()>5000;
+function ship(){const s=sub();
+  if(st.mode==='l'){if(heavy())return null;if(s>=FREE)return 0;const r=COLI.find(x=>poids()<=x[0]);return r?r[1]:null;}
+  const z=ZONES[st.mode];if(z)return z.free&&s>=FREE?0:z.prix;
+  return 0;}
+const modeName=m=>m==='l'?'Livraison Colissimo':ZONES[m]?'Livraison PrintWaveo (jusqu’à '+ZONES[m].km+' km de la boutique)':'Retrait en boutique';
 const count=()=>st.items.reduce((s,i)=>s+i.qty,0);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -33,7 +42,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 
 function summary(){
   return st.items.map(i=>`- ${i.qty} × ${i.name}${i.label?' ('+i.label+')':''} : ${eur(i.price*i.qty)}${i.prenom?'\n   Prénom : '+i.prenom:''}${i.msg?'\n   Message : '+i.msg:''}`).join('\n')+
-   `\nMode : ${st.mode==='l'?'Livraison France'+(ship()?' (+7,90 €)':' (offerte)'):'Retrait en boutique'}\nTotal : ${eur(sub()+ship())}`;
+   `\nMode : ${modeName(st.mode)}${ship()?' (+'+eur(ship())+')':''}\nTotal : ${eur(sub()+(ship()||0))}`;
 }
 function render(){
   $('cn').textContent=count();$('cfab').hidden=count()===0;
@@ -41,19 +50,26 @@ function render(){
   if(!st.items.length){body.innerHTML='<p class="cempty">Votre panier est vide.</p>';foot.innerHTML='';return;}
   body.innerHTML=st.items.map((i,k)=>`<div class="ci"><img src="${esc(i.img)}" alt=""><div><b>${esc(i.name)}</b>${i.label?`<small>${esc(i.label)}</small>`:''}${i.prenom?`<small>Prénom : ${esc(i.prenom)}</small>`:''}${i.msg?`<small>Message : ${esc(i.msg)}</small>`:''}<small>${eur(i.price)} / pièce</small></div>
    <div class="qt"><button type="button" data-a="m" data-k="${k}" aria-label="Moins">−</button><span>${i.qty}</span><button type="button" data-a="p" data-k="${k}" aria-label="Plus">+</button></div></div>`).join('');
-  const s=sub(),sh=ship(),miss=FREE-s;
-  foot.innerHTML=`<div class="opt"><label class="t">Remise</label><div class="seg" role="group" aria-label="Remise">
+  if(st.mode==='l'&&heavy())st.mode='r';
+  const s=sub(),sh=ship(),miss=FREE-s,isZ=!!ZONES[st.mode];
+  foot.innerHTML=`<div class="opt"><label class="t">Remise</label><div class="seg seg3" role="group" aria-label="Remise">
      <button type="button" data-m="r" aria-pressed="${st.mode==='r'}">Retrait en boutique</button>
-     <button type="button" data-m="l" aria-pressed="${st.mode==='l'}">Livraison France</button></div></div>
+     <button type="button" data-m="l" aria-pressed="${st.mode==='l'}"${heavy()?' disabled':''}>Colissimo France</button>
+     <button type="button" data-m="z3" aria-pressed="${isZ}">Livraison par nous</button></div>
+     ${heavy()?'<p class="cnote">Colis de plus de 5 kg : retrait en boutique ou livraison par PrintWaveo.</p>':''}
+     ${isZ?`<label class="t" for="czone" style="margin-top:10px">Distance de la boutique (6 rue Pache, Paris 11e)</label>
+       <select id="czone" class="czone">${Object.entries(ZONES).map(([k,z],n)=>`<option value="${k}"${k===st.mode?' selected':''}>${n?'De '+Object.values(ZONES)[n-1].km+' à '+z.km:'Jusqu’à '+z.km} km – ${z.free?eur(z.prix)+', offerte dès 50 €':eur(z.prix)}</option>`).join('')}</select>
+       <p class="cnote">Nous vérifions votre adresse et vous appelons pour convenir de l’heure. Au-delà de 50 km : retrait en boutique.</p>`:''}</div>
    <div class="crow"><span>Produits</span><span>${eur(s)}</span></div>
-   ${st.mode==='l'?`<div class="crow"><span>Livraison Colissimo</span><span>${sh?eur(sh):'Offerte'}</span></div>${sh?`<p class="cnote">Plus que ${eur(miss)} pour la livraison offerte.</p>`:''}`:''}
-   <div class="crow t"><span>Total</span><span>${eur(s+sh)}</span></div>
+   ${st.mode!=='r'?`<div class="crow"><span>${st.mode==='l'?'Livraison Colissimo':'Livraison PrintWaveo'}</span><span>${sh?eur(sh):'Offerte'}</span></div>${sh&&(st.mode==='l'||st.mode==='z3')&&miss>0?`<p class="cnote">Plus que ${eur(miss)} pour la livraison offerte.</p>`:''}`:''}
+   <div class="crow t"><span>Total</span><span>${eur(s+(sh||0))}</span></div>
    <button type="button" class="btn p" id="cpay">Payer maintenant par carte</button>
    <div class="cards-pay" style="justify-content:center"><i>CB</i><i>VISA</i><i>Mastercard</i><i>Apple Pay</i><i>Google Pay</i></div>
-   <p class="cnote">Votre panier reste enregistré sur ce téléphone : vous pouvez revenir plus tard pour le payer.</p>`;
+   <p class="cnote">En payant, vous acceptez nos <a href="cgv.html">conditions générales de vente</a>, notre <a href="livraison.html">politique de livraison</a> et nos <a href="retours.html">conditions de retour</a>. Votre panier reste enregistré sur ce téléphone.</p>`;
   body.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const i=st.items[+b.dataset.k];i.qty+=b.dataset.a==='p'?1:-1;
     if(i.qty<=0)st.items.splice(+b.dataset.k,1);save();render();});
   foot.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{st.mode=b.dataset.m;save();render();});
+  const cz=$('czone');if(cz)cz.onchange=()=>{st.mode=cz.value;save();render();};
   $('cpay').onclick=pay;
 }
 async function pay(){

@@ -14,7 +14,7 @@ const foot=`<footer class="foot"><div class="wrap">
  <div><img src="img/logo-white.webp" alt="PrintWaveo"><p style="margin-top:12px">Impression, personnalisation et communication visuelle à Paris 11e.</p></div>
  <div><h3>L’atelier</h3><ul><li>6 rue Pache, 75011 Paris</li><li>Du lundi au samedi, 9h00–20h00</li><li>Fermé le dimanche</li></ul></div>
  <div><h3>Nous contacter</h3><ul><li><a href="tel:+33753413945">07 53 41 39 45</a></li><li><a href="mailto:printwaveo11@gmail.com">printwaveo11@gmail.com</a></li><li><a href="https://www.instagram.com/printwaveo/">Instagram @printwaveo</a></li></ul></div>
- <div><h3>Pages</h3><ul>${L.map(l=>`<li><a href="${l[0]}">${l[1]}</a></li>`).join('')}<li><a href="mentions-legales.html">Mentions légales</a></li></ul></div>
+ <div><h3>Pages</h3><ul>${L.map(l=>`<li><a href="${l[0]}">${l[1]}</a></li>`).join('')}<li><a href="cgv.html">CGV</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours et remboursements</a></li><li><a href="mentions-legales.html">Mentions légales</a></li></ul></div>
  </div><p class="legal">© 2026 Printwaveo · EURL au capital de 5 000 € · RCS Paris 132 489 030</p></footer>
  <a class="wa" href="https://wa.me/33753413945" aria-label="Nous écrire sur WhatsApp">${wa}</a>`;
 window.addEventListener('DOMContentLoaded',()=>{

@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="chrome.css">
-<link rel="stylesheet" href="cart.css?v=7">
+<link rel="stylesheet" href="cart.css?v=10">
 <style>
 .crumbs{font-size:14px;margin:0 0 18px;color:#5a6278}
 .crumbs a{color:var(--navy);font-weight:700;text-decoration:none}
@@ -79,7 +79,7 @@ table.tiers tr.on td{font-weight:800;color:var(--navy);background:#f3e9da}
 </style>
 </head>
 <body data-page="catalogue">
-<script src="nav.js?v=5"></script>
+<script src="nav.js?v=6"></script>
 <section class="hero">
   <div class="wrap">
     <p class="tag" id="htag">Catalogue</p>
@@ -93,6 +93,7 @@ table.tiers tr.on td{font-weight:800;color:var(--navy);background:#f3e9da}
 <script>document.write('<script src="https://prix.printwaveo.workers.dev/tarif-logiciel.js?t='+Math.floor(Date.now()/6e4)+'"><\/script>')</script>
 <script>window.PW_TARIF||document.write('<script src="tarif-logiciel.js"><\/script>')</script>
 <script src="tarif-sync.js?v=3"></script>
+<script src="poids.js?v=1"></script>
 <script>
 (function(){
 const C=window.PW_CATS,P=window.PW_PRODUCTS;
@@ -216,7 +217,7 @@ function viewProduct(id){
   const desc=()=>{const s=st(),parts=[];if(ov&&vs[s.v].name)parts.push(vs[s.v].name);if(os)parts.push(vs[s.v].sizes[s.size][0]);
     const r=priceOf(p,s);parts.push(p.type==='lot'?r.lotLabel:s.qty+' '+(p.unitLabel||'pièce'+(s.qty>1?'s':'')));return {s,r,label:parts.join(', ')};};
   document.getElementById('badd').onclick=()=>{const d=desc();if(d.r.err)return;
-    const pn=document.getElementById('pn'),pm=document.getElementById('pm');window.PWCart.add({key:'cat:'+p.id,name:p.name,img:imgOf(p),price:d.r.total,opts:d.label,label:d.label,qty:1,sel:{id:p.id,v:d.s.v,size:d.s.size,qty:d.s.qty},prenom:pn?pn.value:'',msg:pm?pm.value:''});if(pn){pn.value='';pm.value='';}};
+    const pn=document.getElementById('pn'),pm=document.getElementById('pm');window.PWCart.add({key:'cat:'+p.id,name:p.name,img:imgOf(p),price:d.r.total,opts:d.label,label:d.label,qty:1,sel:{id:p.id,v:d.s.v,size:d.s.size,qty:d.s.qty},g:window.PW_poids?window.PW_poids(p,d.s,d.r.lot||d.s.qty):0,prenom:pn?pn.value:'',msg:pm?pm.value:''});if(pn){pn.value='';pm.value='';}};
   document.getElementById('bdev').onclick=()=>{const d=desc();devis(p,d.label,d.r&&!d.r.err?d.r.total:null);};
 }
 function devis(p,label,total){
@@ -228,6 +229,6 @@ function devis(p,label,total){
 if(q.get('p'))viewProduct(q.get('p'));else if(q.get('c'))viewCat(q.get('c'));else viewHome();
 })();
 </script>
-<script src="cart.js?v=9"></script>
+<script src="cart.js?v=10"></script>
 </body>
 </html>
