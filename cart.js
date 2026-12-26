@@ -6,7 +6,6 @@ const CHECKOUT_URL=window.PW_CHECKOUT_URL||'https://paiement.printwaveo.workers.
 const WA='33753413945';
 const FREE=50, SHIP=7.9;
 // Liens Stripe « montant du panier » (en attendant le serveur de paiement)
-const PANIER_LINK={r:'https://buy.stripe.com/8x2eVddCzb3804q531eME0u',l:'https://buy.stripe.com/14AaEX0PNefk2cy0MLeME0v'};
 const eur=v=>v.toFixed(2).replace('.',',')+'\u00a0€';
 let st={items:[],mode:'r'};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.items))st=s;}catch(e){}
@@ -55,7 +54,7 @@ function render(){
   body.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const i=st.items[+b.dataset.k];i.qty+=b.dataset.a==='p'?1:-1;
     if(i.qty<=0)st.items.splice(+b.dataset.k,1);save();render();});
   foot.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{st.mode=b.dataset.m;save();render();});
-  $('cpay').onclick=CHECKOUT_URL?pay:payLink;
+  $('cpay').onclick=pay;
 }
 async function pay(){
   const btn=$('cpay');btn.disabled=true;btn.textContent='Ouverture du paiement…';
@@ -65,15 +64,9 @@ async function pay(){
       body:JSON.stringify({mode:st.mode,items:st.items.map(i=>({sel:i.sel,qty:i.qty,prenom:i.prenom||'',msg:i.msg||''}))})});
     const d=await r.json().catch(()=>({}));
     if(d.url){location.href=d.url;return;}
-    if(r.status===503){payLink();return;}           // paiement sécurisé pas encore activé
     if(r.status===400&&d.error){alert(d.error);reset();return;}
     throw new Error(d.error||'erreur');
   }catch(e){alert('Le paiement n\'a pas pu s\'ouvrir. Réessayez dans un instant, ou appelez-nous au 07 53 41 39 45.');reset();}
-}
-function payLink(){
-  const total=Math.round((sub()+ship())*100);
-  const ref=(st.items.map(i=>(i.key==='carte-lumineuse'?'lum-'+i.opts.replace(/_/g,'-'):i.key)+'-x'+i.qty).join('_')+'_'+(st.mode==='l'?'LIV':'RET')).replace(/[^A-Za-z0-9_-]/g,'').slice(0,200);
-  location.href=PANIER_LINK[st.mode==='l'?'l':'r']+'?prefilled_amount='+total+'&client_reference_id='+encodeURIComponent(ref);
 }
 function later(){
   $('cfoot').innerHTML=`<div class="cform"><label class="t" for="cnm">Votre nom</label><input id="cnm" autocomplete="name" required>
