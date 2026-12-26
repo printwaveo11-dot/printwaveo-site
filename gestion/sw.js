@@ -1,5 +1,5 @@
 // keeps the application usable without internet
-const V='pw-25',F=['./','index.html','style.css','config.js','calc.js','catalogue.js','app.js','logo.webp','manifest.webmanifest','icon-192.png','font/Lato-Regular.woff2','font/Lato-Bold.woff2','font/Montserrat-Bold.woff2','font/Montserrat-ExtraBold.woff2'];
+const V='pw-26',F=['./','index.html','style.css','config.js','calc.js','catalogue.js','app.js','logo.webp','manifest.webmanifest','icon-192.png','font/Lato-Regular.woff2','font/Lato-Bold.woff2','font/Montserrat-Bold.woff2','font/Montserrat-ExtraBold.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('pw-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET')return;

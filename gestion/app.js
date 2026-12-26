@@ -123,7 +123,7 @@ function parse(s){
   let q=' '+s.toLowerCase().replace(/,(?=\d)/g,'.')+' ',o={raw:s.trim()};
   const z=q.match(/(\d+(?:\.\d+)?)\s*(cm|m|mm)?\s*[x×*]\s*(\d+(?:\.\d+)?)\s*(cm|mm|m)?(?![a-z0-9])/);
   if(z){const u=z[4]||z[2]||'cm',k=u==='m'?100:u==='mm'?.1:1;o.w=+(z[1]*k).toFixed(1);o.h=+(z[3]*k).toFixed(1);o.sz=norm(z[0]);q=q.replace(z[0],' ')}
-  const n=q.match(/(?<![a-z0-9.\-])(\d{1,3}(?: \d{3})+|\d+)(?![a-z0-9.]|\s*(?:cm|mm|ml|cl|m2|m²|g|gr|pages?|volets)(?![a-z]))/);
+  const n=q.match(/(?<![a-z0-9.\-])(\d{1,3}(?: \d{3})+|\d+)(?![a-z0-9.]|\s*(?:cm|mm|ml|cl|m2|m²|g|gr|pages?|volets|jours?|days?|plis?|folds?|h|heures?|hours?)(?![a-z]))/);
   if(n){o.qty=Math.min(1e6,+n[1].replace(/ /g,''));o.nq=n[1];q=q.replace(n[0],' ')}
   o.w_=norm(q).split(' ').filter(w=>w&&!STOP.has(w)).map(w=>stem(SYN[w]||w)).flatMap(w=>w.split('-'));
   return o;
