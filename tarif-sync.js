@@ -26,7 +26,7 @@ const M={
 'numerisation':R('CO-11'),'reliure-plastique':R('RE-01'),'reliure-metal':R('RE-02'),'plastification':[['RE-03',0],['RE-04',0]],'pack-memoire':R('RE-05'),'coupe-massicot':R('RE-06'),
 'affiche-a3':R('FL-04'),'planche-stickers-a4':R('ST-09'),
 'cartes-de-visite':R('CV-01',4),'cartes-5j':R('CV-02',4),'cartes-12j':R('CV-03',4),'carte-metal':R('CM-01',4),'carte-nfc':R('CM-02',3),
-'flyers':[['FL-01',0],['FL-01',1],['FL-02',0],['FL-02',1],['FL-03',0],['FL-03',1]],'affiches':[['FL-05',0],['FL-06',0],['FL-07',0]],
+'flyers':[['FL-01',0],['FL-01',1],['FL-02',0],['FL-02',1],['FL-03',0],['FL-03',1],['FL-03',2],['FL-03',3],['FL-03',4],['FL-03',5]],'affiches':[['FL-05',0],['FL-06',0],['FL-07',0]],
 'menus':[['MN-01',0],['MN-01',1],['MN-02',0],['MN-02',1],['MN-03',0],['MN-04',0]],'creation-menu':R('CR-03',3),
 'depliant-3-volets':R('PA-01'),'invitations':R('PA-02'),'brochures':R('PA-03',4),'packaging':[['PA-04',0],['PA-05',0],['PA-06',0],['PA-07',0]],
 'stickers':R('ST-01',4),'grand-sticker':R('ST-02'),'vinyle-m2':[['ST-03',0],['ST-04',0],['ST-05',0]],'horaires-vitrine':R('ST-06'),'sticker-uvdtf':R('ST-07'),'planche-uvdtf':R('ST-08'),'etiquettes-produit':R('ST-10'),'film-protection':R('ST-11'),'pose-vitrine':R('ST-12'),

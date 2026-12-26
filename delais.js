@@ -21,6 +21,7 @@ g.PW_delai=(p,s)=>{
   if(c==='administratif'||id==='pose-vitrine'||id==='creation-menu')return{k:'rdv'};
   if(c==='enseignes')return{k:'plus',why:'enseigne'};
   if(id==='brochures')return{k:'plus',why:'livre'};
+  if(id==='flyers'&&s&&s.v>5)return{k:'plus',why:'pli'};
   if(id==='pack-salon-100'||id==='pack-goodies-50')return{k:'plus',why:'quantite'};
   const m=MAX[id]||CAT[c];if(m&&q>m)return{k:'plus',why:c==='textile'?'textile':id==='roll-up'?'rollup':'quantite'};
   return{k:'24'}};

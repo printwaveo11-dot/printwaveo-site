@@ -63,3 +63,6 @@
 @media(max-width:380px){.qd button b{font-size:15px}.qd{font-size:15px}}
 .strip a{font-size:clamp(14px,calc(21.5*var(--u)),27px)}
 .home.stillf{height:100vh;height:100svh}
+/* signs: starting prices, call us */
+.sg{font-size:16.5px;line-height:1.5}.signs{margin-top:24px;padding:clamp(20px,2.4vw,34px);border-radius:22px;background:#0b0a1a;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px 40px;flex-wrap:wrap}.signs p{font-size:clamp(17px,1.4vw,20px);line-height:1.45;max-width:46ch;flex:1 1 320px}.signs>div{display:flex;gap:12px;flex-wrap:wrap}.signs .btn:not(.go){background:none;border-color:#ffffff80;color:#fff}
+@media(max-width:900px){.signs>div{width:100%}.signs .btn{width:100%}}

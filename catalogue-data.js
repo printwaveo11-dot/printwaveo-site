@@ -107,14 +107,15 @@ add({cat:'cartes-metal-nfc',id:'carte-nfc',name:'Carte de visite NFC',desc:'Lien
 
 // ---------- Flyers et affiches
 add({cat:'flyers-affiches',id:'flyers',name:'Flyers',desc:'Flyers en couleur, papier 135 g brillant ou mat.',type:'lot',img:'img/s-impression.webp',
- lots:[[20,'20 ex.'],[50,'50 ex.'],[100,'100 ex.'],[150,'150 ex.'],[200,'200 ex.'],[500,'500 ex.'],[1000,'1 000 ex.'],[2000,'2 000 ex.'],[5000,'5 000 ex.']],
+ lots:[[20,'20 ex.'],[50,'50 ex.'],[100,'100 ex.'],[150,'150 ex.'],[200,'200 ex.'],[500,'500 ex.'],[1000,'1 000 ex.'],[2000,'2 000 ex.'],[5000,'5 000 ex.'],[10000,'10 000 ex.']],
  variants:[{name:'A6 recto',prices:[null,null,14.40,18,20.40,30,50.40,69.60,102]},
            {name:'A6 recto verso',prices:[null,null,19.20,24,26.40,39.60,60,84,120]},
            {name:'A5 recto',prices:[null,12,19.20,24,30,44.40,69.60,98.40,150]},
            {name:'A5 recto verso',prices:[null,16.80,26.40,33.60,39.60,60,84,120,168]},
            {name:'A4 recto',prices:[14.40,24,36,45.60,54,84,120,162,240]},
-           {name:'A4 recto verso',prices:[19.20,32.40,45.60,57.60,69.60,104.40,138,180,258]}],
- note:'Minimum : 100 flyers A6, 50 flyers A5, 20 flyers A4. Papier plus épais ou pelliculé : sur devis. Pas de fichier ? Création : 30,00 € une face, 39,60 € deux faces (2 corrections comprises).'});
+           {name:'A4 recto verso',prices:[19.20,32.40,45.60,57.60,69.60,104.40,138,180,258]},
+           ...['A4 recto, 1 pli','A4 recto verso, 1 pli','A4 recto, 2 plis','A4 recto verso, 2 plis'].map(name=>({name,prices:Array(10).fill(null)}))],
+ note:'Minimum : 100 flyers A6, 50 flyers A5, 20 flyers A4. Pliage : flyers A4 seulement, à partir de 1 000. Papier plus épais ou pelliculé : sur devis. Pas de fichier ? Création : 30,00 € une face, 39,60 € deux faces (2 corrections comprises).'});
 add({cat:'flyers-affiches',id:'affiches',name:'Affiches grand format',desc:'Impression couleur.',type:'tier',tiers:[[1,'1 à 9'],[10,'10 et plus']],
  variants:[{name:'A2 (42 x 59,4 cm)',prices:[18,14.40]},{name:'A1 (59,4 x 84,1 cm)',prices:[24,19.20]},{name:'A0 (84,1 x 118,9 cm)',prices:[42,33.60]}],
  note:'Affiche A3 : voir Photocopies et impressions.'});
@@ -265,9 +266,8 @@ fixed('plaques','plaque-nfc-logo','Plaque NFC avec votre logo','Avis, Instagram 
 
 // ---------- Enseignes (devis)
 [['neon-50','Néon LED, 50 cm','Prénom ou logo.',132],['neon-80','Néon LED, 80 cm','Prénom ou logo.',180],['neon-100','Néon LED, 100 cm','Prénom ou logo.',228],
- ['caisson','Caisson lumineux','Hors pose et raccordement.',492],['lettres-relief','Lettres en relief','Hors pose.',690]
-].forEach(([id,n,d,p])=>add({cat:'enseignes',id,name:n,desc:d,type:'quote',from:p,note:'Les prix « dès » dépendent de la taille et du dessin. Devis gratuit. Dessin d’une enseigne : 30,00 €.'}));
-fixed('enseignes','panneau-enseigne','Panneau d’enseigne Dibond','Imprimé, le m².',120,{unitLabel:'m²'});
+ ['caisson','Caisson lumineux','Hors pose et raccordement.',492],['lettres-relief','Lettres en relief','Selon le nombre et la taille des lettres.',690],['panneau-enseigne','Panneau d’enseigne Dibond','Imprimé, le m².',120]
+].forEach(([id,n,d,p])=>add({cat:'enseignes',id,name:n,desc:d,type:'quote',from:p,note:'Hors pose. Devis gratuit. Dessin d’une enseigne : 30,00 €.'}));
 
 // ---------- Aide administrative
 [['courrier','Courrier simple','Rédaction et impression, 1 page.',15],['cv','CV','Rédaction et mise en page, 1 page.',30],

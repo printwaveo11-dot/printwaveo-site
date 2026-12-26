@@ -59,7 +59,7 @@ export function first(p){
 const big=(v,p)=>p.ht?`<b>${eur(ht(v))}</b> <i>HT</i>`:`<b>${eur(v)}</b> <i>TTC</i>`,other=(v,p)=>p.ht?`${eur(v)} TTC`:`${eur(ht(v))} HT`;
 export const fromTxt=id=>{const p=get(id);if(!p)return'';const f=first(p);return(f.from?t(['From ','Dès ']):'')+eur(f.ttc)};
 export const px=id=>{const p=get(id);return p?eur(first(p).ttc):''},name=p=>nm(p);
-const tag=p=>{const f=first(p);return`${f.from?`<span>${t(['from','dès'])}</span> `:''}${big(f.ttc,p)}${f.q&&f.q!=='1'?` <span>${t(['for','les'])} ${f.q}</span>`:''}`};
+const tag=p=>{const f=first(p);return`${f.from?`<span>${p.type==='quote'?t(['from','à partir de']):t(['from','dès'])}</span> `:''}${big(f.ttc,p)}${f.q&&f.q!=='1'?` <span>${t(['for','les'])} ${f.q}</span>`:''}`};
 export const card=p=>`<a class="pc" href="#p/${p.id}"><span class="im"><img src="${esc(small(p.img))}" alt="" loading="lazy" width="480" height="360"></span><b class="n">${esc(nm(p))}</b><span class="pr">${tag(p)}</span></a>`;
 export const grid=ids=>`<div class="pgrid">${ids.map(get).filter(Boolean).map(card).join('')}</div>`;
 
@@ -69,13 +69,16 @@ export const IG=i('<rect x="3" y="3" width="18" height="18" rx="5.500"/><circle 
 const CLOCK=i('<circle cx="12" cy="12" r="9"/><path d="M12 7v5.200l3.400 2"/>'),TRUCK=i('<path d="M2.500 6h11v10.500h-11zM13.500 9.500h4l3.500 3.500v3.500h-7.500z"/><circle cx="7" cy="17.500" r="1.900"/><circle cx="17" cy="17.500" r="1.900"/>'),ARR=i('<path d="M5 12h14M13 6l6 6-6 6"/>',2.2);
 
 /* ---------- delays ---------- */
-const WHY={enseigne:['Signs and neon lights take more than 24 hours.','Les enseignes et les néons demandent plus de 24 h.'],livre:['Booklets take more than 24 hours.','Les brochures demandent plus de 24 h.'],textile:['More than 10 garments take more than 24 hours.','Au-delà de 10 vêtements, comptez plus de 24 h.'],rollup:['More than 5 roll-ups take more than 24 hours.','Au-delà de 5 roll-ups, comptez plus de 24 h.'],quantite:['This quantity takes more than 24 hours.','Pour cette quantité, comptez plus de 24 h.']};
+const WHY={pli:['Folded flyers take more than 24 hours.','Les flyers pliés demandent plus de 24 h.'],enseigne:['Signs and neon lights take more than 24 hours.','Les enseignes et les néons demandent plus de 24 h.'],livre:['Booklets take more than 24 hours.','Les brochures demandent plus de 24 h.'],textile:['More than 10 garments take more than 24 hours.','Au-delà de 10 vêtements, comptez plus de 24 h.'],rollup:['More than 5 roll-ups take more than 24 hours.','Au-delà de 5 roll-ups, comptez plus de 24 h.'],quantite:['This quantity takes more than 24 hours.','Pour cette quantité, comptez plus de 24 h.']};
 const jour=(k,c)=>window.PW_jour(window.PW_date(k),X.lang(),c);
 const when=d=>d.k==='24'?`${t(['Ready','Prêt'])} <b>${jour('24')}</b>`:d.k==='5'||d.k==='12'?`${t(['Delivered','Livré'])} <b>${jour(d.k)}</b>, ${t(['delivery included','livraison comprise'])}`:d.k==='rdv'?t(['By appointment: we call you to set the time.','Sur rendez-vous : nous vous appelons pour fixer l’heure.']):`${t(WHY[d.why]||WHY.quantite)} ${t(['We tell you the date after your order.','Nous vous donnons la date après votre commande.'])}`;
 const cut=()=>window.PW_heure().h>=15?t(['It is after 3 pm: your order counts for the next working day.','Il est plus de 15 h : votre commande compte pour le prochain jour ouvré.']):t(['Order before 3 pm: it counts for today.','Commande avant 15 h : elle compte pour aujourd’hui.']);
 
 /* ---------- choosing a product: options, quantity, price ---------- */
 const PRINT=['cartes-visite','flyers-affiches','depliants','stickers','baches','cartes-metal-nfc'],NOTEXT=['impressions','administratif','enseignes','flyers-affiches','cartes-visite','depliants','baches','menus','packs','packs-uv-laser'];
+const fOf=v=>v>5?2:v>>1,pOf=v=>v>5?((v-6)>>1)+1:0,vOf=(f,c,p)=>f===2&&p?4+2*p+c:f*2+c;
+const MAIL='printwaveo11@gmail.com',SIGN=()=>t(['These are starting prices, for a standard size. The price goes up or down with the size, the letters and the design. The best is to call us.','Ce sont des prix de départ, pour une taille standard. Le prix monte ou baisse selon la taille, les lettres et le dessin. Le mieux est de nous appeler.']);
+const AT=i('<rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="m4 7 8 6 8-6"/>');
 let uid=0;
 export function buy(el,id,o={}){
   const n='b'+(++uid),base=get(id),cards=id==='cartes-de-visite',G=cards?['cartes-de-visite','cartes-5j','cartes-12j'].map(get).filter(Boolean):[base],K=['24','5','12'];
@@ -85,10 +88,10 @@ export function buy(el,id,o={}){
   const p=()=>G[g];
   const op=(k,v,l,sub,on)=>`<label class="op"><input type="radio" name="${n}${k}" data-k="${k}" value="${v}"${on?' checked':''}><span>${l}${sub?`<small>${sub}</small>`:''}</span></label>`;
   const set=(h,k,x,c='')=>`<fieldset class="ops ${c}" data-f="${k}"><legend>${h}</legend><div>${x}</div></fieldset>`;
-  if(base.type==='quote'){el.innerHTML=`<div class="sum"><p class="tot"><span>${t(['from','dès'])}</span> ${big(base.from,base)}</p><p class="ot">${other(base.from,base)}</p><p class="dl">${CLOCK}<span>${when(window.PW_delai(base,{qty:1}))}</span></p><button class="btn go" type="button" data-q>${t(['Request a quote','Demander un devis'])}</button><a class="btn" href="tel:+${WA}">${PHONE}${TEL}</a></div>`;$('[data-q]',el).onclick=()=>X.quote(nm(base));return{}}
+  if(base.type==='quote'){el.innerHTML=`<div class="sum"><p class="tot"><span>${t(['from','à partir de'])}</span> ${big(base.from,base)}</p><p class="ot">${other(base.from,base)}</p><p class="sg">${SIGN()}</p><a class="btn go" href="tel:+${WA}">${PHONE}${t(['Call','Appeler le'])} ${TEL}</a><a class="btn" href="mailto:${MAIL}?subject=${encodeURIComponent(nm(base))}">${AT}${MAIL}</a><button class="btn" type="button" data-q>${t(['Request a quote','Demander un devis'])}</button><p class="dl">${CLOCK}<span>${when(window.PW_delai(base,{qty:1}))}</span></p></div>`;$('[data-q]',el).onclick=()=>X.quote(nm(base));return{}}
   const FM=['A6','A5','A4'],FMS=['10,5 × 14,8 cm','14,8 × 21 cm','21 × 29,7 cm'];
   let h='';
-  if(fly)h+=set(t(['Size','Format']),'fm',FM.map((x,j)=>op('fm',j,x,FMS[j],j===1)).join(''))+set(t(['Printed sides','Impression']),'fc',op('fc',0,t(['One side','Recto']),'',true)+op('fc',1,t(['Both sides','Recto verso']),''));
+  if(fly)h+=set(t(['Size','Format']),'fm',FM.map((x,j)=>op('fm',j,x,FMS[j],j===1)).join(''))+set(t(['Printed sides','Impression']),'fc',op('fc',0,t(['One side','Recto']),'',true)+op('fc',1,t(['Both sides','Recto verso']),''))+set(t(['Folding (A4, from 1,000 flyers)','Pliage (A4, à partir de 1 000 flyers)']),'pl',op('pl',0,t(['No fold','Sans pli']),'',true)+op('pl',1,t(['1 fold','1 pli']),'')+op('pl',2,t(['2 folds','2 plis']),''));
   else if(vs.length>1){const pr=base.type==='unit'&&!base.axes;h+=set(base.axes?t(['Material','Matière']):base.id==='roll-up'||pr&&/\d x \d/.test(vs[0].name)?t(['Size','Taille']):['textile','cartes-visite'].includes(base.cat)?t(['Printing','Impression']):base.cat==='menus'?t(['Size','Format']):t(['Option','Option']),'v',(o.compact&&cards?vs.slice(0,2):vs).map((v,j)=>op('v',j,esc(vn(base,j)),pr?eur(base.ht?ht(v.price):v.price):'',!j)).join(''),vs.some(v=>v.name.length>24)?'one':'')}
   if(base.axes)h+=set(t(['Size','Taille']),'size','');
   if(cards&&!o.compact)h+=`<div class="ops" data-f="grid"><p class="lg">${t(['Quantity and delay (prices without VAT)','Quantité et délai (prix HT)'])}</p><div class="tw"><table class="qd"></table></div></div>`;
@@ -101,6 +104,7 @@ export function buy(el,id,o={}){
   const sum=$('.sum',el),num=$('.stp input',el);
   const sel=()=>({v:S.v,size:S.size,qty:S.qty});
   function dyn(){ // parts that depend on the choice
+    const pf=$('[data-f=pl]',el);if(pf)pf.hidden=fOf(S.v)!==2;
     const pp=p(),v=pp.variants[S.v];
     const z=$('[data-f=size]>div',el);if(z)z.innerHTML=base.variants[S.v].sizes.map((s,j)=>op('size',j,esc(s[0]),eur(base.ht?ht(s[1]):s[1]),j===S.size)).join('');
     const q=$('[data-f=qty]>div',el);if(q){const L=cards?G[1].lots:pp.lots;q.innerHTML=L.map((l,j)=>{const c=cards?G.find(a=>a.lots.some(m=>m[0]===l[0])&&(a===G[g]))||G[1]:pp,k=c.lots.findIndex(m=>m[0]===l[0]),x=k<0?null:c.variants[S.v].prices[k];return x==null?'':op('qty',l[0],int(l[0]),cards?'':eur(base.ht?ht(x):x),l[0]===S.qty)}).join('')}
@@ -120,13 +124,13 @@ export function buy(el,id,o={}){
     if(o.on)o.on({...S,g});
   }
   const label=()=>{const pp=p(),a=[];if(vs.length>1)a.push(vn(base,S.v));if(base.axes)a.push(base.variants[S.v].sizes[S.size][0]);const r=priceOf(pp,sel());a.push(pp.type==='lot'?r.lotLabel:S.qty+' '+(pp.unitLabel||'pièce'+(S.qty>1?'s':'')));return a.join(', ')};
-  el.onchange=e=>{const k=e.target.dataset.k,v=+e.target.value;if(!k)return;if(k==='file')file=!!v;else if(k==='fm'||k==='fc'){const f=k==='fm'?v:S.v>>1,c=k==='fc'?v:S.v&1;S.v=f*2+c;const pr=vs[S.v].prices,j=base.lots.findIndex(l=>l[0]===S.qty);if(pr[j]==null)S.qty=base.lots[pr.findIndex(x=>x!=null)][0]}else if(k==='g'){g=v}else{S[k]=v;if(k==='qty'&&cards&&!p().lots.some(l=>l[0]===v))g=1}upd(['file','size'].includes(k))};
+  el.onchange=e=>{const k=e.target.dataset.k,v=+e.target.value;if(!k)return;if(k==='file')file=!!v;else if(k==='fm'||k==='fc'||k==='pl'){const f=k==='fm'?v:fOf(S.v),c=k==='fc'?v:S.v&1,q=k==='pl'?v:k==='fm'?0:pOf(S.v);S.v=vOf(f,c,q);if(k==='fm')$('[data-k=pl][value="0"]',el).checked=true;const pr=vs[S.v].prices,j=base.lots.findIndex(l=>l[0]===S.qty);if(pr[j]==null)S.qty=base.lots[pr.findIndex(x=>x!=null)][0]}else if(k==='g'){g=v}else{S[k]=v;if(k==='qty'&&cards&&!p().lots.some(l=>l[0]===v))g=1}upd(['file','size'].includes(k))};
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;if(D.c){const[a,q]=D.c.split(',').map(Number);g=a;S.qty=q;upd()}else if(D.t){S.qty=+D.t;num.value=S.qty;upd(1)}else if(D.d){S.qty=Math.max(1,(S.qty||0)+ +D.d);num.value=S.qty;upd(1)}
     else if('q'in D)X.quote(nm(base)+' : '+label());
     else if('add'in D){const pn=$('[data-pn]',el),pm=$('[data-pm]',el),pp=p();cart.add({id:pp.id,...sel()},label(),pn?pn.value:'',pm?pm.value:'');if(pn){pn.value='';pm.value=''}}};
   if(num)num.oninput=()=>{S.qty=Math.max(0,Math.min(100000,parseInt(num.value,10)||0));upd(1)};
   upd();
-  return{set(v){S.v=v;const r=$(`[data-k=v][value="${v}"]`,el);if(r)r.checked=true;if(fly){$(`[data-k=fm][value="${v>>1}"]`,el).checked=true;$(`[data-k=fc][value="${v&1}"]`,el).checked=true;const pr=vs[v].prices,j=base.lots.findIndex(l=>l[0]===S.qty);if(pr[j]==null)S.qty=base.lots[pr.findIndex(x=>x!=null)][0]}upd()},get:()=>({...S,g})}
+  return{set(v){S.v=v;const r=$(`[data-k=v][value="${v}"]`,el);if(r)r.checked=true;if(fly){$(`[data-k=fm][value="${fOf(v)}"]`,el).checked=true;$(`[data-k=fc][value="${v&1}"]`,el).checked=true;$(`[data-k=pl][value="${pOf(v)}"]`,el).checked=true;const pr=vs[v].prices,j=base.lots.findIndex(l=>l[0]===S.qty);if(pr[j]==null)S.qty=base.lots[pr.findIndex(x=>x!=null)][0]}upd()},get:()=>({...S,g})}
 }
 
 /* ---------- cart, kept on the client's phone ---------- */
@@ -179,7 +183,7 @@ export const all={html:()=>`<section class="shop"><h1>${t(['The shop','La boutiq
   bind(){const q=$('#fq'),r=$('#fr'),h=r.innerHTML;q.oninput=()=>{const f=find(q.value);r.innerHTML=q.value.trim().length<2?h:f.length?`<div class="pgrid">${f.map(card).join('')}</div>`:`<p>${t(['Nothing found. Ask us, we also make custom products.','Aucun résultat. Demandez-nous, nous faisons aussi du sur-mesure.'])}</p>`}}};
 const nz=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 export const find=(q,n=60)=>{const w=nz(q.trim()).split(/\s+/).filter(Boolean);return w.length?P.filter(p=>{if(p.avec)return false;const h=nz([p.name,p.desc,nm(p),cat(p.cat).name,...(p.variants||[]).map(v=>v.name)].join(' '));return w.every(x=>h.includes(x.replace(/s$/,'')))}).sort((a,b)=>score(b)-score(a)).slice(0,n):[];function score(p){const x=nz(nm(p));return(x.startsWith(w[0].replace(/s$/,''))?2:0)+(w.every(y=>x.includes(y.replace(/s$/,'')))?1:0)-(p.cat.startsWith('packs')?.5:0)}};
-export const category=id=>cat(id)?{title:cn(id),html:()=>`<section class="shop">${chips(id)}<h1>${esc(cn(id))}</h1>${en()?'':`<p class="ds">${esc(cat(id).desc)}</p>`}<div class="pgrid">${list(id).map(card).join('')}</div></section>`,bind(){const a=$('.chips [aria-current]');if(a)a.parentNode.scrollLeft=a.offsetLeft-24}}:null;
+export const category=id=>cat(id)?{title:cn(id),html:()=>`<section class="shop">${chips(id)}<h1>${esc(cn(id))}</h1>${en()?'':`<p class="ds">${esc(cat(id).desc)}</p>`}${id==='enseignes'?`<div class="signs"><p>${SIGN()}</p><div><a class="btn go" href="tel:+${WA}">${PHONE}${TEL}</a><a class="btn" href="mailto:${MAIL}?subject=${encodeURIComponent('Enseigne')}">${AT}${MAIL}</a></div></div>`:''}<div class="pgrid">${list(id).map(card).join('')}</div></section>`,bind(){const a=$('.chips [aria-current]');if(a)a.parentNode.scrollLeft=a.offsetLeft-24}}:null;
 export const product=id=>{const p=get(get(id)?.avec||id);if(!p)return null;const near=list(p.cat).filter(x=>x!==p).slice(0,4);return{title:nm(p),html:()=>`<section class="shop">${chips(p.cat)}<div class="pp"><div class="ph"><img src="${esc(p.img)}" alt="${esc(nm(p))}" width="960" height="720"><ul class="fa"><li>${t(['You approve a preview before we print.','Vous validez un aperçu avant l’impression.'])}</li><li>${t(['Free pick-up at 6 rue Pache, Paris 11e, or courier in Île-de-France.','Retrait gratuit au 6 rue Pache, Paris 11e, ou coursier en Île-de-France.'])}</li><li>${t(['After the payment, send your file by WhatsApp or e-mail.','Après le paiement, envoyez votre fichier par WhatsApp ou e-mail.'])}</li></ul></div><div><h1>${esc(nm(p))}</h1><p class="ds">${esc(ds(p))}</p><div class="buy" id="buy"></div>${p.note&&!en()?`<p class="nt">${esc(p.note)}</p>`:''}${p.was?`<p class="nt">${t(['Bought separately:','Prix séparément :'])} <s>${eur(p.ht?ht(p.was):p.was)} ${p.ht?'HT':'TTC'}</s></p>`:''}</div></div>${near.length?`<h2>${t(['In the same category','Dans la même catégorie'])}</h2><div class="pgrid">${near.map(card).join('')}</div>`:''}</section>`,bind(){buy($('#buy'),p.id);const a=$('.chips [aria-current]');if(a)a.parentNode.scrollLeft=a.offsetLeft-24}}};
 
 /* ---------- home, after the opening film ---------- */
@@ -199,5 +203,5 @@ export const home=perso=>`${perso}
 export function bindHome(){
   const now=$('.day .now');if(now){const h=window.PW_heure().h;now.style.left=Math.max(0,Math.min(100,(h-9)/11*100))+'%';$('b',now).textContent=`${t(['now','maintenant'])} ${Math.floor(h)}\u00a0h\u00a0${String(Math.round(h%1*60)%60).padStart(2,'0')}`;now.classList.toggle('late',h>=14.5);now.hidden=h<8||h>=20.5}
   const rail=$('.rail');$$('.gifts [data-s]').forEach(b=>b.onclick=()=>rail.scrollBy({left:b.dataset.s*rail.clientWidth*.8,behavior:'smooth'}));
-  $$('[data-b]').forEach(el=>{const sec=el.closest('section'),bs=$$('[data-v]',sec),id=el.dataset.b,c=buy(el,id,{compact:1,qty:id==='flyers'?100:500,on:s=>bs.forEach(b=>b.setAttribute('aria-pressed',id==='flyers'?+b.dataset.v===(s.v&~1):+b.dataset.v===s.v))});bs.forEach(b=>b.onclick=()=>c.set(+b.dataset.v+(id==='flyers'?c.get().v&1:0)))});
+  $$('[data-b]').forEach(el=>{const sec=el.closest('section'),bs=$$('[data-v]',sec),id=el.dataset.b,c=buy(el,id,{compact:1,qty:id==='flyers'?100:500,on:s=>bs.forEach(b=>b.setAttribute('aria-pressed',id==='flyers'?+b.dataset.v===fOf(s.v)*2:+b.dataset.v===s.v))});bs.forEach(b=>b.onclick=()=>c.set(+b.dataset.v+(id==='flyers'?c.get().v&1:0)))});
 }
