@@ -155,8 +155,9 @@ function viewHome(){
   const sq=document.getElementById('sq'),res=document.getElementById('res');
   const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   sq.oninput=()=>{const t=norm(sq.value.trim());if(t.length<2){res.innerHTML='';return;}
-    const f=P.filter(p=>norm(p.name+' '+p.desc+' '+(p.variants||[]).map(v=>v.name).join(' ')).includes(t)).slice(0,24);
+    const f=P.filter(p=>norm(p.name+' '+p.desc+' '+(p.variants||[]).map(v=>v.name).join(' ')).includes(t)).slice(0,60);
     res.innerHTML=f.length?`<div class="pgrid" style="margin-bottom:28px">${f.map(card).join('')}</div>`:'<p class="empty">Aucun produit trouvé. <a href="devis.html">Demandez un devis</a>, nous faisons aussi du sur-mesure.</p>';};
+  if(q.get('q')){sq.value=q.get('q');sq.oninput();}
 }
 function viewCat(id){
   const c=cat(id);if(!c)return viewHome();
