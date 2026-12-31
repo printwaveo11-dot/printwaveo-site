@@ -137,8 +137,8 @@ add({cat:'depliants',id:'brochures',name:'Brochures A5 agrafées',desc:'Petit li
  tiers:[[10,'10 à 24'],[25,'25 à 49'],[50,'50 à 99'],[100,'100 et plus']],
  variants:[{name:'8 pages',prices:[4.80,3.36,2.40,1.92]},{name:'16 pages',prices:[7.20,4.80,3.60,3.00]},{name:'24 pages',prices:[9.00,6.00,4.80,3.96]},{name:'32 pages',prices:[10.80,7.80,6.00,4.80]}]});
 add({cat:'depliants',id:'packaging',name:'Packaging avec logo',desc:'Le lot.',type:'unit',unitLabel:'lots',
- variants:[{name:'100 étiquettes volantes (papier 350 g, perforées)',price:36},{name:'50 sacs papier avec logo (format moyen)',price:60},
-           {name:'25 boîtes kraft avec logo couleur',price:66},{name:'100 fourreaux ou bandeaux (savons, bougies, coffrets)',price:44.40}],
+ variants:[{name:'100 étiquettes volantes (papier 350 g, perforées)',price:36},{name:'50 sacs kraft avec logo (22 x 10 x 30 cm)',price:60},
+           {name:'25 boîtes kraft avec logo couleur (20 x 14 x 7,5 cm)',price:66},{name:'100 fourreaux ou bandeaux (savons, bougies, coffrets)',price:44.40}],
  note:'Maquette en plus : dépliant 72,00 €, invitation ou étiquette 30,00 €, brochure 12,00 € la page.'});
 
 // ---------- Stickers et vitrines
@@ -238,7 +238,7 @@ fixed('objets-uv','carte-uv-photo','Carte photo – impression UV','Carte rigide
 // ---------- Laser : quantités et matières
 const lz=(id,n,d,pr,img)=>tierP('laser',id,n,d,T5,pr,{min_total:6,img});
 lz('porte-cles-bois','Porte-clés bois','Prénom, logo ou QR code.',[4.80,2.40,1.80,1.44,1.08],'img/porte-cles.webp');
-lz('porte-cles-cuir','Porte-clés cuir','Prénom ou initiales.',[7.20,4.80,3.60,3.00,2.40]);
+lz('porte-cles-cuir','Porte-clés cousu','Prénom ou initiales.',[7.20,4.80,3.60,3.00,2.40]);
 lz('dessous-verre','Dessous de verre','Bois ou liège.',[3.60,2.40,1.80,1.44,1.20]);
 lz('stylo-bambou','Stylo en bambou','Prénom ou logo.',[3.00,1.56,1.20,0.96,0.84],'img/p-stylos.webp');
 lz('magnet-bois','Magnet en bois','Logo ou dessin.',[3.00,1.80,1.20,0.96,0.72]);
@@ -308,8 +308,8 @@ fmt:{id:'fmt',n:['Format','Size'],v:[['85 x 55 mm','85 x 55 mm'],['90 x 55 mm','
 pel:w=>({id:'pel',n:['Pelliculage','Lamination'],on:w,v:[['Mat','Matt'],['Brillant','Gloss']]}),
 pap:w=>({id:'pap',n:['Papier','Paper'],on:w,v:[['Brillant','Gloss'],['Mat','Matt']]}),
 coin:{id:'coin',n:['Coins','Corners'],v:[['Carrés','Square'],['4 coins ronds','4 round corners',{r:'CV-04',lot:1}]]},
-lam:{id:'lam',n:['Finition','Finish'],v:[['Sans plastification','Not laminated'],['Plastifiée','Laminated',{r:'FL-10',v:1}]]}};
-const OPT={'cartes-de-visite':[OP.fmt,OP.pap([0,1]),OP.pel([2,3]),OP.coin],'cartes-12j':[OP.fmt,OP.pap([0]),OP.pel([1])],flyers:[OP.pap()],/* affiches:[OP.lam] : à remettre quand la grande plastifieuse est là */
+lam:{id:'lam',n:['Finition','Finish'],v:[['Sans plastification','Not laminated'],['Plastifiée, prête en 1 semaine','Laminated, ready in 1 week',{r:'FL-10',v:1}]]}};
+const OPT={'cartes-de-visite':[OP.fmt,OP.pap([0,1]),OP.pel([2,3]),OP.coin],'cartes-12j':[OP.fmt,OP.pap([0]),OP.pel([1])],flyers:[OP.pap()],affiches:[OP.lam],
 'carte-metal':[{id:'col',n:['Couleur de la carte','Card colour'],v:[['Noir brillant','Glossy black'],['Noir mat','Matt black'],['Rouge','Red'],['Or foncé','Dark gold'],['Bleu','Blue']]}],
 't-shirt':[{id:'col',n:['Couleur du T-shirt','T-shirt colour'],v:[['Blanc','White'],['Noir','Black'],['Bleu marine','Navy'],['Beige','Beige'],['Vert','Green']]}],
 'planche-decouper':[{id:'fo',n:['Forme','Shape'],v:[['Rectangulaire','Rectangular'],['Ronde','Round']]}],

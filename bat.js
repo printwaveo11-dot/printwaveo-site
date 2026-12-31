@@ -1,6 +1,6 @@
 // PrintWaveo – le client dépose son fichier (ou écrit son texte), voit le résultat sur le produit, puis valide le BAT.
-import {draw} from './apercu.js';
-import {spec,F,Q} from './fiches.js';
+import {draw} from './apercu.js?v=2';
+import {spec,F,Q} from './fiches.js?v=2';
 export const FILES='https://fichiers.printwaveo.workers.dev';
 const MAX=20e6,OK=/\.(pdf|png|jpe?g|webp)$/i,ALSO=/\.(ai|eps|psd|svg|tiff?|heic|dxf)$/i;
 const $=(s,e)=>e.querySelector(s),$$=(s,e)=>[...e.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

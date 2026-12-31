@@ -11,7 +11,7 @@ https://www.printwaveo.fr
 - `serveur-fichiers/worker.js` : serveur Cloudflare « fichiers » (espace KV `printwaveo-fichiers`, 1 Go gratuit, effacement après 90 jours). Le lien du BAT est dans le paiement Stripe (`bat_1`, `bat_2`…).
 - Options payantes (coins ronds, stylo, plexi transparent, affiche au m²) : prix dans la liste (CV-04, LA-31, UV-19, FL-09, FL-10), reliés dans `catalogue-data.js` (`opt`).
 - Serveur de paiement : `serveur-paiement/build.py` refait `produits.json` (lu sur le site) et `dist.js` (à réinstaller seulement si les règles de calcul changent).
-- Plastification des affiches : prête mais cachée (`OP.lam` dans `catalogue-data.js`). Puzzle prénom et Pack chambre : cachés en attendant le marquage CE (`CE` dans `catalogue-data.js`).
+- Plastification des affiches (`OP.lam` dans `catalogue-data.js`) : faite à l’extérieur, délai 1 semaine. Puzzle prénom et Pack chambre : cachés en attendant le marquage CE (`CE` dans `catalogue-data.js`).
 
 ## Prix : une seule liste, dans l'application
 

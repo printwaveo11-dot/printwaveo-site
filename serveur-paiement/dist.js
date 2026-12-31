@@ -4,7 +4,7 @@ function tierIndex(tiers,qty){let k=-1;tiers.forEach((t,i)=>{if(qty>=t[0])k=i;})
 const r99=v=>{const b=Math.floor(v+1e-6),x=v-b;return Math.round((x<=.01?b-.01:b+(x<=.49+1e-6?.49:.99))*100)/100};
 const optOn=(o,s)=>!o.on||o.on.includes(s.v);
 // options payantes : s.x={id de l'option:numéro du choix}
-function extraOf(p,s,lot,m){let e=0;(p.opt||[]).forEach(o=>{if(!optOn(o,s))return;const c=(o.v[s.x&&s.x[o.id]||0]||[])[2];if(c==null)return;e+=typeof c==='number'?c*s.qty:c.lot?c.lot[lot]||0:m?r99(c.v[c.v.length-1]*m)*s.qty:(c.v[s.v]||0)*s.qty});return e}
+function extraOf(p,s,lot,m){let e=0;(p.opt||[]).forEach(o=>{if(!optOn(o,s))return;const c=(o.v[s.x&&s.x[o.id]||0]||[])[2];if(c==null)return;e+=typeof c==='number'?c*s.qty:c.lot?c.lot[lot]||0:m?Math.ceil(c.v[c.v.length-1]*m-1e-6)*s.qty:(c.v[s.v]||0)*s.qty});return e}
 function priceOf(p,s){ // s={v,size,qty,x,w,h}
   const vm=p.variants&&p.variants[s.v];
   if(vm&&vm.m2){ // affiche à la taille du client : prix au m², petites tailles un peu plus chères au m²
@@ -75,10 +75,10 @@ g.PW_poids=function(p,s,lotQty){
   switch(id){
     case 'roll-up':w=q*({85:3000,100:3600,120:4500,150:6000,200:8000}[parseInt(o,10)]||3000);break;
     case 'flyers':w=q*fmt(o)*135;break;
-    case 'affiches':w=q*(v.m2?(s.w||0)*(s.h||0)/1e4:fmt(o))*170+150;break;
+    case 'affiches':w=q*(v.m2?(s.w||0)*(s.h||0)/1e4:fmt(o))*(s.x&&s.x.lam?340:170)+150;break;
     case 'menus':w=q*fmt(o.split(/[ ,]/)[0])*350*1.1;break;
     case 'brochures':w=q*(parseInt(o,10)/4)*A4*135;break;
-    case 'packaging':w=/^50 sacs|^25 bo/.test(o)?2500:/^100 étiquettes/.test(o)?300:600;break;
+    case 'packaging':w=/^100 sacs/.test(o)?4000:/^50 sacs|^25 bo/.test(o)?2500:/^100 étiquettes/.test(o)?300:600;break;
     case 'stickers':w=q*Math.pow(parseInt(o,10)/100,2)*250;break;
     case 'grand-sticker':w=cm2(o)*250;break;
     case 'bache':case 'fond-photo':w=cm2(o)*500;break;
@@ -132,6 +132,7 @@ g.PW_delai=(p,s)=>{
   if(id==='flyers'){const v=s&&s.v||0;return{k:v>9?'24':q>=1000||(v>3&&q>=500)?'7':'24'}}
   if(c==='administratif'||id==='pose-vitrine'||id==='creation-menu')return{k:'rdv'};
   if(c==='enseignes')return{k:'plus',why:'enseigne'};
+  if(id==='affiches'&&s&&s.x&&s.x.lam)return{k:'7'};   // plastification faite à l'extérieur
   if(id==='brochures')return{k:'plus',why:'livre'};
   if(id==='pack-salon-100'||id==='pack-goodies-50')return{k:'plus',why:'quantite'};
   const m=MAX[id]||CAT[c];if(m&&q>m)return{k:'plus',why:c==='textile'?'textile':id==='roll-up'?'rollup':'quantite'};

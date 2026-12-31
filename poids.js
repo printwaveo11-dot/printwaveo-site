@@ -32,10 +32,10 @@ g.PW_poids=function(p,s,lotQty){
   switch(id){
     case 'roll-up':w=q*({85:3000,100:3600,120:4500,150:6000,200:8000}[parseInt(o,10)]||3000);break;
     case 'flyers':w=q*fmt(o)*135;break;
-    case 'affiches':w=q*(v.m2?(s.w||0)*(s.h||0)/1e4:fmt(o))*170+150;break;
+    case 'affiches':w=q*(v.m2?(s.w||0)*(s.h||0)/1e4:fmt(o))*(s.x&&s.x.lam?340:170)+150;break;
     case 'menus':w=q*fmt(o.split(/[ ,]/)[0])*350*1.1;break;
     case 'brochures':w=q*(parseInt(o,10)/4)*A4*135;break;
-    case 'packaging':w=/^50 sacs|^25 bo/.test(o)?2500:/^100 étiquettes/.test(o)?300:600;break;
+    case 'packaging':w=/^100 sacs/.test(o)?4000:/^50 sacs|^25 bo/.test(o)?2500:/^100 étiquettes/.test(o)?300:600;break;
     case 'stickers':w=q*Math.pow(parseInt(o,10)/100,2)*250;break;
     case 'grand-sticker':w=cm2(o)*250;break;
     case 'bache':case 'fond-photo':w=cm2(o)*500;break;

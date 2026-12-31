@@ -1,5 +1,5 @@
 // The shop: products, options, prices, delays, file and proof, cart and payment.
-import {mount} from './bat.js?v=1';import {F,ZN} from './fiches.js?v=1';
+import {mount} from './bat.js?v=2';import {F,ZN} from './fiches.js?v=2';
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let X={t:v=>v[1],lang:()=>'fr',quote(){}};const t=v=>X.t(v),en=()=>X.lang()==='en';
 export const P=window.PW_PRODUCTS,C=window.PW_CATS;export const get=id=>P.find(p=>p.id===id);
@@ -25,7 +25,7 @@ function tierIndex(tiers,qty){let k=-1;tiers.forEach((t,i)=>{if(qty>=t[0])k=i;})
 const r99=v=>{const b=Math.floor(v+1e-6),x=v-b;return Math.round((x<=.01?b-.01:b+(x<=.49+1e-6?.49:.99))*100)/100};
 const optOn=(o,s)=>!o.on||o.on.includes(s.v);
 // options payantes : s.x={id de l'option:numéro du choix}
-function extraOf(p,s,lot,m){let e=0;(p.opt||[]).forEach(o=>{if(!optOn(o,s))return;const c=(o.v[s.x&&s.x[o.id]||0]||[])[2];if(c==null)return;e+=typeof c==='number'?c*s.qty:c.lot?c.lot[lot]||0:m?r99(c.v[c.v.length-1]*m)*s.qty:(c.v[s.v]||0)*s.qty});return e}
+function extraOf(p,s,lot,m){let e=0;(p.opt||[]).forEach(o=>{if(!optOn(o,s))return;const c=(o.v[s.x&&s.x[o.id]||0]||[])[2];if(c==null)return;e+=typeof c==='number'?c*s.qty:c.lot?c.lot[lot]||0:m?Math.ceil(c.v[c.v.length-1]*m-1e-6)*s.qty:(c.v[s.v]||0)*s.qty});return e}
 function priceOf(p,s){ // s={v,size,qty,x,w,h}
   const vm=p.variants&&p.variants[s.v];
   if(vm&&vm.m2){ // affiche à la taille du client : prix au m², petites tailles un peu plus chères au m²
