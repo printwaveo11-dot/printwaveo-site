@@ -2,7 +2,7 @@
 // Mêmes poids que dans Shopify. Utilisé par le site (panier) et par le serveur de paiement.
 (function(g){
 const T={ // poids d'une pièce (produit seul)
-'cartes-de-visite':1.6,'cartes-5j':1.6,'cartes-12j':1.6,'carte-metal':16,'carte-nfc':10,'depliant-3-volets':11,'invitations':2.2,
+'cartes-de-visite':1.6,'cartes-12j':1.6,'carte-metal':16,'carte-nfc':10,'depliant-3-volets':11,'invitations':2.2,
 't-shirt':200,'t-shirt-epais':280,'polo':250,'sweat':500,'hoodie':650,'tote-bag':120,'casquette':100,'gilet-securite':150,'tablier':200,
 'stylo-uv':12,'coque-telephone':30,'porte-cles-bois':12,'porte-cles-cuir':15,'dessous-verre':30,'stylo-bambou':15,'magnet-bois':15,'marque-place':10,
 'planche-uvdtf':10,'plaque-avis-google':120,'roll-up':3000,'vinyle-m2':250};
@@ -13,9 +13,9 @@ const E={ // poids fixe d'une commande (emballage compris)
 'visuel-rollup':650,'kakemono':1150,'stop-trottoir':6150,'body-bebe':230,'coussin-photo':550,'tampon-auto':230,'tampon-bois':210,'plaque-boite-lettres':170,
 'plaque-porte':210,'entretoises':190,'plaque-nfc-logo':300};
 const S={ // objets personnalisés : poids d'une pièce, emballage compris (comme dans Shopify)
-'mug-photo':450,'mug-magique':450,'gourde-inox':350,'puzzle-photo':250,'carte-lumineuse':300,'bloc-plexi':400,'carte-uv-photo':30,'photo-bois':500,
+'mug-photo':450,'mug-magique':450,'gourde-inox':350,'puzzle-photo':250,'carte-lumineuse':300,'bloc-plexi':400,'carte-uv-photo':200,'photo-bois':500,
 'porte-cles-plexi':30,'magnet':30,'marque-page':20,'briquet-decapsuleur':60,'etiquettes-sac':40,'attrape-soleil':100,'trophee-plexi':600,'balles-golf':150,
-'lampe-led-prenom':400,'prenom-bois':150,'puzzle-prenom':400,'planche-decouper':800,'verre-whisky':350,'ardoise':600,'gourde-laquee':350,'carnet-cuir':250,
+'lampe-led-prenom':400,'prenom-bois':150,'puzzle-prenom':400,'planche-decouper':800,'verre-whisky':350,'carafe-whisky':1400,'trophee-cristal':1200,'ardoise':600,'gourde-laquee':350,'carnet-cuir':250,
 'portefeuille':150,'boite-bijoux':500,'caisse-vin':700,'miroir':500,'horloge':800,'plan-ville':700,'decor-gateau':50,'livre-or':900};
 const ZERO=new Set(['creation-menu','pose-vitrine','votre-vetement','votre-objet-uv','gravure-votre-objet','decoupe-facon']);
 const A4=0.06237,F={A0:1,A1:.4997,A2:.2495,A3:.1247,A4:A4,A5:A4/2,A6:A4/4};
@@ -32,7 +32,7 @@ g.PW_poids=function(p,s,lotQty){
   switch(id){
     case 'roll-up':w=q*({85:3000,100:3600,120:4500,150:6000,200:8000}[parseInt(o,10)]||3000);break;
     case 'flyers':w=q*fmt(o)*135;break;
-    case 'affiches':w=q*fmt(o)*170+150;break;
+    case 'affiches':w=q*(v.m2?(s.w||0)*(s.h||0)/1e4:fmt(o))*170+150;break;
     case 'menus':w=q*fmt(o.split(/[ ,]/)[0])*350*1.1;break;
     case 'brochures':w=q*(parseInt(o,10)/4)*A4*135;break;
     case 'packaging':w=/^50 sacs|^25 bo/.test(o)?2500:/^100 étiquettes/.test(o)?300:600;break;
@@ -54,11 +54,13 @@ g.PW_poids=function(p,s,lotQty){
 g.PW_LIVRAISON={free:50,colissimo:[[500,7.9],[1000,9.9],[2000,11.9],[5000,17.9]],
   zones:[{id:'paris',nom:'Paris',prix:[[500,6.99],[2000,9.99],[5000,14.99],[1e9,19.99]],free:150},{id:'idf',nom:'Île-de-France, hors Paris',prix:50}]};
 g.PW_colissimo=w=>{const r=g.PW_LIVRAISON.colissimo.find(x=>w<=x[0]);return r?r[1]:null};
-// cartes de visite en 5 ou 12 jours : livraison comprise
-g.PW_comprise=id=>id==='cartes-5j'||id==='cartes-12j';
+// cartes de visite en 12 jours : livraison comprise. Express 24 h (Chronopost) : livraison normale + 9,99 €
+const EXPRESS=9.99;
+g.PW_comprise=id=>id==='cartes-12j';
 // frais pour tout le panier. L : [{id,g,n,total}] (total en euros). null = trop lourd pour la poste
 g.PW_port=(mode,L)=>{
   const V=g.PW_LIVRAISON,sub=L.reduce((s,l)=>s+l.total,0),rest=L.filter(l=>!g.PW_comprise(l.id)),w=rest.reduce((s,l)=>s+l.g*l.n,0);
   if(mode==='l'){if(!rest.length)return 0;if(w>5000)return null;return sub>=V.free?0:g.PW_colissimo(w)}
+  if(mode==='x'){if(!rest.length||w>5000||w>2000&&sub<V.free&&!g.PW_colissimo(w))return null;return Math.round(((sub>=V.free?0:g.PW_colissimo(w))+EXPRESS)*100)/100}
   const z=V.zones.find(z=>z.id===mode);return z?(z.free&&sub>=z.free?0:z.prix.find?z.prix.find(x=>w<=x[0])[1]:z.prix):0};
 })(typeof window!=='undefined'?window:globalThis);

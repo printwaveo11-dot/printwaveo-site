@@ -184,15 +184,19 @@ export async function atelier(root,tick0){stop();const $=s=>root.querySelector(s
   /* page layers */
   const h0=1-S(.018,.055,p);show(txt,h0);show(veil,h0);txt.style.transform=`translateY(${-(1-h0)*40}px)`;show(strip,h0);strip.style.transform=`translateY(${(1-h0)*60}px)`;for(const e of[txt,strip])e.style.pointerEvents=h0>.5?'auto':'none';show(gl,p<.4?1-S(.10,.20,p):S(.90,.97,p)*.42);show(hint,1-S(.01,.04,p));show(pick,1-S(.012,.045,p));pick.style.pointerEvents=p<.03?'auto':'none';
   show(c1,Math.min(S(.395,.425,p),1-S(.465,.485,p)));c1.style.transform=`translateY(${(1-S(.395,.425,p))*30}px)`;[[.515,.535,.632,.65],[.678,.698,.782,.80],[.812,.83,.903,.918]].forEach((q,i)=>{const o=Math.min(S(q[0],q[1],p),1-S(q[2],q[3],p));show(cs[i],o);cs[i].style.transform=`translateY(${(1-S(q[0],q[1],p))*34}px)`});
-  const eo=S(.952,.982,p);show(end,eo);end.style.transform=`translateY(${(1-eo)*26}px)`;show(skip,Math.min(S(.04,.06,p),1-S(.94,.955,p)));document.body.classList.toggle('dive',p>.028&&p<.955&&film.getBoundingClientRect().bottom>HT*.9);
+  const eo=S(.952,.982,p);show(end,eo);end.style.transform=`translateY(${(1-eo)*26}px)`;show(skip,1);
   R.render(scene,cam)}
 
  /* scroll and clock */
- uv1.pk=still?1:0;let cur=still?1:0,last=0,busy=false,seen=true;const goal=()=>{if(still)return 0;const r=film.getBoundingClientRect();return cl(-r.top/(r.height-HT))};
- function tick(q){busy=false;if(me.dead||!seen||document.hidden)return;const dt=Math.min(.05,(q-last)/1000||.016);last=q;if(dt<.05&&cut<1){slow=slow*.94+dt*.06;if(slow>.029){cut+=.5;slow=0;size()}}const g=goal();cur+=(g-cur)*(1-Math.exp(-dt*7));if(Math.abs(g-cur)<.00004)cur=g;
-  if(cur<.10&&!still){if(pr<1){pr=Math.min(1,pr+dt/PRINT);uv1.pk=0;if(pr>=1)t0=0}else{t0+=dt;uv1.pk=S(0,1.1,t0);if(t0>HOLD&&cur<.012)paint((model+1)%3)}if(cur>.055&&pr<1){pr=1;t0=0}}else if(!still){pr=1;t0=t0||0}
-  if(drag===null){spin+=vel;vel*=Math.exp(-dt*3.5);if(Math.abs(vel)<.0002)vel=0}draw(cur,q/1000);if(!still)if(cur<.2||cur>.5||g!==cur||vel)wake();else;else if(vel)wake()}
+ uv1.pk=still?1:0;let cur=still?1:0,last=0,busy=false,seen=true;
+ // the film plays by itself once, like a short video, then comes back to the laptop. Button: pause, play, play again
+ const DUR=25,END=6,FR=document.documentElement.lang!=='en';let au=0,mode=still?'off':'play',wait=0;const pb=$('[data-play]'),say=()=>{if(pb){pb.textContent=mode==='play'?(FR?'Pause':'Pause'):mode==='pause'?(FR?'Lire':'Play'):(FR?'Revoir l’animation':'Play again');pb.hidden=still}};say();
+ if(pb)pb.onclick=()=>{if(mode==='play')mode='pause';else if(mode==='pause')mode='play';else{mode='play';au=cur=0;wait=0;t0=t0||0;if(pr>=1)t0=9}say();wake()};
+ const goal=()=>still?0:au;const back=()=>{cv.style.transition='opacity .6s';cv.style.opacity=0;mode='off';say();setTimeout(()=>{if(me.dead)return;au=cur=0;wait=0;paint((model+1)%3);cv.style.opacity=1;wake()},620)};
+ function tick(q){busy=false;if(me.dead||!seen||document.hidden)return;const dt=Math.min(.05,(q-last)/1000||.016);last=q;if(dt<.05&&cut<1){slow=slow*.94+dt*.06;if(slow>.029){cut+=.5;slow=0;size()}}if(mode==='play'&&!still){if(au<=0){if(pr>=1&&t0!==null&&t0>1.6)au=.0001}else if(au<1)au=Math.min(1,au+dt/DUR*(au<A?1.25:1));else if((wait+=dt)>END)back()}const g=goal();cur+=(g-cur)*(1-Math.exp(-dt*7));if(Math.abs(g-cur)<.00004)cur=g;
+  if(cur<.10&&!still){if(pr<1){pr=Math.min(1,pr+dt/PRINT);uv1.pk=0;if(pr>=1)t0=0}else{t0+=dt;uv1.pk=S(0,1.1,t0);if(t0>HOLD&&cur<.012&&mode==='off')paint((model+1)%3)}if(cur>.055&&pr<1){pr=1;t0=0}}else if(!still){pr=1;t0=t0||0}
+  if(drag===null){spin+=vel;vel*=Math.exp(-dt*3.5);if(Math.abs(vel)<.0002)vel=0}draw(cur,q/1000);if(!still)if(mode!=='pause'||vel)wake();else;else if(vel)wake()}
  function wake(){if(!busy&&!me.dead&&!window.__hand){busy=true;requestAnimationFrame(tick)}}
- addEventListener('scroll',wake,{passive:true});document.addEventListener('visibilitychange',wake);const io=new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(!seen)document.body.classList.remove('dive');wake()});io.observe(film);
- me.stop=()=>{me.dead=true;ro.disconnect();io.disconnect();removeEventListener('scroll',wake);document.removeEventListener('visibilitychange',wake);document.body.classList.remove('dive');R.shadowMap.enabled=false;scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.isInstancedMesh)o.dispose();for(const m of[].concat(o.material||[]))m.dispose()});key1.shadow.map&&key1.shadow.map.dispose();cv.remove()};
+ document.addEventListener('visibilitychange',wake);const io=new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(!seen)document.body.classList.remove('dive');wake()});io.observe(film);
+ me.stop=()=>{me.dead=true;ro.disconnect();io.disconnect();document.removeEventListener('visibilitychange',wake);document.body.classList.remove('dive');R.shadowMap.enabled=false;scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.isInstancedMesh)o.dispose();for(const m of[].concat(o.material||[]))m.dispose()});key1.shadow.map&&key1.shadow.map.dispose();cv.remove()};
  window.__film={draw,paint,set(v){pr=v},id:'atelier',info:R.info};size();cur=goal();R.compile(scene,cam);if(still)pr=1;draw(cur,0);stage.classList.add('on');root.dataset.ready='atelier';wake()}

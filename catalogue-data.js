@@ -282,3 +282,41 @@ window.PW_PRODUCTS=P;
 // Photos des produits : une photo par produit, dans img/p/ (et une version légère dans img/p/s/).
 (function(){const L=' mug-photo mug-magique gourde-inox bloc-plexi puzzle-photo carte-lumineuse carte-uv-photo affiche-a3 affiches ardoise attrape-soleil bache balles-golf body-bebe boite-bijoux briquet-decapsuleur brochures caisse-vin caisson carnet-cuir carte-100-impressions carte-metal carte-nfc carte-test-metal cartes-de-visite casquette coque-telephone coupe-massicot courrier coussin-photo creation-menu cv cv-bilingue decor-gateau decoupe-facon demarches depliant-3-volets dessous-verre entretoises etiquettes-produit etiquettes-sac film-protection flyers fond-photo gilet-securite gourde-laquee grand-sticker gravure-votre-objet hoodie horaires-vitrine horloge impression invitations kakemono lampe-led-prenom lettres-relief livre-or magnet magnet-bois marque-page marque-place menus message-court miroir neon-100 neon-50 neon-80 numerisation pack-apero pack-bar pack-bureau pack-cabinet pack-chambre pack-commerce pack-connecte pack-cv pack-decouverte pack-equipe pack-goodies-50 pack-mariage pack-memoire pack-naissance pack-ouverture pack-photo pack-rentree pack-restaurant pack-salon-100 pack-table-mariage packaging panneau panneau-bienvenue panneau-enseigne photo-bois photocopie plan-ville planche-decouper planche-stickers-a4 planche-uvdtf plaque-avis-google plaque-boite-lettres plaque-laser plaque-nfc-logo plaque-porte plaque-pro plastification polo porte-cles-bois porte-cles-cuir porte-cles-plexi portefeuille pose-vitrine prenom-bois puzzle-prenom reliure-metal reliure-plastique roll-up sticker-uvdtf stickers stop-trottoir stylo-bambou stylo-uv sweat t-shirt t-shirt-epais tablier tampon-auto tampon-bois tote-bag traduction trophee-plexi verre-whisky vinyle-m2 visuel-rollup votre-objet-uv votre-vetement ';
 window.PW_PRODUCTS.forEach(p=>{if(L.includes(' '+p.id+' '))p.img='img/p/'+p.id+'.webp';});})();
+
+// ---------- 31 déc. 2026 : décisions de Kirush (options, nouveaux produits, dimensions)
+(function(){
+const P=window.PW_PRODUCTS,by=id=>P.find(p=>p.id===id),V={"cartes-de-visite":["Recto","Recto verso","Recto pelliculé","Recto verso pelliculé","Recto soft touch","Recto verso soft touch"],"cartes-12j":["Sans pelliculage, 1 ou 2 faces","Pelliculée, 1 ou 2 faces"],"t-shirt":["Une face, 10 x 10 cm","Deux faces, 10 x 10 cm + 10 x 10 cm","Une face, A4","Deux faces, A4 + 10 x 10 cm","Deux faces, A4 + A4","Une face, 30 x 40 cm","Deux faces, 30 x 40 cm + 10 x 10 cm","Deux faces, 30 x 40 cm + A4","Deux faces, 30 x 40 cm + 30 x 40 cm"],"votre-vetement":["Une face, 10 x 10 cm","Deux faces, 10 x 10 cm + 10 x 10 cm","Une face, A4","Deux faces, A4 + 10 x 10 cm","Deux faces, A4 + A4","Une face, 30 x 40 cm","Deux faces, 30 x 40 cm + 10 x 10 cm","Deux faces, 30 x 40 cm + A4","Deux faces, 30 x 40 cm + 30 x 40 cm"],"coque-telephone":["J’apporte ma coque","Coque fournie"],"lampe-led-prenom":["Plexi 3 mm","Plexi 5 mm"],"prenom-bois":["30 x 30 cm","40 x 40 cm","90 x 40 cm"],"carnet-cuir":["A6, 14 x 9 cm","A5, 21 x 14 cm"],"portefeuille":["Porte-cartes, 10 x 7 cm","Portefeuille, cuir véritable, 12 x 9 cm"],"tote-bag":["Une face, A4","Deux faces, A4"],"flyers":["A6 recto","A6 recto verso","A5 recto","A5 recto verso","A4 recto","A4 recto verso","A4 recto, 1 pli","A4 recto verso, 1 pli","A4 recto, 2 plis","A4 recto verso, 2 plis","A4 recto, 24 h","A4 recto verso, 24 h"],"affiches":["A2 (42 x 59,4 cm)","A1 (59,4 x 84,1 cm)","A0 (84,1 x 118,9 cm)","Sur mesure"]};
+const G4=[[1,'1'],[2,'2 à 9'],[10,'10 à 49'],[50,'50 et plus']],T6=[[1,'1'],[2,'2 à 9'],[10,'10 à 24'],[25,'25 à 49'],[50,'50 à 99'],[100,'100 et plus']];
+// un seul produit « cartes de visite » : 24 h, ou 12 jours à partir de 1 000
+P.splice(P.indexOf(by('cartes-5j')),1);
+const c=by('cartes-de-visite');c.desc='Papier 350 g, 85 x 55 mm ou 90 x 55 mm.';c.note='Papiers spéciaux, dorure et relief : sur devis. Carte de fidélité ou de remerciement : même prix.';
+Object.assign(by('cartes-12j'),{name:'Cartes de visite, 12 jours',desc:'Livraison comprise.',lots:[[1000,'1 000 cartes'],[2500,'2 500 cartes'],[5000,'5 000 cartes']]});
+const add=(after,o)=>P.splice(P.indexOf(by(after))+1,0,o),one=(cat,id,name,desc,x)=>Object.assign({cat,id,name,desc,type:'unit',variants:[{name:'',price:0}],img:'img/p/'+id+'.webp'},x);
+add('verre-whisky',one('gravure','carafe-whisky','Carafe à whisky gravée','Verre, avec bouchon. Prénom, date et décor.'));
+add('carafe-whisky',one('gravure','trophee-cristal','Trophée en cristal','Gravé au laser avec votre texte et votre logo.'));
+for(const id in V){const p=by(id);if(id==='votre-vetement'||id==='t-shirt'||id==='tote-bag'){p.type='tier';p.tiers=T6}else if(['coque-telephone','lampe-led-prenom','prenom-bois','carnet-cuir','portefeuille'].includes(id)){p.type='tier';p.tiers=G4}
+ p.variants=V[id].map(name=>({name,prices:(p.lots||p.tiers).map(()=>null)}))}
+by('affiches').variants[3].m2=true;by('affiches').desc='Impression couleur, taille standard ou sur mesure.';
+by('affiches').note='Affiche A3 : voir Photocopies et impressions. Plus large que 130 cm : sur devis.';
+by('flyers').note='Minimum : 100 flyers A6, 50 flyers A5, 20 flyers A4. À partir de 1 000 flyers : 1 semaine. Plus vite : appelez-nous. Papier plus épais ou pelliculé : sur devis. Pas de fichier ? Création : 30,00 € une face, 39,60 € deux faces (2 corrections comprises).';
+const NM={'carnet-cuir':['Carnet personnalisé, couverture PU','Prénom, logo ou décor gravé.'],'carte-uv-photo':['Photo sur plexi, impression UV','Votre photo sur une plaque de plexi.'],portefeuille:['Portefeuille ou porte-cartes','Initiales, prénom ou logo gravé.'],'votre-vetement':['Impression sur votre vêtement','Vous apportez votre vêtement.'],'coque-telephone':['Coque de téléphone','Impression en couleur UV.'],livre:0};
+for(const id in NM)if(NM[id]){by(id).name=NM[id][0];by(id).desc=NM[id][1]}
+P.forEach(p=>{if(p.min_total!=null&&p.id!=='decoupe-facon')delete p.min_total});
+/* options : [fr, en, supplément]. Supplément : nombre (par pièce) ou référence de la liste de prix (r). lot:1 = prix du lot, v:1 = colonne de l'option choisie */
+const OP={
+fmt:{id:'fmt',n:['Format','Size'],v:[['85 x 55 mm','85 x 55 mm'],['90 x 55 mm','90 x 55 mm']]},
+pel:w=>({id:'pel',n:['Pelliculage','Lamination'],on:w,v:[['Mat','Matt'],['Brillant','Gloss']]}),
+pap:w=>({id:'pap',n:['Papier','Paper'],on:w,v:[['Brillant','Gloss'],['Mat','Matt']]}),
+coin:{id:'coin',n:['Coins','Corners'],v:[['Carrés','Square'],['4 coins ronds','4 round corners',{r:'CV-04',lot:1}]]},
+lam:{id:'lam',n:['Finition','Finish'],v:[['Sans plastification','Not laminated'],['Plastifiée','Laminated',{r:'FL-10',v:1}]]}};
+const OPT={'cartes-de-visite':[OP.fmt,OP.pap([0,1]),OP.pel([2,3]),OP.coin],'cartes-12j':[OP.fmt,OP.pap([0]),OP.pel([1])],flyers:[OP.pap()],/* affiches:[OP.lam] : à remettre quand la grande plastifieuse est là */
+'carte-metal':[{id:'col',n:['Couleur de la carte','Card colour'],v:[['Noir brillant','Glossy black'],['Noir mat','Matt black'],['Rouge','Red'],['Or foncé','Dark gold'],['Bleu','Blue']]}],
+'t-shirt':[{id:'col',n:['Couleur du T-shirt','T-shirt colour'],v:[['Blanc','White'],['Noir','Black'],['Bleu marine','Navy'],['Beige','Beige'],['Vert','Green']]}],
+'planche-decouper':[{id:'fo',n:['Forme','Shape'],v:[['Rectangulaire','Rectangular'],['Ronde','Round']]}],
+'carnet-cuir':[{id:'sty',n:['Stylo','Pen'],v:[['Sans stylo','No pen'],['Avec stylo gravé assorti','With a matching engraved pen',{r:'LA-31'}]]}],
+'carte-uv-photo':[{id:'plx',n:['Plexi','Acrylic'],v:[['Blanc','White'],['Noir','Black'],['Transparent','Clear',{r:'UV-19'}]]}]};
+for(const id in OPT)by(id).opt=OPT[id];
+['t-shirt','t-shirt-epais','polo','sweat','hoodie'].forEach(id=>by(id).tailles=['S','M','L','XL','XXL']);
+// en attente du marquage CE (jouets pour enfants) : pas en vente
+const CE=['puzzle-prenom','pack-chambre'];window.PW_PRODUCTS=P.filter(p=>!CE.includes(p.id));
+})();

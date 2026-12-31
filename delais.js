@@ -11,17 +11,18 @@ g.PW_heure=now=>paris(now||new Date());
 g.PW_date=(k,now)=>{const d=depart(now);return k==='24'?ouvert(plus(d,1)):ouvert(plus(d,+k))};
 g.PW_jour=(d,lang,court)=>new Intl.DateTimeFormat(lang==='en'?'en-GB':'fr-FR',{timeZone:'UTC',weekday:court?'short':'long',day:'numeric',month:court?'short':'long'}).format(d);
 // quantités au-delà desquelles 24 h ne suffisent plus
-const MAX={flyers:1000,stickers:250,invitations:200,'depliant-3-volets':250,menus:100,'carte-metal':50,'carte-nfc':50,affiches:20,'affiche-a3':50,'etiquettes-produit':5,packaging:2,
+const MAX={stickers:250,invitations:200,'depliant-3-volets':250,menus:100,'carte-metal':50,'carte-nfc':50,affiches:20,'affiche-a3':50,'etiquettes-produit':5,packaging:2,
  'roll-up':5,kakemono:5,'visuel-rollup':5};
 const CAT={textile:10,'objets-uv':50,gravure:50,laser:50,baches:5,plaques:10,stickers:10,packs:3,'packs-uv-laser':3,impressions:2000,'cartes-visite':1000};
-// 24 : prêt en 24 h ; 5 ou 12 : cartes moins chères ; plus : plus de 24 h ; rdv : service sur rendez-vous
+// 24 : prêt en 24 h ; 7 : 1 semaine ; 12 : cartes moins chères, livrées en 12 jours ; plus : plus de 24 h ; rdv : service sur rendez-vous
 g.PW_delai=(p,s)=>{
   const q=s&&s.qty||1,id=p.id,c=p.cat;
-  if(id==='cartes-5j')return{k:'5'};if(id==='cartes-12j')return{k:'12'};
+  if(id==='cartes-12j')return{k:'12'};
+  // flyers : 24 h jusqu'à 500 (A4 : jusqu'à 200, ou 500 en 24 h avec supplément), 1 semaine au-delà
+  if(id==='flyers'){const v=s&&s.v||0;return{k:v>9?'24':q>=1000||(v>3&&q>=500)?'7':'24'}}
   if(c==='administratif'||id==='pose-vitrine'||id==='creation-menu')return{k:'rdv'};
   if(c==='enseignes')return{k:'plus',why:'enseigne'};
   if(id==='brochures')return{k:'plus',why:'livre'};
-  if(id==='flyers'&&s&&s.v>5)return{k:'plus',why:'pli'};
   if(id==='pack-salon-100'||id==='pack-goodies-50')return{k:'plus',why:'quantite'};
   const m=MAX[id]||CAT[c];if(m&&q>m)return{k:'plus',why:c==='textile'?'textile':id==='roll-up'?'rollup':'quantite'};
   return{k:'24'}};

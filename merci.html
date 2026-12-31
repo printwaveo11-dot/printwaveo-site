@@ -33,8 +33,9 @@
   <div class="wrap">
     <div class="box">
       <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-      <h2>Dernière étape : envoyez-nous votre photo</h2>
-      <ol>
+      <h2 id="mt">Dernière étape : envoyez-nous votre photo</h2>
+      <p id="mb" hidden>Nous avons reçu votre fichier et votre BAT validé. Vous n’avez rien d’autre à faire : nous fabriquons votre commande et vous prévenons dès qu’elle est prête.</p>
+      <ol id="mo">
         <li>Envoyez votre <b>photo</b> et votre <b>texte</b> sur WhatsApp au <b>07 53 41 39 45</b>, ou par e-mail à <b>printwaveo11@gmail.com</b>.</li>
         <li>Indiquez le <b>nom</b> et l'<b>e-mail</b> utilisés pour la commande.</li>
         <li>Nous vous envoyons un <b>aperçu</b>. Après votre accord, nous fabriquons votre commande et vous prévenons dès qu'elle est prête.</li>
@@ -54,7 +55,9 @@
   const ref=id?' (réf. '+id.slice(-8)+')':'';
   let lines='';
   try{const s=JSON.parse(localStorage.getItem('pw_cart_v1')||'null');
-    if(s&&s.items&&s.items.length){lines='\nMa commande :\n'+s.items.map(i=>'- '+i.qty+' × '+i.name+(i.label?' ('+i.label+')':'')+(i.prenom?'\n   Prénom : '+i.prenom:'')+(i.msg?'\n   Message : '+i.msg:'')).join('\n')+'\nMode : '+({l:'Livraison à domicile',paris:'Coursier à Paris',idf:'Coursier en Île-de-France'}[s.mode]||'Retrait en boutique');
+    if(s&&s.items&&s.items.length)sessionStorage.setItem('pw_bat',s.items.every(i=>i.bat&&i.bat.id&&!i.bat.lost)?'1':'');
+    if(sessionStorage.getItem('pw_bat')==='1'){document.getElementById('mt').textContent='Votre commande est complète';document.getElementById('mb').hidden=false;document.getElementById('mo').hidden=true;const w=document.getElementById('wa');w.textContent='Nous écrire sur WhatsApp'}
+    if(s&&s.items&&s.items.length){lines='\nMa commande :\n'+s.items.map(i=>'- '+i.qty+' × '+i.name+(i.label?' ('+i.label+')':'')+(i.prenom?'\n   Prénom : '+i.prenom:'')+(i.msg?'\n   Message : '+i.msg:'')).join('\n')+'\nMode : '+({l:'Livraison à domicile',x:'Livraison express 24 h',paris:'Coursier à Paris',idf:'Coursier en Île-de-France'}[s.mode]||'Retrait en boutique');
       sessionStorage.setItem('pw_last_order',lines);
       if(new URLSearchParams(location.search).get('panier')==='vide')localStorage.setItem('pw_cart_v1','{"items":[],"mode":"r"}');}
     else lines=sessionStorage.getItem('pw_last_order')||'';}catch(e){}

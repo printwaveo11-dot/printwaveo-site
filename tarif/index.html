@@ -58,7 +58,7 @@ crypto.subtle.digest('SHA-256',new TextEncoder().encode(k)).then(function(b){var
 <section class="hero">
   <div class="wrap">
     <h1>Tous nos tarifs</h1>
-    <p>Touchez un produit pour voir ses prix. Copies, cadeaux et textile : prix TTC. Imprimés et enseignes : prix HT, avec le TTC à côté.</p>
+    <p>Touchez un produit pour voir ses prix. Tous les prix sont en euros, toutes taxes comprises (TTC).</p>
   </div>
 </section>
 <section class="lst"><div class="wrap">
@@ -86,7 +86,10 @@ const row=(a,l)=>`<tr><td>${a}</td>${l.map(v=>`<td>${cell(v)}</td>`).join('')}</
 const tab=(h,rows,c='')=>`<div class="sc"><table class="${c}"><tr>${h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr>${rows.join('')}</table></div>`;
 const all=p=>p.type==='quote'?[p.from]:(p.variants||[]).flatMap(v=>p.type==='unit'?(p.axes?v.sizes.map(s=>s[1]):[v.price]):p.type==='page'?(v.tiers?v.tiers.map(t=>t[1]):[v.next]):v.prices).filter(x=>x!=null);
 function body(p){
-  HT=!!p.ht;const V=p.variants||[],n=V.map(v=>v.name||'Prix');
+  HT=!!p.ht;const V=(p.variants||[]).filter(v=>!v.m2),n=V.map(v=>v.name||'Prix'),sm=(p.variants||[]).find(v=>v.m2),plus=(p.opt||[]).flatMap(o=>o.v.filter(x=>x[2]!=null).map(x=>`<li>${esc(x[0])} : ${typeof x[2]==='number'?'+ '+eur(x[2])+' par pièce':x[2].lot?Object.entries(x[2].lot).map(([q,v])=>`${q} ex. + ${eur(v)}`).join(', '):''}</li>`)).join('');
+  return base(p,V,n)+(sm?'<h3>Sur mesure, le m²</h3>'+tab(['Surface totale','Prix du m²'],sm.m2.map((q,i)=>row((sm.m2[i+1]?q[0]+' à '+(sm.m2[i+1][0]-1)+' m²':q[0]+' m² et plus'),[q[1]])))+'<p>130 cm de large maximum. Moins de 1 m² : le prix au m² est un peu plus élevé.</p>':'')+(plus?`<h3>En plus</h3><ul>${plus}</ul>`:'');
+}
+function base(p,V,n){
   if(p.type==='tier')return `<p>${p.unitLabel==='m²'?'Prix au m².':p.cat==='impressions'?'Prix par page.':'Prix pour 1 pièce.'}${HT?' Prix HT, et TTC en dessous.':''}</p>`+tab(['Quantité',...n],p.tiers.map((t,i)=>row(esc(t[1]),V.map(v=>v.prices[i]))));
   if(p.type==='lot')return `<p>Prix pour toute la quantité.${HT?' Prix HT, et TTC en dessous.':''}</p>`+(V.length>4&&V.every(v=>/^A\d /.test(v.name))?Object.entries(V.reduce((g,v)=>{const m=v.name.match(/^(A\d) ([^,]+)(?:, (.+))?$/),k=m[1]+(m[3]?', '+m[3]:'');(g[k]=g[k]||[]).push([m[2][0].toUpperCase()+m[2].slice(1),v]);return g},{})).map(([k,L])=>`<h3>${esc(p.name)} ${esc(k)}</h3>`+tab(['Quantité',...L.map(x=>x[0])],p.lots.map((l,i)=>L.some(x=>x[1].prices[i]!=null)?row(esc(l[1]),L.map(x=>x[1].prices[i])):'')))
     .join(''):tab(['Quantité',...n],p.lots.map((l,i)=>row(esc(l[1]),V.map(v=>v.prices[i])))));
