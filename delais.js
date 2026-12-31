@@ -23,6 +23,7 @@ g.PW_delai=(p,s)=>{
   if(c==='administratif'||id==='pose-vitrine'||id==='creation-menu')return{k:'rdv'};
   if(c==='enseignes')return{k:'plus',why:'enseigne'};
   if(id==='affiches'&&s&&s.x&&s.x.lam)return{k:'7'};   // plastification faite à l'extérieur
+  if(id==='packaging'&&s&&s.v>0&&s.v<4)return{k:'7'};   // sacs et boîtes : à commander chez le fournisseur
   if(id==='brochures')return{k:'plus',why:'livre'};
   if(id==='pack-salon-100'||id==='pack-goodies-50')return{k:'plus',why:'quantite'};
   const m=MAX[id]||CAT[c];if(m&&q>m)return{k:'plus',why:c==='textile'?'textile':id==='roll-up'?'rollup':'quantite'};
