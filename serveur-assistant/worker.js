@@ -34,18 +34,21 @@ const court = p => { const [v, d] = des(p); return (d ? 'dès ' : '') + eur(v); 
 
 /* ---------- trouver les produits dont parle le client ---------- */
 export function chercher(P, S, textes) {
+  const a = (h, y) => y.length > 3 ? h.includes(' ' + y) : h.includes(' ' + y + ' ') || h.includes(' ' + y + 's ');
   const pts = new Map(), C = P.map(p => { const k = S.p[p.id] || {}; return [p, ' ' + nz(p.name) + ' ', ' ' + nz(k.e || '') + ' ', ' ' + nz([p.desc, k.r, ...(p.variants || []).map(v => v.name)].join(' ')) + ' ']; });
   textes.forEach((t, i) => {
     const w = new Set(); for (const x of nz(t).split(' ')) { if (VIDES.has(x) || x.length < 3 || /^\d+$/.test(x)) continue; const y = sg(x); w.add(y); const s = S.syn[y] || S.syn[x]; if (s) nz(s).split(' ').forEach(z => z.length > 2 && w.add(z)); }
-    for (const [p, n, e, r] of C) { let s = 0; for (const y of w) s += (n.includes(' ' + y) ? 4 : e.includes(' ' + y) ? 3 : y.length > 3 && r.includes(' ' + y) ? 1 : 0) * (FAIBLES.has(y) ? .25 : 1); if (s) pts.set(p, (pts.get(p) || 0) + (s - (p.cat.startsWith('packs') ? 1 : 0) + (n.trim().split(' ').length < 4 ? .5 : 0)) / (1 + i)); }
+    for (const [p, n, e, r] of C) { let s = 0; for (const y of w) s += (a(n, y) ? 4 : a(e, y) ? 3 : y.length > 3 && r.includes(' ' + y) ? 1 : 0) * (FAIBLES.has(y) ? .25 : 1); if (s) pts.set(p, (pts.get(p) || 0) + (s - (p.cat.startsWith('packs') ? 1 : 0) + (n.trim().split(' ').length < 4 ? .5 : 0)) / (1 + i)); }
   });
   const L = [...pts].sort((a, b) => b[1] - a[1]), m = L.length ? L[0][1] : 0;
-  return L.filter(x => x[1] >= m * .45 && x[1] > .4).slice(0, 5).map(x => x[0]);
+  return Object.assign(L.filter(x => x[1] >= m * .45 && x[1] > .4).slice(0, 5).map(x => x[0]), { fort: m >= 2 });
 }
+const nomme = (p, S, w) => { const h = ' ' + nz(p.name + ' ' + ((S.p[p.id] || {}).e || '')) + ' '; return (w || []).some(x => x.length > 2 && !VIDES.has(x) && (h.includes(' ' + sg(x)) || (S.syn[sg(x)] && h.includes(' ' + nz(S.syn[sg(x)]).split(' ')[0])))); };
 export function nombres(t) { // quantités et dimensions écrites par le client
   const dim = []; t = t.replace(/\b\d{1,2}(?:er)?\s+(?:janv|f[ée]vr|mars|avril|mai\b|juin|juil|ao[uû]t|sept|octo|nove|d[ée]ce)[a-zé]*/gi, ' ').replace(/\b(iphone|galaxy|samsung|pixel|redmi|xiaomi|rue|macbook)\s*[a-z]{0,2}\d{1,4}\b|\b20[2-3]\d\b(?!\s*(?:ex|pi|car|fly|sti))/gi, ' ').replace(/(\d{2,3})\s*(?:cm)?\s*[x×*]\s*(\d{2,3})\s*(mm)?/gi, (_, a, b, mm) => { dim.push(mm ? [a / 10, b / 10] : [+a, +b]); return ' '; });
-  const q = [...t.replace(/(\d)[ \u00a0.](?=\d{3}\b)/g, '$1').matchAll(/(?<![\d,.A-Za-z])(\d{1,6})(?![\d,.]*\s*(?:€|eur|h\b|cm|mm|g\b|ml|cl|%|jours?|days?|faces?|côtés?|sides?|ans?\b|%))(?!\d)/gi)].map(m => +m[1]).filter(n => n > 0 && n <= 1e5);
-  return { q: [...new Set(q)].slice(0, 3), dim: dim.slice(0, 2) };
+  const q = [...t.replace(/(?<![A-Za-z\d])(\d{1,3})[ \u00a0.](?=\d{3}\b)/g, '$1').matchAll(/(?<![\d,.A-Za-z])(\d{1,6})(?![\d,.]*\s*(?:€|eur|h\b|cm|mm|g\b|ml|cl|%|jours?|days?|faces?|côtés?|sides?|ans?\b|%))(?!\d)/gi)].map(m => +m[1]).filter(n => n > 0 && n <= 1e5);
+  const suite = {}; q.forEach(n => { const i = t.replace(/(?<![A-Za-z\d])(\d{1,3})[ \u00a0.](?=\d{3}\b)/g, '$1').split(new RegExp('(?<!\\d)' + n + '(?!\\d)'))[1] || ''; suite[n] = nz(i).split(' ').slice(0, 3); });
+  return { q: [...new Set(q)].slice(0, 3), dim: dim.slice(0, 2), suite };
 }
 
 /* ---------- la fiche d'un produit, avec les vrais prix ---------- */
@@ -65,8 +68,9 @@ export function fiche(p, P, S, N, large) {
     const enLot = p.type === 'unit' && vs.some(v => /^\d/.test(v.name));
     // le total exact pour ce que le client a écrit
     const tot = (s) => { const r = prix(p, s); return r.err || r.quote || !(r.total > 0) ? null : r; };
+    const dessous = (i, j, q) => { const l = p.type === 'lot' && p.lots.map(x => x[0]).filter((x, k) => x < q && vs[i].prices[k] != null).pop(); return l ? tot({ v: i, size: j, qty: l, x: {} }) : null; };
     for (const q of enLot ? [] : N.q) {
-      const a = (p.axes ? V.flatMap(i => vs[i].sizes.map((z, j) => [i, j, z[0]])) : V.map(i => [i, 0, ''])).slice(0, large ? 12 : 4).map(([i, j, z]) => { const r = tot({ v: i, size: j, qty: q, x: {} }); return r && `${[vs[i].name, z].filter(Boolean).join(' ') || 'total'} = ${eur(r.total)}${r.lot && r.lot !== q ? ` (lot de ${int(r.lot)})` : ''}`; }).filter(Boolean);
+      const a = (p.axes ? V.flatMap(i => vs[i].sizes.map((z, j) => [i, j, z[0]])) : V.map(i => [i, 0, ''])).slice(0, large ? 12 : 4).map(([i, j, z]) => { const r = tot({ v: i, size: j, qty: q, x: {} }); return r && `${[vs[i].name, z].filter(Boolean).join(' ') || 'total'} = ${eur(r.total)}${r.lot && r.lot !== q ? ` le lot de ${int(r.lot)}${(b => b ? `, ou ${eur(b.total)} le lot de ${int(b.lot)}` : '')(dessous(i, j, q))}` : ''}`; }).filter(Boolean);
       if (a.length) L.push(`TOTAL pour ${int(q)} : ${a.join(' ; ')}. Délai : ${delai(p, { v: 0, qty: q, x: {} })}.`); else if (p.type === 'lot') L.push(`Pour ${int(q)} : sur devis.`);
     }
     vs.forEach((v, i) => { if (!v.m2) return; const q = N.q[0] || 1; (N.dim.length ? N.dim : [[50, 70], [60, 80], [80, 120]]).forEach(([w, h]) => { const r = tot({ v: i, qty: q, w, h, x: {} }); L.push(`${v.name} ${w} x ${h} cm, ${q} ex. : ${r ? eur(r.total) : 'sur devis'}`); }); });
@@ -96,12 +100,17 @@ export async function repondre(env, M, modele = MODELE, page = '') {
   const [{ P: tous }, S] = await Promise.all([catalogue(env), savoir()]), P = tous.filter(visible);
   const moi = M.filter(m => m.role === 'user').map(m => m.content), dernier = moi[moi.length - 1];
   let T = chercher(P, S, moi.slice(-3).reverse());
+  // autre langue ou mots inconnus : l'IA choisit d'abord les produits dans la liste
+  if (!T.fort && (nombres(dernier).q.length || /[^\u0000-\u024f\u2000-\u20ff]/.test(dernier))) try {
+    const c = texteDe(await env.AI.run(modele, { messages: [{ role: 'system', content: 'Voici les produits d’une imprimerie : code (nom).\n' + P.map(p => `${p.id} (${p.name})`).join(' ; ') + '\nLe client écrit dans n’importe quelle langue. Réponds seulement avec les codes des 1 à 3 produits dont il parle, séparés par des virgules, ou « aucun ».' }, { role: 'user', content: dernier }], max_tokens: 40, temperature: 0, chat_template_kwargs: { enable_thinking: false } }));
+    const l = c.toLowerCase().split(/[^a-z0-9-]+/), x = P.filter(p => l.includes(p.id)).slice(0, 3); if (x.length) T = x;
+  } catch (e) {}
   const ici = page && P.find(p => p.id === page); if (ici && !T.includes(ici)) T = T.length ? [...T.slice(0, 4), ici] : [ici];
   let N = nombres(dernier); if (!N.q.length && !N.dim.length && moi.length > 1) N = nombres(moi[moi.length - 2]);
   const h = G.PW_heure(), now = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date());
   const cats = new Map(); P.forEach(p => { const c = (S.p[p.id] || {}).r || p.cat; if (!cats.has(c)) cats.set(c, []); cats.get(c).push(`${p.id} (${p.name}, ${court(p)})`); });
   const fixe = S.consignes + '\n\nLISTE de tous les produits : code (nom, plus petit prix TTC)\n' + [...cats].map(([c, l]) => '- ' + c + ' : ' + l.join(' ; ')).join('\n');
-  const vif = `MAINTENANT : ${now}. Le magasin est ${h.j.getUTCDay() && h.h >= 9 && h.h < 20 ? 'ouvert à cette heure-ci (sauf jour férié)' : 'fermé à cette heure-ci'}. Une commande de ce qui se fait en 24 h, passée maintenant avec un fichier prêt, est prête ${G.PW_jour(G.PW_date('24'), 'fr')}.${ici ? ` Le client regarde la page ${ici.name}.` : ''}\n\nFICHES des produits dont le client parle :\n` + (T.length ? T.map((p, i) => fiche(p, tous, S, N, i === 0)).join('\n\n') : 'aucune fiche trouvée : donne seulement les prix « dès » de la LISTE, ou demande au client ce qu’il cherche.');
+  const vif = `MAINTENANT : ${now}. Le magasin est ${h.j.getUTCDay() && h.h >= 9 && h.h < 20 ? 'ouvert à cette heure-ci (sauf jour férié)' : 'fermé à cette heure-ci'}. Une commande de ce qui se fait en 24 h, passée maintenant avec un fichier prêt, est prête ${G.PW_jour(G.PW_date('24'), 'fr')}.${ici ? ` Le client regarde la page ${ici.name}.` : ''}\n\nFICHES des produits dont le client parle :\n` + (T.length ? T.map((p, i) => fiche(p, tous, S, { ...N, q: N.q.filter(x => nomme(p, S, N.suite[x]) || !T.some(y => nomme(y, S, N.suite[x]))) }, i === 0)).join('\n\n') : 'aucune fiche trouvée : donne seulement les prix « dès » de la LISTE, ou demande au client ce qu’il cherche.');
   const ctx = fixe + '\n' + vif, msgs = [{ role: 'system', content: fixe + '\n\n' + vif }, ...M.slice(-8)];
   const appel = x => env.AI.run(modele, { messages: x, max_tokens: 420, temperature: .2, ...(/gemma-4|glm|qwen3/.test(modele) ? { chat_template_kwargs: { enable_thinking: false } } : {}) });
   let brut = texteDe(await appel(msgs)), v = verifier(brut, ctx), essais = 1;

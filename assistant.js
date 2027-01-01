@@ -57,7 +57,7 @@
   function fermer(){ouvert=false;P.hidden=true;B.hidden=false;document.documentElement.style.overflow='';place();B.focus({preventScroll:true})}
   B.onclick=ouvrir;$('.x').onclick=fermer;$('form').onsubmit=function(e){e.preventDefault();envoyer(T.value)};T.oninput=taille;
   T.onkeydown=function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();envoyer(T.value)}};P.addEventListener('keydown',function(e){if(e.key==='Escape')fermer()});
-  R.addEventListener('click',function(e){var a=e.target.closest('a,.s button');if(!a)return;if(a.tagName==='BUTTON')envoyer(a.textContent);else if(/wa\.me/.test(a.href))window.PW_vu&&PW_vu('contact','whatsapp');else if(/^tel:/.test(a.href))window.PW_vu&&PW_vu('contact','telephone');else if(/#p\//.test(a.href)){if(window.PW_PRODUCTS&&!e.ctrlKey&&!e.metaKey){e.preventDefault();location.hash=a.hash}if(tel.matches)fermer()}});
+  R.addEventListener('click',function(e){var a=e.target.closest('a,.s button');if(!a)return;if(a.tagName==='BUTTON')envoyer(a.textContent);else if(/wa\.me/.test(a.href))window.PW_vu&&PW_vu('contact','whatsapp');else if(/^tel:/.test(a.href))window.PW_vu&&PW_vu('contact','telephone');else if(/#p\//.test(a.href)){if(window.PW_PRODUCTS&&!e.ctrlKey&&!e.metaKey){e.preventDefault();location.hash=a.hash}fermer()}});
   if(window.visualViewport){visualViewport.addEventListener('resize',place);visualViewport.addEventListener('scroll',place)}
   // le bouton devient rond sur la page d'un produit et quand on descend, pour ne rien cacher
   var rond=function(){B.classList.toggle('r',scrollY>260||document.body.classList.contains('hob'))};addEventListener('scroll',rond,{passive:true});
