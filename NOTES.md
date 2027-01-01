@@ -19,3 +19,12 @@
 - Cloudflare Web Analytics compte aussi les visites (sauf sur `merci`, dont l'adresse contient le numéro de commande).
 - Vos propres appareils : ouvrir une fois `www.printwaveo.fr/?moi=1` pour ne pas être compté ; `?moi=0` pour annuler.
 - Si `mesure.js` change, augmenter `?v=` dans toutes les pages ci-dessus.
+
+## Assistant IA du site (1er janvier 2027)
+- `assistant.js` (chargé par les pages publiques) = la boîte de discussion. `PRIVE=true` : visible seulement après avoir ouvert `www.printwaveo.fr/?assistant=1` sur l'appareil (`?assistant=0` pour l'enlever).
+- Serveur : Worker Cloudflare `assistant` (source `serveur-assistant/worker.js` + `moteur.js` = le calcul des prix du Worker `paiement`, exports `catalogue` et `prix`). IA : Cloudflare Workers AI (`@cf/google/gemma-4-26b-a4b-it`), part gratuite de chaque jour : environ 190 réponses ; au-delà, la boîte propose WhatsApp.
+- Les prix sont lus en direct (Worker `prix`), comme le panier. Une réponse avec un montant absent des fiches est refusée, refaite, puis remplacée par un texte sans prix.
+- Pour changer ce qu'il sait : modifier `serveur-assistant/consignes.txt`, lancer `node serveur-assistant/build.mjs`, publier le site. À relancer aussi quand les produits ou les fiches changent.
+- Les questions sont gardées 30 jours dans D1 `visites`, table `q`, sans e-mail ni numéro.
+- **Mise en ligne pour tous** (après accord de Kirush) : `PRIVE=false`, augmenter `?v=`, ajouter l'assistant dans `mentions-legales.html` (données et prestataire Cloudflare, 30 jours), vider la table `q`, ajouter les questions au rapport du matin.
+
