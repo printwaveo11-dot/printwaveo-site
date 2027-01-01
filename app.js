@@ -1,6 +1,6 @@
 import {SCENES,start,stop,ok,still} from './film.js?v=2';
 import {atelier} from './atelier.js?v=3';
-import * as shop from './shop.js?v=7';
+import * as shop from './shop.js?v=8';
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const WA='33753413945',TEL='07 53 41 39 45',MAIL='printwaveo11@gmail.com';
 let lang='fr';try{lang=localStorage.getItem('pw-langue')||'fr'}catch(e){}   // French first, always

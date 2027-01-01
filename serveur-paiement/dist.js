@@ -93,19 +93,15 @@ g.PW_poids=function(p,s,lotQty){
   }
   return Math.round(pack(w));
 };
-// Livraison (TTC). Colissimo selon le poids, offert dès 50 €. Coursier : Paris selon le poids, à partir de 6,99 €, offert dès 150 € ; Île-de-France 50 €.
-g.PW_LIVRAISON={free:50,colissimo:[[500,7.9],[1000,9.9],[2000,11.9],[5000,17.9]],
-  zones:[{id:'paris',nom:'Paris',prix:[[500,6.99],[2000,9.99],[5000,14.99],[1e9,19.99]],free:150},{id:'idf',nom:'Île-de-France, hors Paris',prix:50}]};
-g.PW_colissimo=w=>{const r=g.PW_LIVRAISON.colissimo.find(x=>w<=x[0]);return r?r[1]:null};
-// cartes de visite en 12 jours : livraison comprise. Express 24 h (Chronopost) : livraison normale + 9,99 €
-const EXPRESS=9.99;
+// Livraison (TTC), décision de Kirush du 1er janv. 2027 : deux choix seulement. Retrait au magasin gratuit ('r') ; livraison à domicile partout en
+// France ('l'), à partir de 6,99 € selon le poids, gratuite à partir de 150 € d'achat. Prix calés sur le tarif Colissimo à domicile 2027.
+g.PW_LIVRAISON={free:150,poids:[[250,6.99],[500,7.99],[1000,10.99],[2000,11.99],[5000,18.99],[10000,26.99],[15000,33.99],[1e9,41.99]]};
+// cartes de visite en 12 jours : livraison comprise dans le prix
 g.PW_comprise=id=>id==='cartes-12j';
-// frais pour tout le panier. L : [{id,g,n,total}] (total en euros). null = trop lourd pour la poste
+// frais pour tout le panier. L : [{id,g,n,total}] (total en euros)
 g.PW_port=(mode,L)=>{
   const V=g.PW_LIVRAISON,sub=L.reduce((s,l)=>s+l.total,0),rest=L.filter(l=>!g.PW_comprise(l.id)),w=rest.reduce((s,l)=>s+l.g*l.n,0);
-  if(mode==='l'){if(!rest.length)return 0;if(w>5000)return null;return sub>=V.free?0:g.PW_colissimo(w)}
-  if(mode==='x'){if(!rest.length||w>5000||w>2000&&sub<V.free&&!g.PW_colissimo(w))return null;return Math.round(((sub>=V.free?0:g.PW_colissimo(w))+EXPRESS)*100)/100}
-  const z=V.zones.find(z=>z.id===mode);return z?(z.free&&sub>=z.free?0:z.prix.find?z.prix.find(x=>w<=x[0])[1]:z.prix):0};
+  return mode!=='l'||sub>=V.free||!rest.length?0:V.poids.find(x=>w<=x[0])[1]};
 })(typeof window!=='undefined'?window:globalThis);
 
 // PrintWaveo – délais. Commande avant 15 h : elle compte pour aujourd'hui. Après 15 h : pour le jour suivant. Fermé le dimanche.
@@ -291,7 +287,7 @@ if(window.PW_PRODUCTS&&window.PW_CATS){
 
 const ORIGINS = ['https://www.printwaveo.fr', 'https://printwaveo.fr'];
 const SITE = 'https://www.printwaveo.fr';
-// Livraison : mêmes règles que le site (poids.js). Colissimo selon le poids, coursier Paris / Île-de-France, retrait gratuit.
+// Livraison : mêmes règles que le site (poids.js). Livraison à domicile selon le poids, retrait au magasin gratuit.
 // Délais : mêmes règles que le site (delais.js).
 const BAT = 'https://fichiers.printwaveo.workers.dev/b/';
 const NO_TEXT = ['impressions', 'administratif', 'enseignes'];
@@ -368,9 +364,7 @@ export default {
     let body;
     try { body = await req.json(); } catch { return json({ error: 'json' }, 400, origin); }
     const items = Array.isArray(body.items) ? body.items.slice(0, 30) : [];
-    const mode = String(body.mode || 'r');
-    const zone = (globalThis.PW_LIVRAISON.zones.find(z => z.id === mode)) || null;
-    const delivery = mode === 'l' || mode === 'x' || !!zone;
+    const mode = String(body.mode || 'r') === 'r' ? 'r' : 'l';
     if (!items.length) return json({ error: 'Votre panier est vide.' }, 400, origin);
 
     let lines;
@@ -392,11 +386,10 @@ export default {
     });
     if (subtotal < 499) return json({ error: 'Le minimum de commande en ligne est de 4,99 €. Ajoutez un article.' }, 400, origin);
     // mêmes règles que le panier du site (poids.js)
-    const L = globalThis.PW_LIVRAISON, weight = lines.reduce((s, l) => s + l.g * l.n, 0);
+    const weight = lines.reduce((s, l) => s + l.g * l.n, 0);
     const port = globalThis.PW_port(mode, lines.map(l => ({ id: l.id, g: l.g, n: l.n, total: l.unit * l.n / 100 })));
-    if (port == null) return json({ error: 'Votre colis pèse plus de 5 kg : choisissez le retrait à la boutique ou le coursier.' }, 400, origin);
     const ship = Math.round(port * 100), slow = lines.every(l => globalThis.PW_comprise(l.id));
-    const shipName = mode === 'x' ? 'Livraison express 24 h, France' : mode === 'l' ? (slow ? 'Livraison comprise' : 'Livraison Colissimo France') : zone ? 'Coursier – ' + zone.nom : null;
+    const shipName = mode === 'l' ? (slow ? 'Livraison comprise' : 'Livraison à domicile') : null;
     if (shipName) p.append('shipping_address_collection[allowed_countries][0]', 'FR');
     if (shipName && ship > 0) {
       const i = lines.length;
@@ -413,13 +406,11 @@ export default {
     p.append('phone_number_collection[enabled]', 'true');
     const fast = lines.every(l => l.d === '24'), jour = fast ? globalThis.PW_jour(globalThis.PW_date('24'), 'fr') : null;
     p.append('custom_text[submit][message]', cut((mode === 'l'
-      ? (slow ? 'Livraison comprise dans le prix.' : 'Livraison Colissimo en France, 2 à 3 jours de poste après l’impression.')
-      : mode === 'x' ? 'Livraison express : 24 h de poste après l’impression, jours ouvrés.'
-      : zone ? 'Coursier (' + zone.nom + ') : nous vérifions votre adresse et vous appelons pour convenir de l’heure.'
-      : 'Retrait gratuit à la boutique, 6 rue Pache, Paris 11e.')
+      ? (slow ? 'Livraison comprise dans le prix.' : 'Livraison à domicile : 2 à 5 jours après l’impression.')
+      : 'Retrait gratuit au magasin, 6 rue Pache, Paris 11e.')
       + (jour ? ' Commande prête ' + jour + ' si votre fichier est prêt.' : '')
-      + (shipName && !ship && !slow ? ' Livraison offerte.' : '') + (lines.every(l => l.bat) ? ' Nous avons reçu votre fichier et votre BAT validé.' : ' Après le paiement, envoyez votre photo ou fichier sur WhatsApp au 07 53 41 39 45.') + ' En payant, vous acceptez nos CGV : www.printwaveo.fr/cgv.html', 1100));
-    p.append('metadata[remise]', shipName || 'retrait en boutique');
+      + (shipName && !ship && !slow ? ' Livraison gratuite.' : '') + (lines.every(l => l.bat) ? ' Nous avons reçu votre fichier et votre BAT validé.' : ' Après le paiement, envoyez votre photo ou fichier sur WhatsApp au 07 53 41 39 45.') + ' En payant, vous acceptez nos CGV : www.printwaveo.fr/cgv.html', 1100));
+    p.append('metadata[remise]', shipName || 'retrait au magasin');
     p.append('metadata[delai]', cut(lines.map(l => l.d === '24' ? '24 h' : l.d === '7' ? '1 semaine' : l.d === '5' || l.d === '12' ? l.d + ' jours' : l.d === 'rdv' ? 'rendez-vous' : 'plus de 24 h').join(' ; '), 490));
     p.append('payment_intent_data[description]', cut('Commande site : ' + lines.map(l => l.n + ' x ' + l.name).join(' ; '), 490));
 

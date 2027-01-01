@@ -50,17 +50,13 @@ g.PW_poids=function(p,s,lotQty){
   }
   return Math.round(pack(w));
 };
-// Livraison (TTC). Colissimo selon le poids, offert dès 50 €. Coursier : Paris selon le poids, à partir de 6,99 €, offert dès 150 € ; Île-de-France 50 €.
-g.PW_LIVRAISON={free:50,colissimo:[[500,7.9],[1000,9.9],[2000,11.9],[5000,17.9]],
-  zones:[{id:'paris',nom:'Paris',prix:[[500,6.99],[2000,9.99],[5000,14.99],[1e9,19.99]],free:150},{id:'idf',nom:'Île-de-France, hors Paris',prix:50}]};
-g.PW_colissimo=w=>{const r=g.PW_LIVRAISON.colissimo.find(x=>w<=x[0]);return r?r[1]:null};
-// cartes de visite en 12 jours : livraison comprise. Express 24 h (Chronopost) : livraison normale + 9,99 €
-const EXPRESS=9.99;
+// Livraison (TTC), décision de Kirush du 1er janv. 2027 : deux choix seulement. Retrait au magasin gratuit ('r') ; livraison à domicile partout en
+// France ('l'), à partir de 6,99 € selon le poids, gratuite à partir de 150 € d'achat. Prix calés sur le tarif Colissimo à domicile 2027.
+g.PW_LIVRAISON={free:150,poids:[[250,6.99],[500,7.99],[1000,10.99],[2000,11.99],[5000,18.99],[10000,26.99],[15000,33.99],[1e9,41.99]]};
+// cartes de visite en 12 jours : livraison comprise dans le prix
 g.PW_comprise=id=>id==='cartes-12j';
-// frais pour tout le panier. L : [{id,g,n,total}] (total en euros). null = trop lourd pour la poste
+// frais pour tout le panier. L : [{id,g,n,total}] (total en euros)
 g.PW_port=(mode,L)=>{
   const V=g.PW_LIVRAISON,sub=L.reduce((s,l)=>s+l.total,0),rest=L.filter(l=>!g.PW_comprise(l.id)),w=rest.reduce((s,l)=>s+l.g*l.n,0);
-  if(mode==='l'){if(!rest.length)return 0;if(w>5000)return null;return sub>=V.free?0:g.PW_colissimo(w)}
-  if(mode==='x'){if(!rest.length||w>5000||w>2000&&sub<V.free&&!g.PW_colissimo(w))return null;return Math.round(((sub>=V.free?0:g.PW_colissimo(w))+EXPRESS)*100)/100}
-  const z=V.zones.find(z=>z.id===mode);return z?(z.free&&sub>=z.free?0:z.prix.find?z.prix.find(x=>w<=x[0])[1]:z.prix):0};
+  return mode!=='l'||sub>=V.free||!rest.length?0:V.poids.find(x=>w<=x[0])[1]};
 })(typeof window!=='undefined'?window:globalThis);

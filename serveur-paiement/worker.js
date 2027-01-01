@@ -7,7 +7,7 @@
 
 const ORIGINS = ['https://www.printwaveo.fr', 'https://printwaveo.fr'];
 const SITE = 'https://www.printwaveo.fr';
-// Livraison : mêmes règles que le site (poids.js). Colissimo selon le poids, coursier Paris / Île-de-France, retrait gratuit.
+// Livraison : mêmes règles que le site (poids.js). Livraison à domicile selon le poids, retrait au magasin gratuit.
 // Délais : mêmes règles que le site (delais.js).
 const BAT = 'https://fichiers.printwaveo.workers.dev/b/';
 const NO_TEXT = ['impressions', 'administratif', 'enseignes'];
@@ -84,9 +84,7 @@ export default {
     let body;
     try { body = await req.json(); } catch { return json({ error: 'json' }, 400, origin); }
     const items = Array.isArray(body.items) ? body.items.slice(0, 30) : [];
-    const mode = String(body.mode || 'r');
-    const zone = (globalThis.PW_LIVRAISON.zones.find(z => z.id === mode)) || null;
-    const delivery = mode === 'l' || mode === 'x' || !!zone;
+    const mode = String(body.mode || 'r') === 'r' ? 'r' : 'l';
     if (!items.length) return json({ error: 'Votre panier est vide.' }, 400, origin);
 
     let lines;
@@ -108,11 +106,10 @@ export default {
     });
     if (subtotal < 499) return json({ error: 'Le minimum de commande en ligne est de 4,99 €. Ajoutez un article.' }, 400, origin);
     // mêmes règles que le panier du site (poids.js)
-    const L = globalThis.PW_LIVRAISON, weight = lines.reduce((s, l) => s + l.g * l.n, 0);
+    const weight = lines.reduce((s, l) => s + l.g * l.n, 0);
     const port = globalThis.PW_port(mode, lines.map(l => ({ id: l.id, g: l.g, n: l.n, total: l.unit * l.n / 100 })));
-    if (port == null) return json({ error: 'Votre colis pèse plus de 5 kg : choisissez le retrait à la boutique ou le coursier.' }, 400, origin);
     const ship = Math.round(port * 100), slow = lines.every(l => globalThis.PW_comprise(l.id));
-    const shipName = mode === 'x' ? 'Livraison express 24 h, France' : mode === 'l' ? (slow ? 'Livraison comprise' : 'Livraison Colissimo France') : zone ? 'Coursier – ' + zone.nom : null;
+    const shipName = mode === 'l' ? (slow ? 'Livraison comprise' : 'Livraison à domicile') : null;
     if (shipName) p.append('shipping_address_collection[allowed_countries][0]', 'FR');
     if (shipName && ship > 0) {
       const i = lines.length;
@@ -129,13 +126,11 @@ export default {
     p.append('phone_number_collection[enabled]', 'true');
     const fast = lines.every(l => l.d === '24'), jour = fast ? globalThis.PW_jour(globalThis.PW_date('24'), 'fr') : null;
     p.append('custom_text[submit][message]', cut((mode === 'l'
-      ? (slow ? 'Livraison comprise dans le prix.' : 'Livraison Colissimo en France, 2 à 3 jours de poste après l’impression.')
-      : mode === 'x' ? 'Livraison express : 24 h de poste après l’impression, jours ouvrés.'
-      : zone ? 'Coursier (' + zone.nom + ') : nous vérifions votre adresse et vous appelons pour convenir de l’heure.'
-      : 'Retrait gratuit à la boutique, 6 rue Pache, Paris 11e.')
+      ? (slow ? 'Livraison comprise dans le prix.' : 'Livraison à domicile : 2 à 5 jours après l’impression.')
+      : 'Retrait gratuit au magasin, 6 rue Pache, Paris 11e.')
       + (jour ? ' Commande prête ' + jour + ' si votre fichier est prêt.' : '')
-      + (shipName && !ship && !slow ? ' Livraison offerte.' : '') + (lines.every(l => l.bat) ? ' Nous avons reçu votre fichier et votre BAT validé.' : ' Après le paiement, envoyez votre photo ou fichier sur WhatsApp au 07 53 41 39 45.') + ' En payant, vous acceptez nos CGV : www.printwaveo.fr/cgv.html', 1100));
-    p.append('metadata[remise]', shipName || 'retrait en boutique');
+      + (shipName && !ship && !slow ? ' Livraison gratuite.' : '') + (lines.every(l => l.bat) ? ' Nous avons reçu votre fichier et votre BAT validé.' : ' Après le paiement, envoyez votre photo ou fichier sur WhatsApp au 07 53 41 39 45.') + ' En payant, vous acceptez nos CGV : www.printwaveo.fr/cgv.html', 1100));
+    p.append('metadata[remise]', shipName || 'retrait au magasin');
     p.append('metadata[delai]', cut(lines.map(l => l.d === '24' ? '24 h' : l.d === '7' ? '1 semaine' : l.d === '5' || l.d === '12' ? l.d + ' jours' : l.d === 'rdv' ? 'rendez-vous' : 'plus de 24 h').join(' ; '), 490));
     p.append('payment_intent_data[description]', cut('Commande site : ' + lines.map(l => l.n + ' x ' + l.name).join(' ; '), 490));
 

@@ -57,7 +57,7 @@
   try{const s=JSON.parse(localStorage.getItem('pw_cart_v1')||'null');
     if(s&&s.items&&s.items.length)sessionStorage.setItem('pw_bat',s.items.every(i=>i.bat&&i.bat.id&&!i.bat.lost)?'1':'');
     if(sessionStorage.getItem('pw_bat')==='1'){document.getElementById('mt').textContent='Votre commande est complète';document.getElementById('mb').hidden=false;document.getElementById('mo').hidden=true;const w=document.getElementById('wa');w.textContent='Nous écrire sur WhatsApp'}
-    if(s&&s.items&&s.items.length){lines='\nMa commande :\n'+s.items.map(i=>'- '+i.qty+' × '+i.name+(i.label?' ('+i.label+')':'')+(i.prenom?'\n   Prénom : '+i.prenom:'')+(i.msg?'\n   Message : '+i.msg:'')).join('\n')+'\nMode : '+({l:'Livraison à domicile',x:'Livraison express 24 h',paris:'Coursier à Paris',idf:'Coursier en Île-de-France'}[s.mode]||'Retrait en boutique');
+    if(s&&s.items&&s.items.length){lines='\nMa commande :\n'+s.items.map(i=>'- '+i.qty+' × '+i.name+(i.label?' ('+i.label+')':'')+(i.prenom?'\n   Prénom : '+i.prenom:'')+(i.msg?'\n   Message : '+i.msg:'')).join('\n')+'\nMode : '+(s.mode&&s.mode!=='r'?'Livraison à domicile':'Retrait au magasin');
       sessionStorage.setItem('pw_last_order',lines);
       if(new URLSearchParams(location.search).get('panier')==='vide')localStorage.setItem('pw_cart_v1','{"items":[],"mode":"r"}');}
     else lines=sessionStorage.getItem('pw_last_order')||'';}catch(e){}
