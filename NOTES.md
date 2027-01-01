@@ -9,5 +9,5 @@
 ## 1er janv. 2027 : livraison simplifiée (décision de Kirush)
 - Deux choix : retrait au magasin (gratuit) et livraison à domicile partout en France, à partir de 6,99 € selon le poids, gratuite dès 150 € d'achat. Plus de coursier, d'express ni de Colissimo nommé.
 - Prix : `PW_LIVRAISON` dans `poids.js` (250 g 6,99 ; 500 g 7,99 ; 1 kg 10,99 ; 2 kg 11,99 ; 5 kg 18,99 ; 10 kg 26,99 ; 15 kg 33,99 ; plus 41,99), calés sur le tarif Colissimo à domicile 2027.
-- Pour les changer : `poids.js` + `livraison.html` + serveur `paiement` (à réinstaller) + profil de livraison Shopify.
+- Pour les changer : `poids.js` + `livraison.html` + serveur `paiement` (à réinstaller) + Shopify (marché France, `marketUpdate` : le paiement Shopify ne lit pas le profil de livraison).
 - Cartes de visite en 12 jours : livraison toujours comprise.

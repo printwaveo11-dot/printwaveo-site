@@ -31,5 +31,5 @@ h1,h2,h3{font-family:Montserrat,sans-serif;color:var(--navy);text-wrap:balance}
 @keyframes up{from{opacity:0;transform:translateY(24px)}}
 .sec{padding:clamp(36px,6vw,80px) max(5vw,16px)}
 .sec .wrap{max-width:1240px;margin:0 auto}
-.rv{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv{opacity:1}
 .rv.in{opacity:1;transform:none}
