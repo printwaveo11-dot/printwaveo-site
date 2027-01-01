@@ -1,5 +1,6 @@
 // Avis Google de PrintWaveo, recopiés mot pour mot par Kirush et Usha depuis leur fiche Google. Les mettre TOUS, bons ou mauvais, sans les modifier.
 // note : note moyenne affichée par Google ; nb : nombre d'avis ; date : 'AAAA-MM'. Liste vide = le site montre seulement « Laisser un avis Google ».
-window.PW_AVIS={note:5,nb:0,avis:[
+window.PW_AVIS={note:5,nb:2,avis:[
  // {nom:'Prénom N.',note:5,date:'2027-01',texte:'…'},
+ {nom:'Nabil L.',note:5,date:'2026-12',texte:'Je suis absolument ravi de mon expérience chez Printwaveo ! Je leur ai confié l’impression de stickers pour cadre de vélo ainsi que des étiquettes de prix personnalisées perforé pour mon magasin et le résultat est tout simplement impeccable. La qualité d’impression, les encres et le papier sont parfaits : netteté, rendu des couleurs, finition… rien à redire, c’est du travail d’orfèvre.\n\nL’accueil et les échanges ont été irréprochables et très sympathique du début à la fin : une équipe hyper professionnelle, à l’écoute, réactive et de très bon conseil. On sent immédiatement le sérieux et le savoir-faire. Une très bonne adresse à  Paris, que je recommande à 1000 % et où je reviendrai sans hésiter pour mes prochains projets d’impression. Un immense merci à toute l’équipe Printwaveo ! 👏🔥'},
 ]};
