@@ -1,5 +1,5 @@
 // The shop: products, options, prices, delays, file and proof, cart and payment.
-import {mount} from './bat.js?v=2';import {F,ZN} from './fiches.js?v=2';
+import {mount} from './bat.js?v=3';import {F,ZN} from './fiches.js?v=2';
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let X={t:v=>v[1],lang:()=>'fr',quote(){}};const t=v=>X.t(v),en=()=>X.lang()==='en';
 export const P=window.PW_PRODUCTS,C=window.PW_CATS;export const get=id=>P.find(p=>p.id===id);
@@ -106,6 +106,7 @@ const AT=i('<rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="m4 7 8
 const STAR=i('<path d="m12 3.500 2.600 5.400 5.900.800-4.300 4.100 1.050 5.900L12 16.900l-5.250 2.800L7.800 13.800 3.500 9.700l5.900-.800z"/>');
 const SW={'t-shirt':['#f7f6f3','#1b1c1f','#17264a','#dccab0','#1f4d3a'],'carte-metal':['#0e0f11','#2b2c2f','#a11722','#b08a3e','#1746a8']};
 let uid=0,NEXT=null;
+const vu=(k,v)=>window.PW_vu&&window.PW_vu(k,v);
 export function buy(el,id,o={}){
   const n='b'+(++uid),cards=id==='cartes-de-visite',shirt=id==='t-shirt'||id==='votre-vetement',fly=id==='flyers';
   // cartes : 24 h ou 12 jours. T-shirt : le nôtre ou celui du client
@@ -115,6 +116,9 @@ export function buy(el,id,o={}){
   if(base.type==='lot'){const w=base.lots.findIndex((l,k)=>l[0]>=(o.qty||(cards||fly?500:0))&&base.variants[S.v].prices[k]!=null);S.qty=base.lots[Math.max(0,w)][0]}else S.qty=p().min||(p().tiers?p().tiers[0][0]:1);
   if(!o.compact&&NEXT&&NEXT.id===id){Object.assign(S,NEXT.S);g=NEXT.g;NEXT=null}
   if(base.tailles)Ta.M=S.qty;
+  // compteur anonyme : ce produit intéresse quelqu'un qui essaie les prix, et pour quelle quantité
+  let qt=0;const prix=()=>{vu('prix',p().id);clearTimeout(qt);qt=setTimeout(()=>S.qty>0&&vu('qte',p().id+' '+S.qty),1800)};
+  el.addEventListener('input',e=>{if(!e.target.closest('.batb'))prix()});el.addEventListener('click',e=>{if(e.target.closest('[data-t],[data-d]'))prix()});
   const op=(k,v,l,sub,on)=>`<label class="op"><input type="radio" name="${n}${k}" data-k="${k}" value="${v}"${on?' checked':''}><span>${l}${sub?`<small>${sub}</small>`:''}</span></label>`;
   const set=(h,k,x,c='')=>`<fieldset class="ops ${c}" data-f="${k}"><legend>${h}</legend><div>${x}</div></fieldset>`;
   if(base.type==='quote'){el.innerHTML=`<div class="sum"><p class="tot"><span>${t(['from','à partir de'])}</span> ${big(base.from)}</p><p class="ot">${other(base.from)}</p><p class="sg">${SIGN()}</p><a class="btn go" href="tel:+${WA}">${PHONE}${t(['Call','Appeler le'])} ${TEL}</a><a class="btn" href="mailto:${MAIL}?subject=${encodeURIComponent(nm(base))}">${AT}${MAIL}</a><button class="btn" type="button" data-q>${t(['Request a quote','Demander un devis'])}</button><p class="dl">${CLOCK}<span>${when(window.PW_delai(base,{qty:1}))}</span></p></div>`;$('[data-q]',el).onclick=()=>X.quote(nm(base));return{}}
@@ -199,7 +203,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};sav
 const L=()=>st.items.map(x=>({id:x.sel.id,g:x.g,n:x.qty,total:x.price*x.qty})),sub=()=>st.items.reduce((s,x)=>s+x.price*x.qty,0);
 export const cart={
   count:()=>st.items.reduce((s,x)=>s+x.qty,0),
-  add(sel,label,pn,pm,bat){const l=line(sel);if(!l)return;pn=pn.trim();pm=pm.trim();const f=!bat&&st.items.find(x=>!x.bat&&JSON.stringify(x.sel)===JSON.stringify(sel)&&x.prenom===pn&&x.msg===pm);if(f)f.qty++;else st.items.push({sel,label,qty:1,prenom:pn,msg:pm,bat:bat||null,name:l.p.name,img:l.p.img,price:l.price,g:l.g});save();X.badge&&X.badge();cart.open(true)},
+  add(sel,label,pn,pm,bat){const l=line(sel);if(!l)return;vu('panier',sel.id);pn=pn.trim();pm=pm.trim();const f=!bat&&st.items.find(x=>!x.bat&&JSON.stringify(x.sel)===JSON.stringify(sel)&&x.prenom===pn&&x.msg===pm);if(f)f.qty++;else st.items.push({sel,label,qty:1,prenom:pn,msg:pm,bat:bat||null,name:l.p.name,img:l.p.img,price:l.price,g:l.g});save();X.badge&&X.badge();cart.open(true)},
   open(added){draw(added);if(!box().open)box().showModal()}};
 const box=()=>{let d=$('#cart');if(!d){d=document.createElement('dialog');d.id='cart';d.className='side';document.body.append(d);d.addEventListener('click',e=>{if(e.target===d||e.target.closest('a[href^="#"]'))d.close()})}return d};
 function draw(added){
@@ -222,7 +226,7 @@ function draw(added){
 async function pay(b){
   const old=b.innerHTML,msg=m=>{let e=$('#perr');if(!e){e=document.createElement('p');e.id='perr';e.className='mi er';e.setAttribute('role','alert');b.before(e)}e.textContent=m;b.disabled=false;b.innerHTML=old};
   if(!LIVE)return msg(t(['Preview: on the real site, the secure card payment opens here. Nothing has been ordered.','Aperçu : sur le vrai site, le paiement sécurisé par carte s’ouvre ici. Rien n’a été commandé.']));
-  b.disabled=true;b.textContent=t(['Opening the payment…','Ouverture du paiement…']);
+  vu('paiement','ouvert');b.disabled=true;b.textContent=t(['Opening the payment…','Ouverture du paiement…']);
   try{const r=await fetch(PAY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:st.mode,items:st.items.map(x=>({sel:x.sel,qty:x.qty,prenom:x.prenom,msg:x.msg,bat:x.bat&&x.bat.id||'',lost:!!(x.bat&&x.bat.lost)}))})}),d=await r.json().catch(()=>({}));if(d.url){location.href=d.url;return}if(r.status===400&&d.error)return msg(d.error);throw 0}
   catch(e){msg(t(['The payment did not open. Try again in a moment, or call us: ','Le paiement ne s’est pas ouvert. Réessayez dans un instant, ou appelez-nous au '])+TEL+'.')}
 }

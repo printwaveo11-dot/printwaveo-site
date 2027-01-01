@@ -11,3 +11,11 @@
 - Prix : `PW_LIVRAISON` dans `poids.js` (250 g 6,99 ; 500 g 7,99 ; 1 kg 10,99 ; 2 kg 11,99 ; 5 kg 18,99 ; 10 kg 26,99 ; 15 kg 33,99 ; plus 41,99), calés sur le tarif Colissimo à domicile 2027.
 - Pour les changer : `poids.js` + `livraison.html` + serveur `paiement` (à réinstaller) + Shopify (marché France, `marketUpdate` : le paiement Shopify ne lit pas le profil de livraison).
 - Cartes de visite en 12 jours : livraison toujours comprise.
+
+## Compteur de visites (1er janvier 2027)
+- `mesure.js` est chargé par les pages publiques (index, cgv, contact, devis, livraison, mentions-legales, merci, retours). **Jamais** dans `tarif/`, `gestion/` ni `app/`.
+- Il envoie des événements anonymes au Worker Cloudflare `visites` (source : `serveur-visites/worker.js`), qui ajoute 1 dans la base D1 `visites`, table `n(j, k, v, n)` : jour, quoi, valeur, nombre. Ni nom, ni IP, ni cookie.
+- Valeurs de `k` : visite, heure, pays, appareil, langue, source, page, produit, prix (prix essayé), qte (« produit quantité »), recherche, vide (recherche sans résultat), panier, fichier, paiement, paye, contact.
+- Cloudflare Web Analytics compte aussi les visites (sauf sur `merci`, dont l'adresse contient le numéro de commande).
+- Vos propres appareils : ouvrir une fois `www.printwaveo.fr/?moi=1` pour ne pas être compté ; `?moi=0` pour annuler.
+- Si `mesure.js` change, augmenter `?v=` dans toutes les pages ci-dessus.
