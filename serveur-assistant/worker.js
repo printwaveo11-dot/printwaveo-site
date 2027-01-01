@@ -43,7 +43,7 @@ export function chercher(P, S, textes) {
   return L.filter(x => x[1] >= m * .45 && x[1] > .4).slice(0, 5).map(x => x[0]);
 }
 export function nombres(t) { // quantités et dimensions écrites par le client
-  const dim = []; t = t.replace(/\b(iphone|galaxy|samsung|pixel|redmi|xiaomi|rue|macbook)\s*[a-z]{0,2}\d{1,4}\b|\b20[2-3]\d\b(?!\s*(?:ex|pi|car|fly|sti))/gi, ' ').replace(/(\d{2,3})\s*(?:cm)?\s*[x×*]\s*(\d{2,3})\s*(mm)?/gi, (_, a, b, mm) => { dim.push(mm ? [a / 10, b / 10] : [+a, +b]); return ' '; });
+  const dim = []; t = t.replace(/\b\d{1,2}(?:er)?\s+(?:janv|f[ée]vr|mars|avril|mai\b|juin|juil|ao[uû]t|sept|octo|nove|d[ée]ce)[a-zé]*/gi, ' ').replace(/\b(iphone|galaxy|samsung|pixel|redmi|xiaomi|rue|macbook)\s*[a-z]{0,2}\d{1,4}\b|\b20[2-3]\d\b(?!\s*(?:ex|pi|car|fly|sti))/gi, ' ').replace(/(\d{2,3})\s*(?:cm)?\s*[x×*]\s*(\d{2,3})\s*(mm)?/gi, (_, a, b, mm) => { dim.push(mm ? [a / 10, b / 10] : [+a, +b]); return ' '; });
   const q = [...t.replace(/(\d)[ \u00a0.](?=\d{3}\b)/g, '$1').matchAll(/(?<![\d,.A-Za-z])(\d{1,6})(?![\d,.]*\s*(?:€|eur|h\b|cm|mm|g\b|ml|cl|%|jours?|days?|faces?|côtés?|sides?|ans?\b|%))(?!\d)/gi)].map(m => +m[1]).filter(n => n > 0 && n <= 1e5);
   return { q: [...new Set(q)].slice(0, 3), dim: dim.slice(0, 2) };
 }
