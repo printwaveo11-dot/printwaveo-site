@@ -36,19 +36,21 @@ const court = p => { const [v, d] = des(p); return (d ? 'dès ' : '') + eur(v); 
 export function chercher(P, S, textes) {
   const pts = new Map(), C = P.map(p => { const k = S.p[p.id] || {}; return [p, ' ' + nz(p.name) + ' ', ' ' + nz(k.e || '') + ' ', ' ' + nz([p.desc, k.r, ...(p.variants || []).map(v => v.name)].join(' ')) + ' ']; });
   textes.forEach((t, i) => {
-    const w = new Set(); for (const x of nz(t).split(' ')) { if (VIDES.has(x) || x.length < 2 || /^\d+$/.test(x)) continue; const y = sg(x); w.add(y); const s = S.syn[y] || S.syn[x]; if (s) nz(s).split(' ').forEach(z => z.length > 2 && w.add(z)); }
+    const w = new Set(); for (const x of nz(t).split(' ')) { if (VIDES.has(x) || x.length < 3 || /^\d+$/.test(x)) continue; const y = sg(x); w.add(y); const s = S.syn[y] || S.syn[x]; if (s) nz(s).split(' ').forEach(z => z.length > 2 && w.add(z)); }
     for (const [p, n, e, r] of C) { let s = 0; for (const y of w) s += (n.includes(' ' + y) ? 4 : e.includes(' ' + y) ? 3 : y.length > 3 && r.includes(' ' + y) ? 1 : 0) * (FAIBLES.has(y) ? .25 : 1); if (s) pts.set(p, (pts.get(p) || 0) + (s - (p.cat.startsWith('packs') ? 1 : 0) + (n.trim().split(' ').length < 4 ? .5 : 0)) / (1 + i)); }
   });
   const L = [...pts].sort((a, b) => b[1] - a[1]), m = L.length ? L[0][1] : 0;
   return L.filter(x => x[1] >= m * .45 && x[1] > .4).slice(0, 5).map(x => x[0]);
 }
 export function nombres(t) { // quantités et dimensions écrites par le client
-  const dim = []; t = t.replace(/\b(iphone|galaxy|samsung|pixel|redmi|xiaomi|rue|macbook|19|20)\s*[a-z]{0,2}\d{1,4}\b/gi, ' ').replace(/(\d{2,3})\s*(?:cm)?\s*[x×*]\s*(\d{2,3})\s*(mm)?/gi, (_, a, b, mm) => { dim.push(mm ? [a / 10, b / 10] : [+a, +b]); return ' '; });
+  const dim = []; t = t.replace(/\b(iphone|galaxy|samsung|pixel|redmi|xiaomi|rue|macbook)\s*[a-z]{0,2}\d{1,4}\b|\b20[2-3]\d\b(?!\s*(?:ex|pi|car|fly|sti))/gi, ' ').replace(/(\d{2,3})\s*(?:cm)?\s*[x×*]\s*(\d{2,3})\s*(mm)?/gi, (_, a, b, mm) => { dim.push(mm ? [a / 10, b / 10] : [+a, +b]); return ' '; });
   const q = [...t.replace(/(\d)[ \u00a0.](?=\d{3}\b)/g, '$1').matchAll(/(?<![\d,.A-Za-z])(\d{1,6})(?![\d,.]*\s*(?:€|eur|h\b|cm|mm|g\b|ml|cl|%|jours?|days?|faces?|côtés?|sides?|ans?\b|%))(?!\d)/gi)].map(m => +m[1]).filter(n => n > 0 && n <= 1e5);
   return { q: [...new Set(q)].slice(0, 3), dim: dim.slice(0, 2) };
 }
 
 /* ---------- la fiche d'un produit, avec les vrais prix ---------- */
+// livraison à domicile de ce produit seul, calculée comme dans le panier
+const port = (p, s, r) => { try { const x = G.PW_port('l', [{ id: p.id, total: r.total, g: G.PW_poids(p, s, r.lot || s.qty), n: 1 }]), v = typeof x === 'number' ? x : x && x.port; return v > 0 ? eur(v) : v === 0 ? 'gratuite' : ''; } catch (e) { return ''; } };
 const delai = (p, s) => { const d = G.PW_delai(p, s).k; return d === '24' ? 'prêt ' + G.PW_jour(G.PW_date('24'), 'fr') : d === '7' ? '1 semaine' : d === 'rdv' ? 'sur rendez-vous' : d === '12' ? '12 jours' : 'plus de 24 h, date donnée après la commande'; };
 export function fiche(p, P, S, N, large) {
   const k = S.p[p.id] || {}, L = [`[[${p.id}]] ${p.name}. ${p.desc || ''}${k.d ? ' Dimensions : ' + k.d + '.' : ''}${k.m ? ' Matière : ' + k.m + '.' : ''}`];
@@ -70,6 +72,7 @@ export function fiche(p, P, S, N, large) {
     vs.forEach((v, i) => { if (!v.m2) return; const q = N.q[0] || 1; (N.dim.length ? N.dim : [[50, 70], [60, 80], [80, 120]]).forEach(([w, h]) => { const r = tot({ v: i, qty: q, w, h, x: {} }); L.push(`${v.name} ${w} x ${h} cm, ${q} ex. : ${r ? eur(r.total) : 'sur devis'}`); }); });
     (p.opt || []).forEach(o => { const q = N.q[0] || (p.type === 'lot' ? p.lots[0][0] : 1), on = o.on ? o.on[0] : 0, z = { v: on, size: 0, qty: q, x: {} }, b = tot(z);
       L.push(`${o.n[0]} : ` + o.v.map((c, j) => { const r = j && b && c[2] != null ? tot({ ...z, x: { [o.id]: j } }) : null, d = r ? r.total - b.total : 0; return c[0] + (d > .004 ? ` (+ ${eur(d)} pour ${int(q)})` : ''); }).join(', ')); });
+    { const q = N.q[0] || (p.type === 'lot' ? p.lots[0][0] : 1), s = { v: V[0] || 0, size: 0, qty: q, x: {}, ...(vs[0].m2 ? { w: 50, h: 70 } : {}) }, r = tot(s), x = r && !/impressions|administratif|enseignes/.test(p.cat) && port(p, s, r); if (x) L.push(`Livraison à domicile pour ${int(r.lot || q)} : ${x} (retrait au magasin gratuit).`); }
     if (!N.q.length) L.push('Délai : ' + delai(p, { v: 0, qty: p.type === 'lot' ? p.lots[0][0] : 1, x: {} }) + '.');
   }
   P.filter(x => x.avec === p.id && x.variants).forEach(x => x.variants.slice(0, 2).forEach(v => { if (v.prices && x.lots) L.push(`${x.name} ${v.name} : ` + x.lots.map((t, j) => v.prices[j] == null ? '' : `${int(t[0])} = ${eur(v.prices[j])}`).filter(Boolean).join(' ; ') + ' (livraison comprise)'); }));
@@ -104,7 +107,8 @@ export async function repondre(env, M, modele = MODELE, page = '') {
   let brut = texteDe(await appel(msgs)), v = verifier(brut, ctx), essais = 1;
   if (!brut.trim() || !v.ok) { essais = 2; brut = texteDe(await appel([...msgs, { role: 'assistant', content: brut || '…' }, { role: 'user', content: `(Contrôle automatique, pas le client : ${v.mauvais.length ? 'ces montants ne sont pas dans les fiches : ' + v.mauvais.join(', ') : 'réponse vide ou numéro inconnu'}. Réécris ta réponse au client sans eux, avec seulement des prix recopiés des fiches, sans parler de ce contrôle.)` }])); v = verifier(brut, ctx); }
   let refuse = false; if (!brut.trim() || !v.ok) { refuse = true; brut = AU[langue(dernier)] || AU.fr; if (T[0]) brut += ` [[${T[0].id}]]`; }
-  const ids = []; let t = brut.replace(/<think>[\s\S]*?<\/think>/g, '').replace(/\[\[\s*([a-z0-9-]+)\s*\]\]/g, (_, i) => { const p = P.find(x => x.id === i); if (p && !ids.includes(i)) ids.push(i); return ''; });
+  const souci = /cass[ée]|rembours|retard|abîm|pas (?:encore )?(?:arriv|re[cç]u)|r[ée]clam|d[ée]fectueu|broken|refund|damaged|not arrived/i.test(dernier), dit = ' ' + nz(brut.replace(/\[\[[^\]]*\]\]/g, ' ')) + ' ', parle = p => T.includes(p) || nz(p.name).split(' ').some(w => w.length > 3 && !VIDES.has(w) && dit.includes(' ' + sg(w)));
+  const ids = []; let t = brut.replace(/<think>[\s\S]*?<\/think>/g, '').replace(/\[\[\s*([a-z0-9-]+)\s*\]\]/g, (_, i) => { const p = P.find(x => x.id === i); if (p && !souci && !ids.includes(i) && parle(p)) ids.push(i); return ''; });
   t = t.replace(/^#+\s*/gm, '').replace(/\[([^\]]+)\]\((?!https:\/\/www\.printwaveo\.fr)[^)]*\)/g, '$1').replace(/[ \t]+([.,])/g, '$1').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
   return { texte: t.slice(0, 1500), produits: ids.slice(0, 3).map(i => { const p = P.find(x => x.id === i), [x, d] = des(p); return { id: i, nom: p.name, en: (S.p[i] || {}).e, prix: eur(x), des: !!d, img: p.img }; }), essais, refuse, T: T.map(p => p.id), N, taille: ctx.length };
 }
@@ -133,7 +137,7 @@ export default {
     try {
       const n = await env.DB.prepare("SELECT COUNT(*) c FROM q WHERE j = ?1").bind(j).first(); if (n && n.c >= MAX_JOUR) return dit({ erreur: 'plein' }, 503);
       const r = await repondre(env, M, MODELE, /^[a-z0-9-]{2,40}$/.test(b.page || '') ? b.page : '');
-      if (!b.test) ctx.waitUntil(env.DB.batch([
+      ctx.waitUntil(env.DB.batch([
         env.DB.prepare('INSERT INTO q (j, h, q, r, p, f) VALUES (?1, ?2, ?3, ?4, ?5, ?6)').bind(j, new Date().toISOString().slice(11, 16), propre(dernier), propre(r.texte), r.produits.map(x => x.id).join(' '), r.refuse ? 1 : 0),
         env.DB.prepare("DELETE FROM q WHERE j < ?1").bind(jourP(new Date(Date.now() - 30 * 864e5))),
         env.DB.prepare("INSERT INTO n (j, k, v, n) VALUES (?1, 'assistant', ?2, 1) ON CONFLICT (j, k, v) DO UPDATE SET n = n + 1").bind(j, M.length === 1 ? 'nouvelle conversation' : 'suite')]).catch(e => console.error(JSON.stringify({ message: 'journal', error: String(e && e.message) }))));
