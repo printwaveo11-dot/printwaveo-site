@@ -28,3 +28,8 @@
 - Les questions sont gardées 30 jours dans D1 `visites`, table `q`, sans e-mail ni numéro.
 - **Mise en ligne pour tous** (après accord de Kirush) : `PRIVE=false`, augmenter `?v=`, ajouter l'assistant dans `mentions-legales.html` (données et prestataire Cloudflare, 30 jours), vider la table `q`, ajouter les questions au rapport du matin.
 
+
+## Avis Google sur l’accueil (1er janvier 2027)
+- `avis.js` : les avis recopiés mot pour mot depuis la fiche Google (captures envoyées par Kirush). Les mettre tous, du plus récent au plus ancien, sans choisir seulement les bons. Liste vide = ancien bloc « Votre avis nous aide ».
+- Après un changement : augmenter `avis.js?v=` dans index.html.
+- Lien automatique possible plus tard : Google Places API (5 avis maximum, clé Google avec carte bancaire, pas de copie gardée) ou Business Profile API (fiche validée depuis 60 jours et accès demandé à Google).
