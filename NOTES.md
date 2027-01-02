@@ -33,3 +33,8 @@
 - `avis.js` : les avis recopiés mot pour mot depuis la fiche Google (captures envoyées par Kirush). Les mettre tous, du plus récent au plus ancien, sans choisir seulement les bons. Liste vide = ancien bloc « Votre avis nous aide ».
 - Après un changement : augmenter `avis.js?v=` dans index.html.
 - Lien automatique possible plus tard : Google Places API (5 avis maximum, clé Google avec carte bancaire, pas de copie gardée) ou Business Profile API (fiche validée depuis 60 jours et accès demandé à Google).
+
+## Pages de présentation pour Google (2 janvier 2027)
+- 6 pages (`mug-personnalise-paris.html`, `stickers-personnalises-paris.html`, `cartes-de-visite-paris.html`, `t-shirt-personnalise-paris.html`, `gravure-laser-paris.html`, `enseigne-neon-paris.html`) + `catalogue.html` + `sitemap.xml` : toutes fabriquées par `node pages/build.mjs`. Changer les textes dans ce fichier, jamais dans les pages.
+- Aucun prix écrit dans les pages : `page-prix.js` lit la liste en direct. Relancer le fichier quand un produit est ajouté ou renommé.
+- Lien « Nos services » en bas de toutes les pages. Anciens liens `catalogue.html?p=…` et `?c=…` : toujours valables.
